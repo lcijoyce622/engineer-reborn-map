@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>v1 線框圖:軟體工程師失業轉生地圖</title>
+<link rel="stylesheet" href="_kit.css">
+<style>
+  .nav span { cursor: pointer; font-size: 11px; text-align: center; line-height: 1.2; height: 40px; }
+  .filters { display: flex; flex-direction: column; gap: 10px; width: 240px; flex: none; background: #fff; border-right: 1px solid #ccc; padding: 12px; overflow-y: auto; }
+  .filters h4 { margin: 0 0 4px; font-size: 12px; color: #555; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .split { flex: 1; display: flex; min-height: 0; }
+  .map { flex: 1; position: relative; background: repeating-linear-gradient(45deg,#e6e6e6 0 12px,#ededed 12px 24px); }
+  .dot { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 2px solid #333; display: flex; align-items: center; justify-content: center; font-size: 11px; cursor: pointer; }
+  .dot.cluster { width: 38px; height: 38px; background: #333; color: #fff; font-weight: 700; }
+  .popup { position: absolute; background: #fff; border: 1px solid #555; border-radius: 6px; padding: 8px; width: 220px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  .pinwrap { position: absolute; }
+  .tbl { width: 100%; border-collapse: collapse; background: #fff; }
+  .tbl th, .tbl td { border-bottom: 1px solid #ddd; padding: 6px 8px; text-align: left; font-size: 12px; }
+  .tbl tr:hover td { background: #f6f6f6; cursor: pointer; }
+  .rar { border: 1px solid #333; border-radius: 4px; padding: 0 4px; font-size: 11px; }
+  .intro { position: absolute; inset: 48px 0 0 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; }
+  .sysbox { width: 440px; background: #fff; border: 3px double #333; border-radius: 4px; padding: 20px; text-align: center; }
+  .phones { display: flex; gap: 24px; padding: 16px; overflow-x: auto; }
+  .phone { width: 300px; height: 600px; flex: none; border: 8px solid #333; border-radius: 28px; background: #fff; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .phone .top { height: 40px; border-bottom: 1px solid #ccc; display: flex; align-items: center; padding: 0 10px; gap: 6px; font-weight: 600; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #999; border-radius: 14px 14px 0 0; padding: 10px; box-shadow: 0 -4px 12px rgba(0,0,0,.1); }
+  .grab { width: 40px; height: 4px; background: #bbb; border-radius: 2px; margin: 0 auto 8px; }
+  .tabbar { height: 44px; border-top: 1px solid #ccc; display: flex; }
+  .tabbar span { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+  .tabbar .current { font-weight: 700; text-decoration: underline; }
+  .sec { margin: 14px 0 6px; font-size: 12px; color: #555; font-weight: 600; }
+  .cta { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="nav" aria-label="切換畫面">
+    <span data-page="intro" class="current">開場</span>
+    <span data-page="map">地圖</span>
+    <span data-page="list">清單</span>
+    <span data-page="mobile">手機</span>
+    <span data-page="empty">空的錯的</span>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <h1>🗺 軟體工程師失業轉生地圖</h1>
+      <span class="box">地圖｜清單 切換 <i class="pin">1</i></span>
+      <span class="push meta">資料更新:2026-12-08 <i class="pin">2</i></span>
+      <span class="box">關於／免責聲明</span>
+    </header>
+
+    <!-- 地圖頁 -->
+    <section data-view="map" class="split" hidden>
+      <aside class="filters">
+        <div><h4>轉生職業(產業)<i class="pin">3</i></h4>
+          <div class="chips" id="industry"></div></div>
+        <div><h4>資金門檻(依總投資)<i class="pin">4</i></h4>
+          <div class="chips">
+            <button class="chip" aria-pressed="false">遣散費就夠 &lt;50萬</button>
+            <button class="chip" aria-pressed="false">要動到存款 50–150萬</button>
+            <button class="chip" aria-pressed="false">要動到退休金 150–300萬</button>
+            <button class="chip" aria-pressed="false">需要富爸爸天賦 300萬+</button>
+            <button class="chip" aria-pressed="false">大人的祕密(未公開)</button>
+          </div></div>
+                <div class="meta">符合 23 / 30 個品牌</div>
+        <button class="btn">清除篩選</button>
+      </aside>
+      <div class="map">
+        <span class="dot cluster" style="left:58%;top:18%">12</span>
+        <span class="dot" style="left:46%;top:40%" data-open>🧋</span>
+        <span class="dot" style="left:40%;top:55%">🍗</span>
+        <span class="dot cluster" style="left:30%;top:72%">6</span>
+        <span class="dot" style="left:52%;top:62%">🦆</span>
+        <div class="popup" style="left:50%;top:30%">
+          <div class="row"><b>範例:珍奶研究所</b><span class="rar push">要動到存款</span></div>
+          <div class="meta">珍奶鍊金術師 · 總投資 80–120 萬</div>
+          <button class="btn primary" style="margin-top:6px" data-open>查看職業詳情 <i class="pin">6</i></button>
+        </div>
+        <span class="box" style="position:absolute;right:8px;bottom:8px;background:#fff">© OpenStreetMap 貢獻者 <i class="pin">7</i></span>
+      </div>
+    </section>
+
+    <!-- 清單頁 -->
+    <section data-view="list" class="split" hidden>
+      <aside class="filters"><div class="meta">(篩選列同地圖頁,兩頁共用條件)</div></aside>
+      <div class="content">
+        <div class="row" style="margin-bottom:8px"><input class="input" placeholder="搜尋品牌名稱"><span class="push meta">排序:<select class="input"><option>總投資 低→高</option><option>加盟金 低→高</option><option>門市數 多→少</option><option>資料日期 新→舊</option></select> <i class="pin">8</i></span></div>
+        <table class="tbl">
+          <thead><tr><th>品牌</th><th>轉生職業</th><th>資金門檻</th><th>加盟金</th><th>總投資</th><th>門市數</th><th>總部縣市</th></tr></thead>
+          <tbody>
+            <tr data-open><td><b>範例:珍奶研究所</b></td><td>珍奶鍊金術師</td><td><span class="rar">要動到存款</span></td><td>15 萬</td><td>80–120 萬</td><td>直營 3／加盟 112</td><td>台中市</td></tr>
+            <tr data-open><td><b>範例:超長名字的東山鴨頭老店台南總本舖第三代傳人</b></td><td>滷炸雙修道士</td><td><span class="rar">遣散費就夠</span></td><td>洽詢</td><td>35 萬起</td><td>—</td><td>台南市</td></tr>
+            <tr data-open><td><b>範例:轉角雞蛋糕</b></td><td>模具鑄造師</td><td><span class="rar">大人的祕密</span></td><td>未公開</td><td>未公開</td><td>加盟 18</td><td>新北市</td></tr>
+            <tr data-open><td><b>範例:二十四小時便利商店</b></td><td>二十四小時守門人</td><td><span class="rar">需要富爸爸天賦</span></td><td>30 萬</td><td>300 萬以上</td><td>6,000+</td><td>台北市</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 品牌詳細面板(地圖、清單共用) -->
+    <aside class="panel" id="panel" hidden>
+      <div class="row"><span class="badge">珍奶鍊金術師</span><span class="rar">要動到存款</span><button class="btn push" id="close">✕</button></div>
+      <h2>範例:珍奶研究所 <i class="pin">9</i></h2>
+      <div class="meta">範例股份有限公司 · 統編 12345678</div>
+      <div class="sec">轉生費用 <i class="pin">10</i></div>
+      <div class="fields">
+        <div>加盟金</div><div>15 萬</div>
+        <div>保證金</div><div>10 萬(本票)</div>
+        <div>權利金</div><div>每月 3,000</div>
+        <div>裝潢設備</div><div>洽詢 → 未公開</div>
+        <div>總投資</div><div>80–120 萬(官網原文:「總投資 80 萬起」)</div>
+        <div>坪數</div><div>8–15 坪</div>
+      </div>
+      <div class="sec">職業情報</div>
+      <div class="fields">
+        <div>門市數</div><div>直營 3／加盟 112</div>
+        <div>總部</div><div>台中市西屯區範例路 1 號</div>
+        <div>說明會</div><div>2026-12-20 台中(以官網為準)</div>
+      </div>
+      <div class="sec">怎麼聯絡 <i class="pin">11</i></div>
+      <div class="cta">
+        <a class="btn primary" style="display:flex;align-items:center;justify-content:center">前往官網加盟專區 ↗</a>
+        <div class="row"><span class="btn">加盟專線 04-0000-0000</span><span class="btn">官方 LINE ↗</span><span class="btn">email</span></div>
+      </div>
+      <p class="meta" style="margin-top:12px">資料來源:官網加盟頁 ↗ · 抓取日期 2026-12-08<br>僅整理公開資訊,不構成投資建議,實際條件以品牌公布為準。<i class="pin">12</i></p>
+    </aside>
+
+    <!-- 開場 -->
+    <section data-view="intro" class="split" style="position:relative">
+      <div class="map"></div>
+      <div class="intro">
+        <div class="sysbox">
+          <div class="meta">【系統提示】<i class="pin">13</i></div>
+          <h2 style="margin:8px 0">你已被 AI 取代。</h2>
+          <p>偵測到可轉生的職業 30 種。是否接受轉生?</p>
+          <div class="row" style="justify-content:center"><button class="btn primary" data-go="map">是</button><button class="btn primary" data-go="map">是</button></div>
+          <p class="meta" style="margin-top:8px">略過動畫 →</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 手機 -->
+    <section data-view="mobile" class="content" hidden>
+      <div class="phones">
+        <div class="phone"><div class="top">🗺 轉生地圖 <span class="push box">篩選</span></div>
+          <div class="map"><span class="dot cluster" style="left:50%;top:30%">12</span><span class="dot" style="left:35%;top:50%">🧋</span></div>
+          <div class="sheet" style="bottom:44px"><div class="grab"></div><b>範例:珍奶研究所</b> <span class="rar">要動到存款</span><div class="meta">珍奶鍊金術師 · 總投資 80–120 萬</div><div class="meta">往上拉看完整詳情 <i class="pin">14</i></div></div>
+          <div class="tabbar"><span class="current">地圖</span><span>清單</span><span>關於</span></div></div>
+        <div class="phone"><div class="top">清單 <span class="push box">篩選</span></div>
+          <div style="flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:8px">
+            <div class="card"><div class="row"><b>範例:珍奶研究所</b><span class="rar push">要動到存款</span></div><div class="meta">珍奶鍊金術師 · 台中</div><div class="meta">加盟金 15 萬 · 總投資 80–120 萬</div></div>
+            <div class="card"><div class="row"><b>範例:超長名字的東山鴨頭老店台南總本舖第三代傳人</b><span class="rar push">遣散費就夠</span></div><div class="meta">滷炸雙修道士 · 台南</div><div class="meta">加盟金 洽詢 · 總投資 35 萬起</div></div>
+            <div class="card"><div class="row"><b>範例:轉角雞蛋糕</b><span class="rar push">大人的祕密</span></div><div class="meta">模具鑄造師 · 新北</div><div class="meta">費用未公開</div></div>
+          </div>
+          <div class="tabbar"><span>地圖</span><span class="current">清單</span><span>關於</span></div></div>
+        <div class="phone"><div class="top">篩選 <span class="push">✕</span></div>
+          <div style="padding:10px;display:flex;flex-direction:column;gap:10px"><h4 style="margin:0">轉生職業</h4><div class="chips"><span class="chip">珍奶鍊金術師</span><span class="chip">炸物狂戰士</span><span class="chip">⋯</span></div><h4 style="margin:0">資金門檻</h4><div class="chips"><span class="chip">遣散費就夠</span><span class="chip">要動到存款</span><span class="chip">要動到退休金</span><span class="chip">需要富爸爸天賦</span><span class="chip">大人的祕密</span></div></div>
+          <div style="margin-top:auto;padding:10px;display:flex;gap:8px"><button class="btn">清除</button><button class="btn primary" style="flex:1">看 23 個結果</button></div></div>
+      </div>
+    </section>
+
+    <!-- 空的、錯的 -->
+    <section data-view="empty" class="content" hidden>
+      <div class="phones">
+        <div class="card" style="width:280px"><b>篩選沒結果</b><p>這個條件下連一間店都沒有。你可能是開拓者,或條件太嚴格了。</p><button class="btn">清除篩選</button></div>
+        <div class="card" style="width:280px"><b>地圖載入失敗</b><p>地圖暫時打不開(在我的電腦上是可以跑的)。先用清單看看?</p><button class="btn">改看清單</button> <button class="btn">重新載入</button></div>
+        <div class="card" style="width:280px"><b>找不到頁面(404)</b><p>此頁面已被 AI 優化掉了。</p><button class="btn">回到地圖</button></div>
+        <div class="card" style="width:280px"><b>載入中輪播</b><p>正在把你的履歷餵給 AI…<br>正在跟 AI 搶最後一個職缺…</p></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="notes">
+    <h3>註記</h3>
+    <ol id="notes"></ol>
+  </aside>
+</div>
+
+<script>
+const INDUSTRIES = ['🧋 珍奶鍊金術師(飲料)','🍗 炸物狂戰士(炸物)','🍔 漢堡聖騎士(速食)','🏪 二十四小時守門人(超商)','🧇 模具鑄造師(雞蛋糕)','🦆 滷炸雙修道士(東山鴨頭)','🍐 果實德魯伊(芭樂水果)','🍳 晨曦召喚師(早餐)','☕ 手沖吟遊詩人(咖啡)','🧺 無人值守魔導士(自助洗衣)'];
+document.getElementById('industry').innerHTML = INDUSTRIES.map(t => `<button class="chip" aria-pressed="false">${t}</button>`).join('');
+
+const NOTES = {
+  intro: [
+    [13, '✅ 開場用遊戲的系統提示框,兩個按鈕都是「是」。'],
+    [13, '✅ 只有第一次進站出現,之後打開直接進地圖;頁尾留「重看開場」。'],
+    [1, '✅ 地圖和清單分成兩頁,清單頁不載入地圖。'],
+  ],
+  map: [
+    [3, '✅ 10 類產業,每類一個轉生職業名稱(名稱可再改)。'],
+    [4, '✅ 資金門檻用「遣散費等級」:遣散費就夠／要動到存款／要動到退休金／需要富爸爸天賦／大人的祕密(未公開);門檻 50／150／300 萬,資料收齊後依分布微調。'],
+    [0, '✅ 第一版不放縣市篩選,下一版有門市分布再加區域篩選。'],
+    [6, '✅ 點地圖上的點先跳小卡,按「查看職業詳情」才開右側面板。'],
+    [7, '✅ 地圖右下角要標 OpenStreetMap 來源(使用規範要求)。'],
+    [2, '✅ 頂欄顯示整份資料最後更新日期。'],
+  ],
+  list: [
+    [8, '✅ 清單欄位:品牌、職業、資金門檻、加盟金、總投資、門市數、總部縣市。'],
+    [8, '✅ 排序:總投資、加盟金、門市數、資料日期。'],
+    [9, '✅ 點任一列開同一個詳細面板(和地圖共用)。'],
+  ],
+  mobile: [
+    [14, '✅ 手機:地圖佔滿,點點後從下方拉起面板,往上拉看完整詳情。'],
+    [14, '✅ 手機底部三個分頁:地圖、清單、關於;篩選開整頁。'],
+    [14, '✅ 手機清單改成卡片,只放名稱、職業、資金門檻、縣市、兩個金額。'],
+  ],
+  empty: [
+    [0, '✅ 空結果、錯誤、404、載入中都用梗文案;每個錯誤都給一個下一步按鈕。'],
+    [0, '✅ 文案方向照這版,完整素材見 docs/humor.md。'],
+  ],
+};
+NOTES.list.push(...[[10,'✅ 費用顯示整理後的數字,也附官網原文,避免誤讀。'],[11,'✅ 只放公司層級聯絡方式,主按鈕導官網加盟專區;不收負責人姓名和個人手機。'],[12,'✅ 每筆附資料來源、抓取日期和免責聲明。']]);
+
+function show(page) {
+  document.querySelectorAll('[data-view]').forEach(v => v.hidden = v.dataset.view !== page);
+  document.querySelectorAll('.nav span').forEach(n => n.classList.toggle('current', n.dataset.page === page));
+  document.getElementById('panel').hidden = true;
+  document.getElementById('notes').innerHTML = (NOTES[page] || []).map(([n, t, q]) =>
+    `<li>${n ? `<i class="pin">${n}</i>` : ''}<p class="${q ? 'q' : ''}">${t}</p></li>`).join('');
+}
+document.querySelectorAll('.nav span').forEach(n => n.onclick = () => show(n.dataset.page));
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
+document.querySelectorAll('[data-open]').forEach(el => el.onclick = () => { document.getElementById('panel').hidden = false; });
+document.getElementById('close').onclick = () => document.getElementById('panel').hidden = true;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('panel').hidden = true; });
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true')));
+show('intro');
+</script>
+</body>
+</html>

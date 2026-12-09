@@ -1,0 +1,23 @@
+filters:
+  and:
+    - file.inFolder("wishes")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 許願池
+    order:
+      - id
+      - title
+      - idea
+      - kind
+      - status
+      - source
+      - ticket
+      - created
+  - type: cards
+    name: 卡片
+    order:
+      - id
+      - title
+      - idea
+      - kind

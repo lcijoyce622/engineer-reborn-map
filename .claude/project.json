@@ -1,0 +1,31 @@
+{
+  "name": "engineer-reborn-map",
+  "productDoc": "docs/product.md",
+  "techDoc": "docs/tech-v1.md",
+  "ticketDir": "tickets/",
+  "ticketPrefix": "T",
+  "taskDir": "plan/",
+  "wishDir": "wishes/",
+  "wishPrefix": "W",
+  "knowledge": {
+    "docs": "docs/",
+    "architecture": "docs/architecture.md"
+  },
+  "git": {
+    "host": "github",
+    "url": "",
+    "projectId": "",
+    "branchFrom": "main",
+    "branchPattern": "feat/<ticket>-<name>",
+    "mrTarget": "main",
+    "mrTitle": "<ticket> <summary>",
+    "commitFormat": "",
+    "reviewer": ""
+  },
+  "localOnly": [
+    ".env*",
+    ".claude/settings.local.json",
+    ".claude/launch.json",
+    ".obsidian/"
+  ]
+}

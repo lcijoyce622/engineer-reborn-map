@@ -1,0 +1,61 @@
+# engineer-reborn-map 架構
+
+更新:2026-12-10。這一輪的細節見技術設計 `docs/tech-v1.md`。
+
+## 分層
+
+| 層 | 做什麼 | 位置 | 可以引用 |
+|---|---|---|---|
+| 畫面 | 地圖頁、清單頁、品牌頁、關於頁、版面外框、開場、錯誤頁 | `app/**/page.tsx`、`app/layout.tsx`、`app/_components/` | 共用元件、資料入口(只在打包時跑的頁面檔)、品牌領域、主題素材 |
+| 共用元件 | 按鈕、標籤、面板等跟品牌無關的元件 | `components/ui/` | 只引用 `react` |
+| 主題素材 | 文案、圖片對照表 | `theme/`、`public/theme/<主題>/` | 品牌領域的型別與常數(職業 id 對圖示) |
+| 資料入口 | 唯一讀品牌資料檔的地方;打包時跑 | `lib/data/` | 品牌領域 |
+| 品牌領域 | 型別與格式驗證、常數、資金門檻、篩選、排序、顯示格式;純計算 | `lib/brands/` | 不引用其他層 |
+| 爬蟲 | 抓官網、解析、整理、補資料、轉座標、寫資料檔;只在排程和本機跑 | `crawler/` | 品牌領域 |
+
+不能做的:
+
+- 畫面不引用爬蟲;網站不讀寫檔案,只有資料入口讀品牌資料檔(打包時)。
+- `lib/` 不引用 `app/`、`components/`、`crawler/`、`theme/`。
+- 共用元件不引用 `lib/`、`app/`、`theme/`:只收 props。
+- 品牌領域不讀寫檔案、不打網路。
+- 只有爬蟲寫 `data/`。
+
+## 新東西放哪
+
+| 要加的東西 | 放哪 | 命名 |
+|---|---|---|
+| 新頁面 | `app/<路徑>/page.tsx` | 路徑英文小寫 |
+| 頁面用的區塊元件 | `app/_components/<模組>/`(filters、map、list、brand、shell、intro) | 大寫開頭 |
+| 畫面用的 hook | 用到它的模組資料夾 | `use` 開頭 |
+| 共用元件 | `components/ui/` | 大寫開頭 |
+| 品牌規則、篩選、排序、顯示格式 | `lib/brands/` | `matches…`、`…Of`、`format…` |
+| 產業、資金門檻、欄位名這類常數 | `lib/brands/constants.ts` | 大寫底線 |
+| 給人看的文字(梗文案、錯誤) | `theme/default/copy.ts` | — |
+| 職業圖示、角色圖 | `public/theme/default/`,對照表在 `theme/default/` | 用職業 id 命名 |
+| 新品牌 | `crawler/sources.ts` 加一筆,`crawler/adapters/<品牌 id>.ts` 加解析規則 | 品牌 id 英文小寫加 `-` |
+| 爬蟲的間隔、上限 | `crawler/config.ts` | 單位寫進名稱 |
+| 瀏覽器設定(開場看過沒) | 用到它的元件檔裡讀寫,包錯誤處理 | 前綴 `reborn-map:` |
+
+## 共用的寫法
+
+- 錯誤格式:`{ status: "ok"; value } | { status: "error"; error: { code; message } }`(爬蟲、網址解析);打包時讀資料出錯直接丟錯。
+- 常數和設定:上表的位置,程式裡不直接寫產業、門檻、狀態字串和數字。
+- 狀態:流程走到哪用單一個狀態值表示(爬蟲每個品牌、開場、地圖載入,見技術設計「狀態」段)。
+- 篩選條件只存在網址上;開場看過沒存在瀏覽器;品牌資料打包時放進頁面。同一份資料只有一個來源。
+
+## 長太大的警訊
+
+- 單一檔案超過 300 行
+- 一個解析規則裡出現別的品牌的判斷(該拆成共用小工具)
+- 畫面元件裡出現金額或門檻的計算(該搬到品牌領域)
+
+## 寫成 lint 的邊界
+
+由建骨架那張單寫進 ESLint(`no-restricted-imports`),每條用暫時檔故意違反一次確認會報錯:
+
+- `app/**`、`components/**`、`theme/**` 不引用 `@/crawler/*`
+- `components/ui/**` 不引用 `@/lib/*`、`@/app/*`、`@/theme/*`
+- `lib/**` 不引用 `@/app/*`、`@/components/*`、`@/crawler/*`、`@/theme/*`
+- `lib/brands/**` 不引用 `node:fs`、`fs`
+- 除了 `lib/data/**` 和 `crawler/**`,不引用 `node:fs`、`fs`
