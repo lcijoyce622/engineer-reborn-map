@@ -13,6 +13,37 @@ export type ThemeCopy = {
   offline: { body: string };
   /** 共用元件按鈕的無障礙名稱 */
   ui: { close: string; expand: string; collapse: string };
+  /** 外框:頂欄、手機分頁、頁尾 */
+  shell: {
+    siteName: string;
+    siteNameShort: string;
+    navLabel: string;
+    tabsLabel: string;
+    navMap: string;
+    navList: string;
+    navAbout: string;
+    aboutLink: string;
+    dataUpdated: string;
+    replayIntro: string;
+    osmCredit: string;
+    sourceCode: string;
+  };
+  /** 關於與免責聲明頁 */
+  about: {
+    pageTitle: string;
+    title: string;
+    whatTitle: string;
+    whatBody: string;
+    dataTitle: string;
+    dataBody: string;
+    disclaimerTitle: string;
+    disclaimer: string;
+    sourcesTitle: string;
+    sourceBrand: string;
+    sourceGov: string;
+    sourceGovLink: string;
+    sourceOsm: string;
+  };
 };
 
 /** 一個職業或一級門檻的素材:名稱、圖示路徑、顏色變數名(實心、下緣) */

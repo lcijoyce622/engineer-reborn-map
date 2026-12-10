@@ -140,6 +140,7 @@ type BrandSort = 'totalInvestmentAsc' | 'franchiseFeeAsc' | 'storeCountDesc' | '
 // lib/brands/format.ts:顯示格式
 function formatMoney(money: Money | undefined): string;  // 「80–120 萬」「35 萬起」「最高 120 萬」「8,000 元」「每月 3,000 元」「未公開」
 function formatCount(value: number | null): string;      // 「1,234」;null →「—」
+function formatDate(iso: string): string;  // 台灣時間「2026-12-08」;不是日期丟 RangeError
 
 // app/_components/filters:網址 ↔ 篩選條件;讀不懂的參數忽略,不報錯
 function filterFromSearchParams(params: URLSearchParams): BrandFilter;

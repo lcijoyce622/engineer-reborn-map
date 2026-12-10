@@ -1,12 +1,12 @@
 # engineer-reborn-map 架構
 
-更新:2026-12-10。這一輪的細節見技術設計 `docs/tech-v1.md`。
+更新:2026-12-10(T-004 補瀏覽器設定、網址常數的位置)。這一輪的細節見技術設計 `docs/tech-v1.md`。
 
 ## 分層
 
 | 層 | 做什麼 | 位置 | 可以引用 |
 |---|---|---|---|
-| 畫面 | 地圖頁、清單頁、品牌頁、關於頁、版面外框、開場、錯誤頁 | `app/**/page.tsx`、`app/layout.tsx`、`app/_components/` | 共用元件、資料入口(只在打包時跑的頁面檔)、品牌領域、主題素材 |
+| 畫面 | 地圖頁、清單頁、品牌頁、關於頁、版面外框、開場、錯誤頁 | `app/**/page.tsx`、`app/layout.tsx`、`app/_components/` | 共用元件、資料入口(只在打包時跑的頁面檔和根版面 `app/layout.tsx`;標了 `"use client"` 的檔不行)、品牌領域、主題素材 |
 | 共用元件 | 按鈕、標籤、面板等跟品牌無關的元件 | `components/ui/` | 只引用 `react` |
 | 主題素材 | 文案、職業名和資金門檻名稱、圖片和顏色對照表;頁面只從 `theme/index.ts` 拿 | `theme/`、`public/theme/<主題>/` | 品牌領域的型別與常數(職業 id 對圖示) |
 | 資料入口 | 唯一讀品牌資料檔的地方;打包時跑 | `lib/data/` | 品牌領域 |
@@ -41,7 +41,8 @@
 | 設計範例頁 `/design` 的區塊 | `app/design/_components/`(上線後保留) | 大寫開頭 |
 | 設計 token(顏色、字、圓角、陰影、動態) | `app/globals.css`;元件只用 token,不寫色碼 | 照 `docs/design.md` |
 | 特效樣式(亮面、提示框外框、進場動畫) | `app/styles/effects.css`,由 `app/globals.css` 匯入 | `@utility` 小寫加 `-` |
-| 瀏覽器設定(開場看過沒) | 用到它的元件檔裡讀寫,包錯誤處理 | 前綴 `reborn-map:` |
+| 瀏覽器設定(開場看過沒) | `app/_components/intro/introSeen.ts` 集中讀寫,包錯誤處理;其他模組只呼叫它的函式 | 前綴 `reborn-map:` |
+| 站內網址、外部連結網址、文字連結樣式 | `app/_components/links.ts`;頁面和外框都從這裡拿,不手拼網址 | `ROUTES`、`EXTERNAL_LINKS` |
 
 ## 共用的寫法
 

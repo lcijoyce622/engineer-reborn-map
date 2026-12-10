@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { formatCount, formatMoney } from "../../lib/brands/format";
+import { formatCount, formatDate, formatMoney } from "../../lib/brands/format";
 import type { Money } from "../../lib/brands/types";
 
 const money = (min: number | null, max: number | null, period: Money["period"] = "once"): Money => ({
@@ -31,4 +31,21 @@ test("ACT-08 門市數千分位", () => {
   expect(formatCount(1234)).toBe("1,234");
   expect(formatCount(0)).toBe("0");
   expect(formatCount(null)).toBe("—");
+});
+
+test("ACT-03 資料更新日期用台灣時間", () => {
+  expect(formatDate("2026-12-08T03:00:00Z")).toBe("2026-12-08");
+  expect(formatDate("2026-12-08T11:00:00+08:00")).toBe("2026-12-08");
+});
+
+test("ERR-01 台灣時間跨日的邊界", () => {
+  expect(formatDate("2026-12-08T15:59:59Z")).toBe("2026-12-08");
+  expect(formatDate("2026-12-08T16:00:00Z")).toBe("2026-12-09");
+  expect(formatDate("2026-12-31T16:00:00Z")).toBe("2027-01-01");
+});
+
+test("ERR-02 不是日期的字串", () => {
+  expect(() => formatDate("not-a-date")).toThrow(RangeError);
+  expect(() => formatDate("not-a-date")).toThrow(expect.objectContaining({ message: expect.stringContaining("not-a-date") }));
+  expect(() => formatDate("")).toThrow(RangeError);
 });
