@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { INDUSTRY_IDS, MONEY_TIERS, theme } from "../../theme";
+import { INDUSTRY_IDS, MONEY_TIER_IDS, theme } from "../../theme";
 
 describe("主題素材對照表", () => {
   it("UNIT-01 每個職業和門檻都有名稱、圖示、顏色變數", () => {
@@ -12,9 +12,9 @@ describe("主題素材對照表", () => {
       expect(job.colorVar).toBe(`--color-job-${id}`);
       expect(job.edgeVar).toBe(`--color-job-${id}-edge`);
     }
-    expect(Object.keys(theme.assets.tiers).sort()).toEqual([...MONEY_TIERS].sort());
-    expect(MONEY_TIERS).toHaveLength(5);
-    for (const id of MONEY_TIERS) {
+    expect(Object.keys(theme.assets.tiers).sort()).toEqual([...MONEY_TIER_IDS].sort());
+    expect(MONEY_TIER_IDS).toHaveLength(5);
+    for (const id of MONEY_TIER_IDS) {
       const tier = theme.assets.tiers[id];
       expect(tier.label).not.toBe("");
       expect(tier.icon).toBe(`/theme/default/tiers/${id}.webp`);

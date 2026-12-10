@@ -1,6 +1,6 @@
 // 範例頁要展示的 token 清單。class 字串逐字寫出,樣式工具才掃得到。
 // 值以 app/globals.css 為準,這裡只列名字和怎麼展示。
-import { INDUSTRY_IDS, MONEY_TIERS, theme } from "@/theme";
+import { INDUSTRY_IDS, MONEY_TIER_IDS, theme } from "@/theme";
 
 
 export type ColorToken = { name: string; group: string; swatchClass: string };
@@ -48,7 +48,7 @@ export const JOB_COLORS: readonly ColorToken[] = INDUSTRY_IDS.flatMap((id) => [
   { name: `--color-job-${id}-edge`, group: "職業色", swatchClass: "" },
 ]);
 
-export const TIER_COLORS: readonly ColorToken[] = MONEY_TIERS.flatMap((id) => [
+export const TIER_COLORS: readonly ColorToken[] = MONEY_TIER_IDS.flatMap((id) => [
   { name: `--color-tier-${id}`, group: "資金門檻色", swatchClass: "" },
   { name: `--color-tier-${id}-edge`, group: "資金門檻色", swatchClass: "" },
 ]);

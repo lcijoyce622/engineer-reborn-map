@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { CONTRAST_PAIRS, TOKEN_COUNT } from "../../app/design/_components/tokens";
-import { INDUSTRY_IDS, MONEY_TIERS, theme } from "../../theme";
+import { INDUSTRY_IDS, MONEY_TIER_IDS, theme } from "../../theme";
 
 const DESIGN_URL = "/design/";
 const MOBILE = { width: 375, height: 812 };
@@ -123,7 +123,7 @@ test.describe("設計範例頁", () => {
     const { jobs, tiers, ui, hero, logo } = theme.assets;
     const specs: { src: string; w: number; h: number; maxKb: number }[] = [
       ...INDUSTRY_IDS.map((id) => ({ src: jobs[id].icon, w: 128, h: 128, maxKb: 15 })),
-      ...MONEY_TIERS.map((id) => ({ src: tiers[id].icon, w: 128, h: 128, maxKb: 10 })),
+      ...MONEY_TIER_IDS.map((id) => ({ src: tiers[id].icon, w: 128, h: 128, maxKb: 10 })),
       ...Object.values(ui).map((src) => ({ src, w: 128, h: 128, maxKb: 10 })),
       { src: logo, w: 128, h: 128, maxKb: 15 },
       { src: hero, w: 480, h: 720, maxKb: 80 },

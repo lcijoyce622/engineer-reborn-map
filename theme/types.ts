@@ -1,33 +1,8 @@
-// 職業和資金門檻的 id 跟 docs/tech-v1.md「共用接口」一致。
-// T-003(品牌資料格式)合併後改從 lib/brands/constants.ts 引用,這裡不再自己定義。
-export type IndustryId =
-  | "drink"
-  | "fried"
-  | "fastFood"
-  | "convenience"
-  | "eggCake"
-  | "duckHead"
-  | "fruit"
-  | "breakfast"
-  | "coffee"
-  | "laundry";
+// 職業和資金門檻的 id 由品牌領域定義(lib/brands/constants.ts);主題只負責給人看的名稱、圖示、顏色。
+import type { IndustryId, MoneyTier } from "../lib/brands/constants";
 
-export type MoneyTier = "severance" | "savings" | "pension" | "richDad" | "secret";
-
-export const INDUSTRY_IDS: readonly IndustryId[] = [
-  "drink",
-  "fried",
-  "fastFood",
-  "convenience",
-  "eggCake",
-  "duckHead",
-  "fruit",
-  "breakfast",
-  "coffee",
-  "laundry",
-];
-
-export const MONEY_TIERS: readonly MoneyTier[] = ["severance", "savings", "pension", "richDad", "secret"];
+export type { IndustryId, MoneyTier };
+export { INDUSTRY_IDS, MONEY_TIER_IDS } from "../lib/brands/constants";
 
 export type ThemeCopy = {
   intro: { label: string; title: string; body: string; accept: string; skip: string };

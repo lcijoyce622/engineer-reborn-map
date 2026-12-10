@@ -1,5 +1,5 @@
 import { Icon } from "@/components/ui/Icon";
-import { INDUSTRY_IDS, MONEY_TIERS, theme, type UiAssetName } from "@/theme";
+import { INDUSTRY_IDS, MONEY_TIER_IDS, theme, type UiAssetName } from "@/theme";
 import { Section } from "./Section";
 
 const UI_NAMES: readonly UiAssetName[] = ["starFace", "star", "medallion", "crown", "coin", "sparkle", "swords", "moneyBag"];
@@ -23,7 +23,7 @@ export function IconSection() {
       </div>
       <h3 className="type-title">資金門檻</h3>
       <div className="flex flex-wrap gap-4">
-        {MONEY_TIERS.map((id) => (
+        {MONEY_TIER_IDS.map((id) => (
           <figure key={id} className="m-0 flex flex-col items-center gap-2 rounded-card bg-surface p-3">
             <div className="flex items-end gap-3">
               <Icon src={tiers[id].icon} alt={tiers[id].label} width={16} />

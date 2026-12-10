@@ -4,7 +4,7 @@ status: shipped
 size: 大
 mode: 陪跑
 branch: feat/T-002-design-system
-verified: tree:2a25974eaa057970964219725726a24b8d59826d
+verified: tree:8616a20c15aa5430b9f4604b9c7699fa26a83607
 updated: 2026-12-10
 ---
 
@@ -102,6 +102,7 @@ updated: 2026-12-10
 
 - S1 開工:從 `dev` 切 `feat/T-002-design-system`(worktree 內);檔位陪跑(大改動,上層對話指定)。
 - S2 釐清:大改動(共用元件、全域樣式、新頁面、加套件);風格經四輪小樣定 B3、樣式用 Tailwind 4、素材改 Gemini(單的需求 6、待問、不做已改,使用者同意);成就徽章素材不做。
+- S7 對齊:commit 兩筆後移到最新 dev(含 T-003),解了 `app/README.md`、`eslint.config.mjs`、`tests/README.md`、`docs/tech-v1.md` 的衝突(兩邊都留);`theme/types.ts` 改從 `lib/brands/constants.ts` 拿 id,常數檔拿掉重複的名稱;主題匯出改名 `MONEY_TIER_IDS`。重驗:`npm run check`(單元 30 條)、e2e 21 條全過。
 - S7 送出:驗收把關 7 條全部達成;commit 前使用者說沒看到設計圖本身,UI-09 退回重新確認;補傳檔案後使用者回覆「定案」。
 - S5 驗證:完整驗證 23 條自動、3 條手動全勾;關鍵測試用弄壞驗證確認抓得到錯;驗證版本 tree:2a25974eaa05。
 - S6 審查:三份改動審查沒有 🔴,使用者決定全部照建議改,已改並重驗。
@@ -124,6 +125,7 @@ updated: 2026-12-10
 - [新增] `public/theme/default/brand/logo.webp`、`public/theme/default/intro/hero.webp`、`public/theme/default/jobs/breakfast.webp`、`public/theme/default/jobs/coffee.webp`、`public/theme/default/jobs/convenience.webp`、`public/theme/default/jobs/drink.webp`、`public/theme/default/jobs/duckHead.webp`、`public/theme/default/jobs/eggCake.webp`、`public/theme/default/jobs/fastFood.webp`、`public/theme/default/jobs/fried.webp`、`public/theme/default/jobs/fruit.webp`、`public/theme/default/jobs/laundry.webp`、`public/theme/default/tiers/pension.webp`、`public/theme/default/tiers/richDad.webp`、`public/theme/default/tiers/savings.webp`、`public/theme/default/tiers/secret.webp`、`public/theme/default/tiers/severance.webp`、`public/theme/default/ui/coin.webp`、`public/theme/default/ui/crown.webp`、`public/theme/default/ui/medallion.webp`、`public/theme/default/ui/money-bag.webp`、`public/theme/default/ui/sparkle.webp`、`public/theme/default/ui/star-face.webp`、`public/theme/default/ui/star.webp`、`public/theme/default/ui/swords.webp` — 職業、裝飾、門檻、開場角色、logo 圖
 - [修改] `.claude/project.json` — `designDoc`、`designPage`
 - [修改] `scripts/serve-static.mjs` — 認得 `.webp`
+- [修改] `lib/brands/constants.ts`、`lib/brands/README.md` — 合併 T-003 後對齊:拿掉職業名、圖示 key、門檻名稱(名稱只留主題素材;使用者同意 ①)
 
 測試、文件、展示:
 
@@ -283,7 +285,7 @@ e2e 都在 `tests/e2e/design.spec.ts`,打開 `/design/`(打包版,`npm run test:
 
 ## 測試結果
 
-結果直接勾在上方測試項目。驗證版本:tree:2a25974eaa05。自動測試是寫完程式才補的,「先失敗」改用弄壞驗證佐證(註明在各條)。
+結果直接勾在上方測試項目。驗證版本:tree:8616a20c15aa(對齊 T-003 後重驗)。自動測試是寫完程式才補的,「先失敗」改用弄壞驗證佐證(註明在各條)。
 
 ## 驗收把關
 
@@ -318,6 +320,6 @@ e2e 都在 `tests/e2e/design.spec.ts`,打開 `/design/`(打包版,`npm run test:
 
 ## 備註
 
-- 合併時跟 T-003 對齊:`theme/types.ts` 的 `IndustryId`、`MoneyTier` 改成從 `lib/brands/constants.ts` 引用,值照技術設計不變;如果 T-003 先合,這張合之前先改。
+- 已跟 T-003 對齊(見階段紀錄 S7 對齊)。
 - 素材原圖已交回;便利商店圖示等使用者重生,換上之前 UI-07 不勾;ERR-03 等素材到齊才驗(缺圖會 404 印錯誤)。
 - 文件要更新的見作法 18。

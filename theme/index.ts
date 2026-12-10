@@ -6,5 +6,5 @@ import type { Theme } from "./types";
 
 export const theme: Theme = { copy, assets };
 
-export { INDUSTRY_IDS, MONEY_TIERS } from "./types";
+export { INDUSTRY_IDS, MONEY_TIER_IDS } from "./types";
 export type { ColoredAsset, IndustryId, MoneyTier, Theme, ThemeAssets, ThemeCopy, UiAssetName } from "./types";

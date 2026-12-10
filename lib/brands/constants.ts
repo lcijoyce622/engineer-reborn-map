@@ -16,44 +16,39 @@ export type IndustryId = (typeof INDUSTRY_IDS)[number];
 
 export type IndustryInfo = {
   id: IndustryId;
-  /** 產業名,例如「飲料」 */
+  /** 產業名,例如「飲料」;轉生職業名、圖示、顏色是給人看的,在主題素材 theme/ */
   name: string;
-  /** 轉生職業名,例如「珍奶鍊金術師」 */
-  jobName: string;
-  /** 職業圖示的 key;圖示檔用職業 id 命名 */
-  iconKey: IndustryId;
 };
 
 export const INDUSTRIES: Record<IndustryId, IndustryInfo> = {
-  drink: { id: "drink", name: "飲料", jobName: "珍奶鍊金術師", iconKey: "drink" },
-  fried: { id: "fried", name: "炸物", jobName: "炸物狂戰士", iconKey: "fried" },
-  fastFood: { id: "fastFood", name: "速食", jobName: "漢堡聖騎士", iconKey: "fastFood" },
-  convenience: { id: "convenience", name: "超商", jobName: "二十四小時守門人", iconKey: "convenience" },
-  eggCake: { id: "eggCake", name: "雞蛋糕", jobName: "模具鑄造師", iconKey: "eggCake" },
-  duckHead: { id: "duckHead", name: "東山鴨頭", jobName: "滷炸雙修道士", iconKey: "duckHead" },
-  fruit: { id: "fruit", name: "芭樂", jobName: "果實德魯伊", iconKey: "fruit" },
-  breakfast: { id: "breakfast", name: "早餐", jobName: "晨曦召喚師", iconKey: "breakfast" },
-  coffee: { id: "coffee", name: "咖啡", jobName: "手沖吟遊詩人", iconKey: "coffee" },
-  laundry: { id: "laundry", name: "自助洗衣", jobName: "無人值守魔導士", iconKey: "laundry" },
+  drink: { id: "drink", name: "飲料" },
+  fried: { id: "fried", name: "炸物" },
+  fastFood: { id: "fastFood", name: "速食" },
+  convenience: { id: "convenience", name: "超商" },
+  eggCake: { id: "eggCake", name: "雞蛋糕" },
+  duckHead: { id: "duckHead", name: "東山鴨頭" },
+  fruit: { id: "fruit", name: "芭樂" },
+  breakfast: { id: "breakfast", name: "早餐" },
+  coffee: { id: "coffee", name: "咖啡" },
+  laundry: { id: "laundry", name: "自助洗衣" },
 };
 
-/** 由低到高;判斷時從高往低找第一個符合的門檻 */
+/** 由低到高;判斷時從高往低找第一個符合的門檻。門檻名稱(例如「遣散費就夠」)在主題素材 theme/ */
 export const MONEY_TIER_IDS = ["severance", "savings", "pension", "richDad", "secret"] as const;
 export type MoneyTier = (typeof MONEY_TIER_IDS)[number];
 
 export type MoneyTierInfo = {
   id: MoneyTier;
-  name: string;
   /** 總投資最小值達到這個金額(新台幣元,含)就算這一級;null = 總投資未公開 */
   minAmount: number | null;
 };
 
 export const MONEY_TIERS: Record<MoneyTier, MoneyTierInfo> = {
-  severance: { id: "severance", name: "遣散費就夠", minAmount: 0 },
-  savings: { id: "savings", name: "要動到存款", minAmount: 500_000 },
-  pension: { id: "pension", name: "要動到退休金", minAmount: 1_500_000 },
-  richDad: { id: "richDad", name: "需要富爸爸天賦", minAmount: 3_000_000 },
-  secret: { id: "secret", name: "大人的祕密", minAmount: null },
+  severance: { id: "severance", minAmount: 0 },
+  savings: { id: "savings", minAmount: 500_000 },
+  pension: { id: "pension", minAmount: 1_500_000 },
+  richDad: { id: "richDad", minAmount: 3_000_000 },
+  secret: { id: "secret", minAmount: null },
 };
 
 export const FEE_KEYS = ["franchiseFee", "deposit", "royalty", "fitout", "totalInvestment"] as const;
