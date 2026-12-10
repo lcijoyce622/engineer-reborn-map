@@ -15,9 +15,9 @@
     "host": "github",
     "url": "",
     "projectId": "",
-    "branchFrom": "main",
+    "branchFrom": "dev",
     "branchPattern": "feat/<ticket>-<name>",
-    "mrTarget": "main",
+    "mrTarget": "dev",
     "mrTitle": "<ticket> <summary>",
     "commitFormat": "",
     "reviewer": ""

@@ -57,7 +57,7 @@
 | 版面外框 | 頂欄(地圖／清單切換、資料更新日期)、手機底部分頁、頁尾(重看開場、OpenStreetMap 標示)、`/about` 免責聲明頁 | 共用 | `app/layout.tsx`、`app/_components/shell/`、`app/about/page.tsx` | 新增 |
 | 開場與錯誤頁 | 第一次進站的系統提示、404 | 共用 | `app/_components/intro/`、`app/not-found.tsx` | 新增 |
 | 爬蟲 | 讀品牌名單 → 抓 → 解析 → 整理 → 補公司資料 → 轉座標 → 合併上次資料 → 驗證 → 寫檔 | 共用(資料來源) | `crawler/` | 新增 |
-| 排程 | 每週跑爬蟲,跑完一律 commit 一版;檢查和打包 | 共用 | `.github/workflows/` | 新增 |
+| 排程 | 每週跑爬蟲,資料開 PR 到 dev、檢查通過自動合併;檢查和打包 | 共用 | `.github/workflows/` | 新增 |
 
 ## 資料流
 
@@ -267,8 +267,9 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 ## 紀錄與追查
 
 - 爬蟲每次跑完在排程摘要(GitHub Actions job summary)列:每個品牌的結果、錯誤代碼、哪些是 `stale`、資料有變化的品牌、新出現或改變的網址、被丟掉的連結。
-- 每次跑完一律 commit 一版(資料更新日期每週都是新的,也讓排程不會因 60 天沒活動被 GitHub 停用);commit 訊息寫這次成功、過時、移除各幾個品牌。品牌資料的實際變化看 commit 差異。
-- 用排程內建權限推上去的 commit 不會觸發其他檢查流程,所以爬蟲 job 在 commit 前自己跑一次型別檢查和打包;主分支不設「只能透過 PR 合併」的保護。Cloudflare 照常收到推送並部署。
+- 每次跑完一律存一版、開 PR 到 dev(資料更新日期每週都是新的,也讓排程不會因 60 天沒活動被 GitHub 停用);PR 標題寫這次成功、過時、移除各幾個品牌。品牌資料的實際變化看 PR 差異。
+- 爬蟲 PR 自動檢查通過後自動合併。排程用內建權限開的 PR 不會觸發檢查,要用專用權限(GitHub App 或細粒度權杖)開 PR。
+- 分支流程:功能分支 → dev(PR)→ 不定期 dev → main(PR)。main 有保護:只能透過 PR、檢查 `check` 要通過、不能強制推送或刪除。Cloudflare 正式站只部署 main,dev 有預覽網址。
 
 ## 相容與上線順序
 
@@ -318,3 +319,4 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 - 2026-12-10:地圖底圖先用 OpenStreetMap 官方圖磚。重新考慮的時機:流量變大或收到官方限制時,改用有免費額度的圖磚服務。
 - 2026-12-10:加爬蟲防護(只抓名單網址、只讀文字、轉址和連結限同網域、大小與逾時上限、新網址列進摘要)和套件防護(鎖版本、Dependabot、外掛鎖雜湊值)。不採用:Google 安全瀏覽檢查(要申請金鑰,放許願池 W-006)。重新考慮的時機:品牌數量多到人工掃不完網址時。
 - 2026-12-10:試做地圖成功(T-001)。點合併用 `react-leaflet-cluster`,要自己引入它的兩個樣式檔;點的圖示用 `L.divIcon`,不用 Leaflet 預設圖檔(打包後路徑會跑掉)。不採用:MapLibre GL 備案。重新考慮的時機:點數超過 2000 或要做向量圖磚時。
+- 2026-12-10:改分支流程:功能分支合回 dev,不定期把 dev 合回 main 才部署正式站;main 開保護(只能 PR、檢查要過、不能強推或刪除)。爬蟲改成開 PR 到 dev、檢查通過自動合併。不採用:爬蟲直接推 main(main 已有保護)。代價:爬蟲資料要等 dev 合回 main 才會上正式站。重新考慮的時機:整個專案做完後再調整分支流程。
