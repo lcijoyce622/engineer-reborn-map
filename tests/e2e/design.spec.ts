@@ -1,13 +1,9 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { CONTRAST_PAIRS, TOKEN_COUNT } from "../../app/design/_components/tokens";
 import { INDUSTRY_IDS, MONEY_TIER_IDS, theme } from "../../theme";
+import { AA_LARGE, AA_NORMAL, MIN_FOCUS_OUTLINE_PX, MIN_TOUCH_PX, MOBILE, contrastRatio } from "./a11y";
 
 const DESIGN_URL = "/design/";
-const MOBILE = { width: 375, height: 812 };
-const MIN_TOUCH_PX = 44;
-const MIN_FOCUS_OUTLINE_PX = 2;
-const AA_NORMAL = 4.5;
-const AA_LARGE = 3;
 const KB = 1024;
 
 const STATES = ["normal", "hover", "active", "disabled", "selected"] as const;
@@ -92,27 +88,18 @@ test.describe("設計範例頁", () => {
     await page.goto(DESIGN_URL);
     const rows = page.locator("[data-contrast-row]");
     await expect(rows).toHaveCount(CONTRAST_PAIRS.length);
-    const results = await rows.evaluateAll((els) => {
-      const channel = (v: number) => {
-        const c = v / 255;
-        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-      };
-      const lum = (rgb: string) => {
-        const [r, g, b] = (rgb.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
-        return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-      };
-      return els.map((el) => {
+    const styles = await rows.evaluateAll((els) =>
+      els.map((el) => {
         const s = getComputedStyle(el);
-        const a = lum(s.color);
-        const b = lum(s.backgroundColor);
         return {
           label: el.querySelector("span")?.textContent,
           large: el.getAttribute("data-large") === "true",
+          color: s.color,
           background: s.backgroundColor,
-          ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05),
         };
-      });
-    });
+      }),
+    );
+    const results = styles.map((row) => ({ ...row, ratio: contrastRatio(row.color, row.background) }));
     for (const row of results) {
       expect(row.background, `${row.label}`).not.toBe("rgba(0, 0, 0, 0)");
       expect(row.ratio, `${row.label} ${row.ratio.toFixed(2)}`).toBeGreaterThanOrEqual(row.large ? AA_LARGE : AA_NORMAL);
