@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
+import { loadBrands } from "@/lib/data/loadBrands";
+import { theme } from "@/theme";
+import { ListView } from "../_components/list/ListView";
+
+export const metadata: Metadata = { title: theme.copy.list.pageTitle };
+
 export default function ListPage() {
-  // 暫時頁:T-007 做清單時換掉
-  return (
-    <main className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="type-heading">清單</h1>
-      <p className="type-body">清單準備中</p>
-    </main>
-  );
+  const { brands } = loadBrands();
+  return <ListView brands={brands} />;
 }

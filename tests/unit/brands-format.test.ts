@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { formatCount, formatDate, formatMoney } from "../../lib/brands/format";
+import { formatArea, formatCount, formatDate, formatMoney, formatStoreCount, isMoneyDisclosed } from "../../lib/brands/format";
 import type { Money } from "../../lib/brands/types";
 
 const money = (min: number | null, max: number | null, period: Money["period"] = "once"): Money => ({
@@ -48,4 +48,20 @@ test("ERR-02 不是日期的字串", () => {
   expect(() => formatDate("not-a-date")).toThrow(RangeError);
   expect(() => formatDate("not-a-date")).toThrow(expect.objectContaining({ message: expect.stringContaining("not-a-date") }));
   expect(() => formatDate("")).toThrow(RangeError);
+});
+
+test("UNIT-03 門市數、坪數、金額是否公開", () => {
+  expect(formatStoreCount({ direct: 5, franchise: 40 })).toBe("直營 5／加盟 40");
+  expect(formatStoreCount({ direct: null, franchise: 18 })).toBe("加盟 18");
+  expect(formatStoreCount({ direct: 3, franchise: null })).toBe("直營 3");
+  expect(formatStoreCount({ direct: null, franchise: null })).toBe("—");
+  expect(formatStoreCount({ direct: 0, franchise: 1234 })).toBe("直營 0／加盟 1,234");
+  expect(formatArea({ min: 10, max: 20 })).toBe("10–20 坪");
+  expect(formatArea({ min: 10, max: null })).toBe("10 坪起");
+  expect(formatArea({ min: null, max: 20 })).toBe("最高 20 坪");
+  expect(formatArea({ min: 8, max: 8 })).toBe("8 坪");
+  expect(isMoneyDisclosed(undefined)).toBe(false);
+  expect(isMoneyDisclosed(money(null, null))).toBe(false);
+  expect(isMoneyDisclosed(money(null, 5))).toBe(true);
+  expect(isMoneyDisclosed(money(0, null))).toBe(true);
 });
