@@ -1,10 +1,10 @@
 ---
 ticket: T-002
-status: shipped
+status: done
 size: 大
 mode: 陪跑
 branch: feat/T-002-design-system
-verified: tree:8616a20c15aa5430b9f4604b9c7699fa26a83607
+verified: tree:ac74d2c75a1432da670032ed57a2fb49d554fb47
 updated: 2026-12-10
 ---
 
@@ -103,7 +103,9 @@ updated: 2026-12-10
 - S1 開工:從 `dev` 切 `feat/T-002-design-system`(worktree 內);檔位陪跑(大改動,上層對話指定)。
 - S2 釐清:大改動(共用元件、全域樣式、新頁面、加套件);風格經四輪小樣定 B3、樣式用 Tailwind 4、素材改 Gemini(單的需求 6、待問、不做已改,使用者同意);成就徽章素材不做。
 - S7 對齊:commit 兩筆後移到最新 dev(含 T-003),解了 `app/README.md`、`eslint.config.mjs`、`tests/README.md`、`docs/tech-v1.md` 的衝突(兩邊都留);`theme/types.ts` 改從 `lib/brands/constants.ts` 拿 id,常數檔拿掉重複的名稱;主題匯出改名 `MONEY_TIER_IDS`。重驗:`npm run check`(單元 30 條)、e2e 21 條全過。
-- S7 送出:驗收把關 7 條全部達成;commit 前使用者說沒看到設計圖本身,UI-09 退回重新確認;補傳檔案後使用者回覆「定案」。
+- S8 回饋:寫回潛規則表兩條;單元測試設定補 `@/` 別名(改前 `theme/types.ts` 用 `@/` 會報「Cannot find package '@/lib/brands/constants'」,改後單元 30 條、e2e 21 條全過);單和 plan 改 done。
+- S7 送出:PR #3 開到 dev。
+- S7 送出(前):驗收把關 7 條全部達成;commit 前使用者說沒看到設計圖本身,UI-09 退回重新確認;補傳檔案後使用者回覆「定案」。
 - S5 驗證:完整驗證 23 條自動、3 條手動全勾;關鍵測試用弄壞驗證確認抓得到錯;驗證版本 tree:2a25974eaa05。
 - S6 審查:三份改動審查沒有 🔴,使用者決定全部照建議改,已改並重驗。
 - S4 實作:主對話自己做(元件、樣式、範例頁彼此綁在一起,多數步驟標【難】,沒派便宜模型);停下來問 0 次、升級 0 次。實作時補的(沒寫在 plan 的小決定):Button 多一個 `ghostOnDark`(提示框裡的「略過」)、多三個文字樣式 `type-button-sm`、`type-button-lg`、`type-chip`、多一個 `CloseIcon.tsx`、範例頁元件狀態多一格「焦點」、ERR-02 的判斷改成看動畫名稱(樣本用 animation 不用 transition)。測試是寫完程式才寫,先失敗的佐證改用弄壞驗證補(S5)。
@@ -125,6 +127,8 @@ updated: 2026-12-10
 - [新增] `public/theme/default/brand/logo.webp`、`public/theme/default/intro/hero.webp`、`public/theme/default/jobs/breakfast.webp`、`public/theme/default/jobs/coffee.webp`、`public/theme/default/jobs/convenience.webp`、`public/theme/default/jobs/drink.webp`、`public/theme/default/jobs/duckHead.webp`、`public/theme/default/jobs/eggCake.webp`、`public/theme/default/jobs/fastFood.webp`、`public/theme/default/jobs/fried.webp`、`public/theme/default/jobs/fruit.webp`、`public/theme/default/jobs/laundry.webp`、`public/theme/default/tiers/pension.webp`、`public/theme/default/tiers/richDad.webp`、`public/theme/default/tiers/savings.webp`、`public/theme/default/tiers/secret.webp`、`public/theme/default/tiers/severance.webp`、`public/theme/default/ui/coin.webp`、`public/theme/default/ui/crown.webp`、`public/theme/default/ui/medallion.webp`、`public/theme/default/ui/money-bag.webp`、`public/theme/default/ui/sparkle.webp`、`public/theme/default/ui/star-face.webp`、`public/theme/default/ui/star.webp`、`public/theme/default/ui/swords.webp` — 職業、裝飾、門檻、開場角色、logo 圖
 - [修改] `.claude/project.json` — `designDoc`、`designPage`
 - [修改] `scripts/serve-static.mjs` — 認得 `.webp`
+- [修改] `vitest.config.mts` — 單元測試認得 `@/`(跟 `tsconfig.json` 一致;使用者決定在這個 PR 修)
+- [修改] `docs/pitfalls.md` — 補兩條潛規則(減少動態全站生效、樣式名稱要逐字寫)
 - [修改] `lib/brands/constants.ts`、`lib/brands/README.md` — 合併 T-003 後對齊:拿掉職業名、圖示 key、門檻名稱(名稱只留主題素材;使用者同意 ①)
 
 測試、文件、展示:

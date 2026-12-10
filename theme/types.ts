@@ -1,8 +1,8 @@
 // 職業和資金門檻的 id 由品牌領域定義(lib/brands/constants.ts);主題只負責給人看的名稱、圖示、顏色。
-import type { IndustryId, MoneyTier } from "../lib/brands/constants";
+import type { IndustryId, MoneyTier } from "@/lib/brands/constants";
 
 export type { IndustryId, MoneyTier };
-export { INDUSTRY_IDS, MONEY_TIER_IDS } from "../lib/brands/constants";
+export { INDUSTRY_IDS, MONEY_TIER_IDS } from "@/lib/brands/constants";
 
 export type ThemeCopy = {
   intro: { label: string; title: string; body: string; accept: string; skip: string };
