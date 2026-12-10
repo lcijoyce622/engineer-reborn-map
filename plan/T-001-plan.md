@@ -1,6 +1,6 @@
 ---
 ticket: T-001
-status: verifying
+status: shipped
 size: 大
 mode: 陪跑
 branch: feat/T-001-skeleton
@@ -136,17 +136,17 @@ updated: 2026-12-10
   - 預期:前兩個 200,`/abc/` 回 404 和 `out/404.html` 的內容
   - 判斷:狀態碼完全相等
   - 佐證:指令輸出
-- [ ] **ACT-05** GitHub 檢查流程綠燈(AC-4)— 手動,需要推送
+- [x] **ACT-05** GitHub 檢查流程綠燈(AC-4)— 手動,需要推送 — ✅ PR #1 最新一次(含 audit)CI `check` pass(58s)(佐證:`gh pr checks 1`;來源:GitHub)
   - 前置:作法 13 推上去開 PR
   - 預期:CI 每一步都通過
   - 判斷:`gh pr checks` 全部 pass
   - 佐證:`gh pr checks` 輸出
-- [ ] **ACT-06** Dependabot 開著、外掛鎖雜湊值(AC-6)— 手動
+- [x] **ACT-06** Dependabot 開著、外掛鎖雜湊值(AC-6)— 手動 — ✅ 漏洞警示 API 回 204、自動修補 enabled=true、開著的漏洞 0 筆;ci.yml 2 個 `uses:` 都是 40 字雜湊值(佐證:gh api、grep 輸出)
   - 步驟:1. `gh api repos/<帳號>/engineer-reborn-map/vulnerability-alerts`(開啟漏洞警示)2. 看 `ci.yml` 的 `uses:`
   - 預期:漏洞警示已啟用;每個 `uses:` 後面是 40 字的雜湊值
   - 判斷:API 回 204;`grep -E "uses: .+@[0-9a-f]{40}"` 行數等於 `uses:` 總行數
   - 佐證:指令輸出
-- [ ] **ACT-07** Cloudflare 自動部署(AC-4)— 手動,需要使用者登入 Cloudflare
+- [ ] **ACT-07** Cloudflare 自動部署(AC-4)— 手動,需要使用者登入 Cloudflare — ⏳ 測不到(要合併到 main 後才會部署;等使用者同意合併)。已確認:Cloudflare Pages 已連 repo,main 第一次建置因沒有 package.json 失敗、沒有部署(佐證:使用者提供的建置紀錄截圖)
   - 前置:作法 14 完成;PR 合併到 main
   - 預期:Cloudflare 自動部署;`*.pages.dev` 打開看到「轉生準備中」;`/spike-map/` 看得到地圖
   - 判斷:頁面文字相符;`gh run list --branch main --workflow CI --limit 1 --json conclusion,headSha` 是 success 且 headSha 等於合併 commit;Cloudflare 部署紀錄上的 commit 等於合併 commit
@@ -201,7 +201,22 @@ updated: 2026-12-10
 
 ## 驗收把關
 
-(驗證完填)
+派 acceptance-reviewer(大改動,過程中有 🔴 → 照規定派)。把關版本:tree:defcf08ff63aec9894ef64fd593b161c6ce16021;第 1 次把關。
+
+| 驗收條件 | 第一段(只看單和改動) | 結果 | 對應測試 | 改在哪 | 說明 |
+|---|---|---|---|---|---|
+| AC-1 全新複製照 README 裝起來看到空網站 | 不適用 | ✅ 達成 | UI-01、ACT-01 | `README.md`、`app/page.tsx`、`app/layout.tsx`、`package.json`、`.nvmrc` | README 的安裝步驟跟 ACT-01 一致;UI-01 檢查標題和「轉生準備中」 |
+| AC-2 型別、lint、單元、e2e 全過 | 不適用 | ✅ 達成 | ACT-01、ACT-02、ACT-04 | `package.json`、`vitest.config.mts`、`playwright.config.ts`、`tests/` | 乾淨副本 `npm run check`、`test:e2e` 結束碼 0;PR 上 CI 通過 |
+| AC-3 lint 邊界每條故意違反都報錯 | 不適用 | ✅ 達成 | ACT-03 | `eslint.config.mjs` | 重跑六個違反情境,全部結束碼 1、報 `no-restricted-imports`;`scripts/serve-static.mjs` 結束碼 0 |
+| AC-4 推到主分支後 CI 通過、Cloudflare 自動部署、pages.dev 是最新版 | 不適用 | ⚠️ 待確認 | ACT-05、ACT-07 | `.github/workflows/ci.yml`;Cloudflare 設定 | ACT-07 要合併到 main 後才會部署;ACT-05 綠燈是在 PR 上,main 上的 CI 還沒跑過。合併後補驗:main CI success、Cloudflare 部署的 commit 等於合併 commit、pages.dev 和 `/spike-map/` 打得開 |
+| AC-5 打包版試做地圖 3 點、縮小合併成數字、主控台沒錯 | 不適用 | ✅ 達成 | UI-02、UI-03 | `app/spike-map/`、`tests/e2e/smoke.spec.ts:22-47` | 合併數字「2」加一個單獨的點,點開後 2 個點;主控台 error 0 筆 |
+| AC-6 Dependabot 已啟用、排程外掛都用雜湊值 | 不適用 | ✅ 達成 | ACT-06 | `.github/dependabot.yml`、`.github/workflows/ci.yml:19-20` | 漏洞警示 204、自動修補 enabled;兩個外掛鎖 40 字雜湊值 |
+| AC-7 試做失敗時記下改用備案和原因 | 不適用 | ✅ 達成 | ACT-08 | `docs/tech-v1.md:288`、`docs/tech-v1.md:320` | 試做成功;技術設計寫了「成功」、不採用備案和重新考慮時機 |
+
+- 多做的:不適用(大改動)
+- 超出範圍:沒有(腳本結果)
+- 影響範圍少列:大改動不在這裡查
+- 補充:「打包失敗時不上線」由 Cloudflare 機制保證,使用者決定不實測;實際上 main 第一次建置失敗時沒有部署
 
 ## 審查結果
 
