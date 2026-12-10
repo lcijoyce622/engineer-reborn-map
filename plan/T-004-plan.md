@@ -1,6 +1,6 @@
 ---
 ticket: T-004
-status: shipped
+status: done
 size: 大
 mode: 陪跑
 branch: feat/T-004-shell
@@ -84,6 +84,8 @@ updated: 2026-12-10
 - S5 快速檢查:`npm run check` 過;e2e 37 條連跑 3 遍全過(UI-08 滑過改成等底色換掉再量,判斷不變)。3100 埠被另一個專案的伺服器佔用,e2e 改用暫時設定開在 3101。
 - S6 審查後修改完成:`npm run check` 過(單元 34 條、0 漏洞);e2e 打包版 37 條全過(暫時設定開在 3101,3100 被另一個專案佔用)。
 - S5 完整驗證:測試項目全勾附佐證;UI-03 做弄壞驗證;驗證版本 tree:8b0d3087。驗收把關第 1 次全部 ✅;合回前打包全套 37 條全過。
+- S7 送出:commit `d903c37`、`f1c4f61`;PR #5 到 dev。
+- S8 回饋:任務紀錄、審查結算、一筆大方向已記;`docs/pitfalls.md` 補三條(使用者同意)。
 
 ## 修改檔案
 
@@ -115,6 +117,7 @@ updated: 2026-12-10
 - [新增] `tests/e2e/shell.spec.ts` — 外框 e2e
 - [新增] `tests/e2e/a11y.ts` — e2e 共用的無障礙門檻和對比計算
 - [修改] `tests/e2e/design.spec.ts` — 改用 `a11y.ts`
+- [修改] `docs/pitfalls.md` — 潛規則補三條(S8 寫回)
 - [修改] `tests/README.md`、`app/README.md`、`lib/brands/README.md`、`theme/README.md` — 檔案說明
 - [新增] `app/_components/shell/README.md`、`app/_components/intro/README.md`
 - [修改] `docs/tech-v1.md` — 共用接口加 `formatDate`
