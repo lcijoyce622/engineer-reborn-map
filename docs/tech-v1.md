@@ -311,7 +311,7 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 - 2026-12-10:爬蟲用 TypeScript,放同一個專案。不採用:Python(資料格式要兩種語言各寫一份)。重新考慮的時機:需要執行網頁程式才看得到內容的品牌變多時。
 - 2026-12-10:網站放 Cloudflare Pages。不採用:GitHub Pages(流量有建議上限)。重新考慮的時機:Cloudflare 免費方案條件改變時。
 - 2026-12-10:資料檔存進程式碼庫。不採用:部署時重爬(爬失敗就沒有上一版可用)。重新考慮的時機:資料檔超過 5 MB 時。
-- 2026-12-10:套件:Next、React、TypeScript、Leaflet、react-leaflet、點合併套件、zod、cheerio、Vitest、Playwright、ESLint。
+- 2026-12-10:套件:Next、React、TypeScript、Leaflet、react-leaflet、點合併套件、zod、cheerio、Vitest、Playwright、ESLint。cheerio 延到 T-006 才裝(T-001 時它底下的 css-what 有 3 個中度漏洞,修好的版本不相容)。
 - 2026-12-10:每個品牌產生一頁 `/brands/<id>` 做 SEO;地圖和清單上用 `?brand=<id>` 開面板。
 - 2026-12-10:第一張單是建骨架,第二張是設計規範,畫面單都排在設計規範之後(設計規範要有能跑的專案才做得出範例頁)。
 - 2026-12-10:爬蟲每次跑完一律 commit。不採用:有變化才 commit(抓取時間每次都變;60 天沒活動排程會被停用)。

@@ -4,7 +4,7 @@ status: verifying
 size: 大
 mode: 陪跑
 branch: feat/T-001-skeleton
-verified: tree:8e58c519a1491c90a5af78ef95133c5d9bde400c
+verified: tree:860d3ae9ed2a9dd33a1fadf044e1300632298903
 updated: 2026-12-10
 ---
 
@@ -35,7 +35,7 @@ updated: 2026-12-10
 
 ## 作法
 
-1. `package.json`、`.nvmrc`｜套件和指令｜Node 22(`.nvmrc` 寫 `22`);dependencies:`next@16.5.1`、`react@19.3.1`、`react-dom@19.3.1`、`leaflet@1.9.4`、`react-leaflet@5.0.0`、`react-leaflet-cluster@4.1.3`、`zod@4.6.7`、`cheerio@1.2.0`;devDependencies:`typescript@5.9.3`、`@types/node@22.20.7`、`@types/react@19.3.3`、`@types/react-dom@19.3.0`、`@types/leaflet@1.9.23`、`eslint@10.16.0`、`eslint-config-next@16.5.1`、`vitest@5.1.2`、`@playwright/test@1.65.2`;scripts:`dev`、`build`、`typecheck`、`lint`、`test:unit`、`test:e2e`、`check`(typecheck+lint+test:unit)｜指令名稱新定(task-board 只有 dev、build、lint、test)｜UI-01、ACT-01
+1. `package.json`、`.nvmrc`｜套件和指令｜Node 22(`.nvmrc` 寫 `22`);dependencies:`next@16.5.1`、`react@19.3.1`、`react-dom@19.3.1`、`leaflet@1.9.4`、`react-leaflet@5.0.0`、`react-leaflet-cluster@4.1.3`、`zod@4.6.7`(cheerio 延到 T-006,見單的「不做」);devDependencies:`typescript@5.9.3`、`@types/node@22.20.7`、`@types/react@19.3.3`、`@types/react-dom@19.3.0`、`@types/leaflet@1.9.23`、`eslint@10.16.0`、`eslint-config-next@16.5.1`、`vitest@5.1.2`、`@playwright/test@1.65.2`;scripts:`dev`、`build`、`typecheck`、`lint`、`test:unit`、`test:e2e`、`check`(typecheck+lint+test:unit)｜指令名稱新定(task-board 只有 dev、build、lint、test)｜UI-01、ACT-01
 2. `next.config.ts`｜Next 設定｜`output: "export"`、`images: { unoptimized: true }`、`trailingSlash: true`、`reactStrictMode: true`｜新寫｜ACT-02
 3. `tsconfig.json`｜型別設定｜`strict: true`、路徑別名 `@/*` 指到專案根目錄｜沿用 `~/code/task-board/tsconfig.json`｜ACT-01
 4. `app/layout.tsx`、`app/page.tsx`｜根版面、暫時首頁｜`<html lang="zh-Hant">`;標題「軟體工程師失業轉生地圖」;首頁只顯示網站名稱和一行「轉生準備中」｜新寫,放畫面層｜UI-01
@@ -82,7 +82,8 @@ updated: 2026-12-10
 - [修改] `docs/tech-v1.md` — 試做結果、決策紀錄
 - [修改] `docs/architecture.md` — lint 第 5 條放行 `scripts/`(plan 審查決定);補「試做頁、暫時頁」放哪、lint 涵蓋範圍和限制(改動審查決定)
 - [修改] `.gitignore` — 排除 `*.tsbuildinfo`、`next-env.d.ts`(改動審查,使用者同意)
-- [修改] `tickets/T-001.md` — 需求 4、5(plan 審查決定)
+- [修改] `tickets/T-001.md` — 需求 4、5(plan 審查決定);需求 8 拿掉 cheerio、「不做」補一句(css-what 漏洞,使用者決定)
+- [修改] `tickets/T-006.md` — 備註:開工時再裝 cheerio(使用者決定)
 
 測試、文件、展示:
 
@@ -189,7 +190,7 @@ updated: 2026-12-10
 
 ## 測試結果
 
-結果直接勾在上方測試項目。驗證版本:tree:8e58c519a1491c90a5af78ef95133c5d9bde400c(本機項目;ACT-05～07 等推送和 Cloudflare)。
+結果直接勾在上方測試項目。驗證版本:tree:860d3ae9ed2a9dd33a1fadf044e1300632298903(本機項目;ACT-05～07 等推送和 Cloudflare)。
 
 ## 驗收把關
 
