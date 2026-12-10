@@ -3,12 +3,18 @@
 ## 檔案
 
 - `unit/smoke.test.ts`:Vitest 煙霧測試,確認測試工具能跑。
+- `unit/brand-builder.ts`:測試用品牌產生器(`makeBrand`、`makeFile`)。
+- `unit/brands-derive.test.ts`:資金門檻、篩選、排序。
+- `unit/brands-format.test.ts`:金額和數量顯示格式。
+- `unit/brands-schema.test.ts`:資料格式驗證和範例檔。
+- `unit/load-brands.test.ts`:讀資料檔和三種錯誤。
+- `fixtures/brands/`:`not-json.json`(不是 JSON)、`invalid-url.json`(網址是 `javascript:`),給 `load-brands.test.ts` 用。
 - `e2e/smoke.spec.ts`:Playwright,測首頁(UI-01)和試做地圖(UI-02、UI-03);地圖圖磚請求在測試裡攔截,不打外網。
 
 ## 怎麼跑
 
 - 單元測試:`npm run test:unit`(只跑 `**/*.test.ts`,排除 `tests/e2e/`)。
-- e2e:`npm run test:e2e`(先 `npm run build`,再用 `scripts/serve-static.mjs` 開在 3100;只跑 Chromium)。第一次要 `npx playwright install chromium`。
+- e2e:`npm run test:e2e`(先用範例檔 `data/fixtures/brands.sample.json` 打包 `npm run build`,再用 `scripts/serve-static.mjs` 開在 3100;只跑 Chromium)。第一次要 `npx playwright install chromium`。
 
 ## 對外的接口
 

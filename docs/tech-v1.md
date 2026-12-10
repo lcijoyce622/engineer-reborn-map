@@ -123,7 +123,11 @@ type Result<T, C extends string> =
   | { status: 'ok'; value: T }
   | { status: 'error'; error: { code: C; message: string } };
 
-// lib/data:打包時唯一的讀取入口;檔案不見或格式不對直接丟錯,讓打包失敗(網站維持上一版)
+// lib/brands/schema.ts:整份資料檔驗證(爬蟲寫檔前、網站打包時共用);錯誤訊息一個問題一行,寫出哪個品牌哪個欄位
+// 例:- brands[2](id: pearl-lab).franchiseUrl:只收 https 網址
+function parseBrandsFile(input: unknown): Result<BrandsFile, 'INVALID_BRANDS_FILE'>;
+
+// lib/data/loadBrands.ts:打包時唯一的讀取入口;讀 BRANDS_FILE(沒設就讀 data/brands.json);檔案不見或格式不對直接丟錯,讓打包失敗(網站維持上一版)
 function loadBrands(): BrandsFile;
 
 // lib/brands/derive.ts:純計算
@@ -132,6 +136,11 @@ function matchesFilter(brand: Brand, filter: BrandFilter): boolean;
 function sortBrands(brands: Brand[], sort: BrandSort): Brand[];
 type BrandFilter = { industries: IndustryId[]; tiers: MoneyTier[]; query: string };
 type BrandSort = 'totalInvestmentAsc' | 'franchiseFeeAsc' | 'storeCountDesc' | 'fetchedAtDesc';
+// 排序:沒公開的排最後,同值依 id;門市數 = 直營 + 加盟
+
+// lib/brands/format.ts:顯示格式
+function formatMoney(money: Money | undefined): string;  // 「80–120 萬」「35 萬起」「最高 120 萬」「8,000 元」「每月 3,000 元」「未公開」
+function formatCount(value: number | null): string;      // 「1,234」;null →「—」
 
 // app/_components/filters:網址 ↔ 篩選條件;讀不懂的參數忽略,不報錯
 function filterFromSearchParams(params: URLSearchParams): BrandFilter;
@@ -206,7 +215,7 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 
 ## 常數與設定
 
-- `lib/brands/constants.ts`:10 種產業(id、產業名、職業名、圖示 key)、5 級資金門檻(id、名稱、門檻金額)。
+- `lib/brands/constants.ts`:10 種產業 `INDUSTRIES`(id、產業名、職業名、圖示 key)、5 級資金門檻 `MONEY_TIERS`(id、名稱、門檻金額)、費用項目 `FEE_KEYS`、排序 `BRAND_SORTS`、爬蟲錯誤代碼 `CRAWL_ERROR_CODES`(品牌的 stale 原因用到,所以放品牌領域)、金額顯示文字 `MONEY_TEXT`。
 - `crawler/config.ts`:抓取間隔 `FETCH_DELAY_MS`(預設 10000,網站要求更長就照它)、`GEOCODE_DELAY_MS`(1100)、`USER_AGENT`(寫網站名稱和專案網址)、`ABORT_FAILURE_RATIO`(0.5)、`MAX_RESPONSE_BYTES`(2 MB)、`FETCH_TIMEOUT_MS`(30000)、`ALLOWED_LINK_HOSTS`(官網以外允許的連結網域,v1 只有 LINE 官方網域)。
 - `theme/default/copy.ts`:所有給人看的梗文案和錯誤文字。
 - 設計 token:照設計規範(設計規範單定)。
@@ -320,3 +329,5 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 - 2026-12-10:加爬蟲防護(只抓名單網址、只讀文字、轉址和連結限同網域、大小與逾時上限、新網址列進摘要)和套件防護(鎖版本、Dependabot、外掛鎖雜湊值)。不採用:Google 安全瀏覽檢查(要申請金鑰,放許願池 W-006)。重新考慮的時機:品牌數量多到人工掃不完網址時。
 - 2026-12-10:試做地圖成功(T-001)。點合併用 `react-leaflet-cluster`,要自己引入它的兩個樣式檔;點的圖示用 `L.divIcon`,不用 Leaflet 預設圖檔(打包後路徑會跑掉)。不採用:MapLibre GL 備案。重新考慮的時機:點數超過 2000 或要做向量圖磚時。
 - 2026-12-10:改分支流程:功能分支合回 dev,不定期把 dev 合回 main 才部署正式站;main 開保護(只能 PR、檢查要過、不能強推或刪除)。爬蟲改成開 PR 到 dev、檢查通過自動合併。不採用:爬蟲直接推 main(main 已有保護)。代價:爬蟲資料要等 dev 合回 main 才會上正式站。重新考慮的時機:整個專案做完後再調整分支流程。
+- 2026-12-10:爬蟲產生正式資料前,`data/brands.json` 先放 0 個品牌的空清單,正式打包照常成功;e2e 用 `BRANDS_FILE` 指到範例檔。由首頁在打包時呼叫一次 `loadBrands()` 觸發驗證。不採用:正式打包也用範例檔(預覽站會出現虛構品牌)、在 `next.config.ts` 驗證(頁面之後還會再讀一次)。重新考慮的時機:T-006 第一次產生正式資料後,空清單就被取代。
+- 2026-12-10:金額顯示格式:1 萬以上用「萬」、最多一位小數;不到 1 萬顯示元加千分位;只有上限寫「最高」;有金額的月付前面加「每月」,沒金額一律「未公開」。格式驗證另外擋品牌 id 重複、金額最小值大於最大值、統編不是 8 碼、沒有地點、不認得的欄位(T-003)。

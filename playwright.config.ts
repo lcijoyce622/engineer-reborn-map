@@ -15,5 +15,6 @@ export default defineConfig({
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
     timeout: WEB_SERVER_TIMEOUT_MS,
+    env: { BRANDS_FILE: "data/fixtures/brands.sample.json" },
   },
 });
