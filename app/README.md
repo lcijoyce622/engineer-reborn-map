@@ -4,11 +4,16 @@
 
 ## 檔案
 
-- `layout.tsx`:根版面,`<html lang="zh-Hant">`、網站標題和描述;引入 `globals.css`,`<body>` 套頁面底色和字。
+- `layout.tsx`:根版面,`<html lang="zh-Hant">`、網站標題和描述;引入 `globals.css`;套上外框(頂欄、頁尾、手機底部分頁),打包時讀一次資料更新日期。
 - `globals.css`:全部設計 token(顏色、字、圓角、陰影、動態)和全域樣式(焦點框、減少動態);用法見 `docs/design.md`。
 - `styles/effects.css`:亮面按鈕、提示框外框、進場動畫這類特效 utility,由 `globals.css` 匯入。
 - `design/page.tsx`:設計範例頁(`/design/`),列出所有 token 和元件狀態;上線後保留。
 - `design/_components/`:範例頁的各區塊;`tokens.ts` 是要展示的 token 清單和對比檢查組合(e2e 也讀它)。
+- `about/page.tsx`:關於與免責聲明頁(`/about/`),文字取自 `theme.copy.about`。
+- `list/page.tsx`:清單佔位頁(`/list/`),T-007 換掉。
+- `_components/shell/`:外框的頂欄、頁籤、手機底部分頁、頁尾、重看開場按鈕。
+- `_components/intro/`:開場的瀏覽器紀錄(目前只有清掉「看過」)。
+- `_components/links.ts`:站內網址(`ROUTES`)、外部連結(`EXTERNAL_LINKS`)、文字連結樣式(`TEXT_LINK_CLASS`)。
 - `page.tsx`:暫時首頁,只顯示網站名稱和「轉生準備中」;打包時呼叫一次 `loadBrands()`,資料檔不見或格式不對會讓打包失敗。
 - `spike-map/page.tsx`:試做地圖頁(`/spike-map/`),驗證 Leaflet 和點合併在靜態輸出可用;之後由地圖頁取代,整個資料夾刪掉。
 - `spike-map/_components/SpikeMap.tsx`:關掉伺服器端產生,地圖只在瀏覽器載入。

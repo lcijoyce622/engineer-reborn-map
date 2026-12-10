@@ -94,3 +94,6 @@ export const MONEY_TEXT = {
 
 /** 數量沒公開時顯示的文字 */
 export const EMPTY_VALUE_TEXT = "—";
+
+/** 畫面上的日期一律用台灣時間 */
+export const DISPLAY_TIME_ZONE = "Asia/Taipei";
