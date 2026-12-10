@@ -11,7 +11,7 @@ Node 22(專案根目錄有 `.nvmrc`,執行 `nvm use`)。
 ```bash
 nvm use
 npm ci
-npm run dev   # http://localhost:3000
+npm run dev   # http://localhost:3002(固定 3002,避免跟其他專案搶 3000)
 ```
 
 ## 檢查

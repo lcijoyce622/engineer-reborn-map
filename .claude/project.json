@@ -41,7 +41,7 @@
     "build": "npm run build"
   },
   "devServer": {
-    "port": 3000,
-    "url": "http://localhost:3000"
+    "port": 3002,
+    "url": "http://localhost:3002"
   }
 }
