@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T02:00:00Z",
+  "brands": [
+    {
+      "id": "pearl-lab",
+      "name": "珍奶實驗室",
+      "industry": "drink",
+      "company": {
+        "name": "範例珍奶實驗室股份有限公司",
+        "taxId": null
+      },
+      "franchiseUrl": "https://pearl-lab.example.com/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市範例路1號",
+          "city": "臺北市",
+          "lat": 25.0478,
+          "lng": 121.517
+        }
+      ],
+      "fees": {
+        "totalInvestment": {
+          "raw": "總投資 80–120 萬",
+          "min": 800000,
+          "max": 1200000,
+          "period": "once"
+        },
+        "franchiseFee": {
+          "raw": "加盟金 15 萬",
+          "min": 150000,
+          "max": 150000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": 5,
+        "franchise": 40
+      },
+      "areaPing": {
+        "min": 10,
+        "max": 20
+      },
+      "briefings": [
+        {
+          "date": "2027-01-15",
+          "place": "臺北市範例會議中心",
+          "url": null
+        }
+      ],
+      "contacts": {
+        "phone": "02-0000-0000",
+        "line": null,
+        "email": "franchise@pearl-lab.example.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://pearl-lab.example.com/franchise",
+        "fetchedAt": "2026-12-09T00:00:00Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "teatime-pearl",
+      "name": "TEA TIME 珍奶舖",
+      "industry": "drink",
+      "company": {
+        "name": "範例TEA TIME 珍奶舖股份有限公司",
+        "taxId": null
+      },
+      "franchiseUrl": "https://teatime-pearl.example.com/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市範例路2號",
+          "city": "新北市",
+          "lat": 25.012,
+          "lng": 121.465
+        }
+      ],
+      "fees": {
+        "totalInvestment": {
+          "raw": "總投資 49 萬起",
+          "min": 490000,
+          "max": null,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": 3,
+        "franchise": 12
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-0000-0000",
+        "line": null,
+        "email": "franchise@teatime-pearl.example.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://teatime-pearl.example.com/franchise",
+        "fetchedAt": "2026-12-09T01:00:00Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "fried-knights",
+      "name": "炸雞騎士團",
+      "industry": "fried",
+      "company": {
+        "name": "範例炸雞騎士團股份有限公司",
+        "taxId": null
+      },
+      "franchiseUrl": "https://fried-knights.example.com/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市範例路3號",
+          "city": "臺中市",
+          "lat": 24.1477,
+          "lng": 120.6736
+        }
+      ],
+      "fees": {
+        "totalInvestment": {
+          "raw": "總投資 50–70 萬",
+          "min": 500000,
+          "max": 700000,
+          "period": "once"
+        },
+        "franchiseFee": {
+          "raw": "加盟金 10 萬",
+          "min": 100000,
+          "max": 100000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": 2,
+        "franchise": 18
+      },
+      "areaPing": {
+        "min": 8,
+        "max": 15
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "02-0000-0000",
+        "line": null,
+        "email": "franchise@fried-knights.example.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://fried-knights.example.com/franchise",
+        "fetchedAt": "2026-12-09T02:00:00Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "burger-temple",
+      "name": "漢堡聖殿",
+      "industry": "fastFood",
+      "company": {
+        "name": "範例漢堡聖殿股份有限公司",
+        "taxId": null
+      },
+      "franchiseUrl": "https://burger-temple.example.com/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "高雄市範例路4號",
+          "city": "高雄市",
+          "lat": 22.6273,
+          "lng": 120.3014
+        }
+      ],
+      "fees": {
+        "totalInvestment": {
+          "raw": "總投資 300–450 萬",
+          "min": 3000000,
+          "max": 4500000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": 6,
+        "franchise": 25
+      },
+      "areaPing": {
+        "min": 30,
+        "max": 60
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "02-0000-0000",
+        "line": null,
+        "email": "franchise@burger-temple.example.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://burger-temple.example.com/franchise",
+        "fetchedAt": "2026-12-09T03:00:00Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "allday-mart",
+      "name": "全天候小舖",
+      "industry": "convenience",
+      "company": {
+        "name": "範例全天候小舖股份有限公司",
+        "taxId": null
+      },
+      "franchiseUrl": "https://allday-mart.example.com/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "桃園市範例路5號",
+          "city": "桃園市",
+          "lat": 24.9936,
+          "lng": 121.301
+        }
+      ],
+      "fees": {
+        "totalInvestment": {
+          "raw": "總投資 150–250 萬",
+          "min": 1500000,
+          "max": 2500000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": 4,
+        "franchise": 30
+      },
+      "areaPing": {
+        "min": 25,
+        "max": 40
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "02-0000-0000",
+        "line": null,
+        "email": "franchise@allday-mart.example.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://allday-mart.example.com/franchise",
+        "fetchedAt": "2026-12-09T04:00:00Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "mold-eggcake",
+      "name": "模具小雞蛋糕",
+      "industry": "eggCake",
+      "company": {
+        "name": "範例模具小雞蛋糕股份有限公司",
+        "taxId": null
+      },
+      "franchiseUrl": "https://mold-eggcake.example.com/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺南市範例路6號",
+          "city": "臺南市",
+          "lat": 22.9999,
+          "lng": 120.227
+        }
+      ],
+      "fees": {
+        "totalInvestment": {
+          "raw": "35 萬起",
+          "min": 350000,
+          "max": null,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-0000-0000",
+        "line": null,
+        "email": "franchise@mold-eggcake.example.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://mold-eggcake.example.com/franchise",
+        "fetchedAt": "2026-12-09T05:00:00Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "donshan-duck",
+      "name": "東山滷炸本舖",
+      "industry": "duckHead",
+      "company": {
+        "name": "範例東山滷炸本舖股份有限公司",
+        "taxId": null
+      },
+      "franchiseUrl": "https://donshan-duck.example.com/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺南市範例路7號",
+          "city": "臺南市",
+          "lat": 22.9999,
+          "lng": 120.227
+        }
+      ],
+      "fees": {
+        "totalInvestment": {
+          "raw": "洽詢",
+          "min": null,
+          "max": null,
+          "period": "once"
+        },
+        "franchiseFee": {
+          "raw": "洽詢",
+          "min": null,
+          "max": null,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": 1,
+        "franchise": 9
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-0000-0000",
+        "line": null,
+        "email": "franchise@donshan-duck.example.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://donshan-duck.example.com/franchise",
+        "fetchedAt": "2026-12-09T06:00:00Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "guava-lab",
+      "name": "芭樂果實研究所附設當季鮮果切盤與水果攤專門店旗艦加盟招募總部服務中心",
+      "industry": "fruit",
+      "company": {
+        "name": "範例芭樂果實研究所附設當季鮮果切盤與水果攤專門店旗艦加盟招募總部服務中心股份有限公司",
+        "taxId": null
+      },
+      "franchiseUrl": "https://guava-lab.example.com/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "彰化縣範例路8號",
+          "city": "彰化縣",
+          "lat": 24.0518,
+          "lng": 120.5161
+        }
+      ],
+      "fees": {
+        "totalInvestment": {
+          "raw": "總投資 28–42 萬",
+          "min": 280000,
+          "max": 420000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": 2,
+        "franchise": 6
+      },
+      "areaPing": {
+        "min": 5,
+        "max": 10
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "02-0000-0000",
+        "line": null,
+        "email": "franchise@guava-lab.example.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://guava-lab.example.com/franchise",
+        "fetchedAt": "2026-12-09T07:00:00Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "dawn-breakfast",
+      "name": "晨光早餐召喚所",
+      "industry": "breakfast",
+      "company": {
+        "name": "範例晨光早餐召喚所股份有限公司",
+        "taxId": null
+      },
+      "franchiseUrl": "https://dawn-breakfast.example.com/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新竹市範例路9號",
+          "city": "新竹市",
+          "lat": 24.8138,
+          "lng": 120.9675
+        }
+      ],
+      "fees": {
+        "totalInvestment": {
+          "raw": "總投資 60–90 萬",
+          "min": 600000,
+          "max": 900000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": 3,
+        "franchise": 15
+      },
+      "areaPing": {
+        "min": 8,
+        "max": 12
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "02-0000-0000",
+        "line": null,
+        "email": "franchise@dawn-breakfast.example.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://dawn-breakfast.example.com/franchise",
+        "fetchedAt": "2026-11-13T02:00:00Z"
+      },
+      "freshness": {
+        "status": "stale",
+        "since": "2026-11-20T02:00:00Z",
+        "reason": "HTTP_BLOCKED"
+      }
+    },
+    {
+      "id": "pourover-bard",
+      "name": "手沖詩人咖啡",
+      "industry": "coffee",
+      "company": {
+        "name": "範例手沖詩人咖啡股份有限公司",
+        "taxId": null
+      },
+      "franchiseUrl": "https://pourover-bard.example.com/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市範例路10號",
+          "city": "臺北市",
+          "lat": 25.0478,
+          "lng": 121.517
+        }
+      ],
+      "fees": {
+        "totalInvestment": {
+          "raw": "總投資 180–220 萬",
+          "min": 1800000,
+          "max": 2200000,
+          "period": "once"
+        },
+        "royalty": {
+          "raw": "每月 3,000 元",
+          "min": 3000,
+          "max": 3000,
+          "period": "monthly"
+        }
+      },
+      "storeCount": {
+        "direct": 2,
+        "franchise": 8
+      },
+      "areaPing": {
+        "min": 12,
+        "max": 20
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "02-0000-0000",
+        "line": null,
+        "email": "franchise@pourover-bard.example.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://pourover-bard.example.com/franchise",
+        "fetchedAt": "2026-12-09T00:00:00Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "auto-laundry",
+      "name": "無人魔導洗衣坊",
+      "industry": "laundry",
+      "company": {
+        "name": "範例無人魔導洗衣坊股份有限公司",
+        "taxId": null
+      },
+      "franchiseUrl": "https://auto-laundry.example.com/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市範例路11號",
+          "city": "臺中市",
+          "lat": 24.1477,
+          "lng": 120.6736
+        }
+      ],
+      "fees": {
+        "totalInvestment": {
+          "raw": "總投資 280–320 萬",
+          "min": 2800000,
+          "max": 3200000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": 12,
+        "franchise": 1234
+      },
+      "areaPing": {
+        "min": 15,
+        "max": 30
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "02-0000-0000",
+        "line": null,
+        "email": "franchise@auto-laundry.example.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://auto-laundry.example.com/franchise",
+        "fetchedAt": "2026-12-09T01:00:00Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    }
+  ]
+}

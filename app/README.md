@@ -5,7 +5,7 @@
 ## 檔案
 
 - `layout.tsx`:根版面,`<html lang="zh-Hant">`、網站標題和描述。
-- `page.tsx`:暫時首頁,只顯示網站名稱和「轉生準備中」。
+- `page.tsx`:暫時首頁,只顯示網站名稱和「轉生準備中」;打包時呼叫一次 `loadBrands()`,資料檔不見或格式不對會讓打包失敗。
 - `spike-map/page.tsx`:試做地圖頁(`/spike-map/`),驗證 Leaflet 和點合併在靜態輸出可用;之後由地圖頁取代,整個資料夾刪掉。
 - `spike-map/_components/SpikeMap.tsx`:關掉伺服器端產生,地圖只在瀏覽器載入。
 - `spike-map/_components/SpikeMapClient.tsx`:Leaflet 地圖、3 個試做點和點合併;自己引入 Leaflet 和點合併套件的樣式,點的圖示用 `L.divIcon`(預設圖檔打包後路徑會跑掉)。

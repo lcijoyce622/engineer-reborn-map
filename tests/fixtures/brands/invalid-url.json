@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T00:00:00Z",
+  "brands": [
+    {
+      "id": "bad-link",
+      "name": "壞連結品牌",
+      "industry": "drink",
+      "company": { "name": "範例壞連結股份有限公司", "taxId": null },
+      "franchiseUrl": "javascript:alert(1)",
+      "locations": [
+        { "kind": "hq", "address": "臺北市範例路1號", "city": "臺北市", "lat": 25.0478, "lng": 121.517 }
+      ],
+      "fees": {},
+      "storeCount": { "direct": null, "franchise": null },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": { "phone": null, "line": null, "email": null, "formUrl": null },
+      "source": { "url": "https://bad-link.example.com", "fetchedAt": "2026-12-09T00:00:00Z" },
+      "freshness": { "status": "fresh" }
+    }
+  ]
+}

@@ -42,6 +42,12 @@ const NO_THEME = {
   message: "這一層不引用主題素材 theme(docs/architecture.md)。",
 };
 
+// 品牌領域在資料入口的下層:lib/brands 不引用 lib/data(別名和相對路徑)
+const NO_DATA_ENTRY = {
+  group: ["@/lib/data", "@/lib/data/*", "../data", "../data/*"],
+  message: "品牌領域是純計算,不引用資料入口 lib/data(docs/architecture.md)。",
+};
+
 const LIB_RULES = [NO_APP, NO_COMPONENTS, NO_CRAWLER, NO_THEME];
 
 const eslintConfig = defineConfig([
@@ -54,7 +60,7 @@ const eslintConfig = defineConfig([
   // C 其他 lib
   boundary({ files: ["lib/**"], ignores: ["lib/data/**", "lib/brands/**"], rules: [...LIB_RULES, NO_FS] }),
   // D 品牌領域:純計算
-  boundary({ files: ["lib/brands/**"], rules: [...LIB_RULES, NO_FS] }),
+  boundary({ files: ["lib/brands/**"], rules: [...LIB_RULES, NO_DATA_ENTRY, NO_FS] }),
   // E 資料入口:打包時讀資料檔
   boundary({ files: ["lib/data/**"], rules: LIB_RULES }),
   // F 其他所有檔(tests、根目錄設定檔)

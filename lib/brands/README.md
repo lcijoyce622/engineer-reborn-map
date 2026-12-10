@@ -1,0 +1,23 @@
+# lib/brands
+
+品牌領域(對照 `docs/architecture.md`):品牌資料的格式、常數、規則和顯示格式。純計算,爬蟲和網站共用。
+
+## 檔案
+
+- `constants.ts`:產業、資金門檻、費用項目、排序、錯誤代碼、顯示文字等常數。
+- `schema.ts`:zod 格式驗證(`brandSchema`、`brandsFileSchema`)和 `parseBrandsFile`。
+- `types.ts`:型別,由 schema 推出,另有 `Result`、`BrandFilter`。
+- `derive.ts`:`moneyTierOf` 算資金門檻、`matchesFilter` 篩選、`sortBrands` 排序。
+- `format.ts`:`formatMoney` 金額顯示、`formatCount` 數量顯示。
+
+## 對外的接口
+
+`parseBrandsFile(input: unknown)`、`moneyTierOf`、`matchesFilter`、`sortBrands`、`formatMoney`、`formatCount`,以及 `constants.ts` 的常數和 `types.ts` 的型別。
+
+## 改的時候注意
+
+- 不能引用 `node:fs`、`fs` 和其他層(`eslint.config.mjs`)。
+- `schema.ts` 和 `types.ts` 之間只能用 `import type` 互相引用。
+- 網址欄位只收 https;所有 schema 用 `strictObject`,不認得的欄位會被擋。
+- 顯示用的文字從 `constants.ts` 的 `MONEY_TEXT`、`EMPTY_VALUE_TEXT` 取,不寫死在 `format.ts`。
+- 改格式或規則後跑 `npx vitest run tests/unit`。
