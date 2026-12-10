@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>T-002 風格方向小樣(第四輪:照使用者的 Gemini 參考圖)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #333; color: #eee; font-family: -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; }
+  .label { font-weight: 600; font-size: 18px; margin: 0 0 8px; }
+  .frame { --ink: #1f2a44; width: 1000px; height: 630px; position: relative; overflow: hidden; display: grid; grid-template-rows: 64px 1fr; color: var(--ink); background: #fbf7ee; }
+
+  /* 頂欄:藍到青綠漸層、閃光 */
+  .top { display: flex; align-items: center; gap: 12px; padding: 0 20px; background: linear-gradient(90deg, #3aa8f0, #2fd0c0); border-bottom: 4px solid #8fe6ff; position: relative; z-index: 2; }
+  .logo { font-weight: 900; font-size: 22px; color: #fff; display: flex; align-items: center; gap: 8px; -webkit-text-stroke: 1px #1c6fb0; paint-order: stroke fill; text-shadow: 0 2px 0 #1c6fb0; }
+  .spark { position: absolute; color: #fff7a8; font-size: 14px; text-shadow: 0 0 6px #fff; }
+  .tabs { display: flex; gap: 8px; margin-left: 8px; }
+  .tab { padding: 6px 20px; font-size: 15px; font-weight: 800; border-radius: 999px; background: #eaf8ff; color: #1c6fb0; box-shadow: inset 0 -3px 0 #b9e2f5, 0 2px 0 #1c6fb055; }
+  .tab.on { background: linear-gradient(#ffffff90, #ffffff10 48%, transparent 50%), linear-gradient(#ffe36a, #ffc21f); color: #6b3d00; box-shadow: inset 0 -4px 0 #e59a00, 0 3px 0 #1c6fb066; }
+  .updated { margin-left: auto; font-size: 13px; font-weight: 800; padding: 6px 16px; border-radius: 999px; background: #eaf8ff; color: #1c6fb0; box-shadow: inset 0 -3px 0 #b9e2f5; font-variant-numeric: tabular-nums; }
+
+  .body { display: grid; grid-template-columns: 270px 1fr; min-height: 0; }
+  .side { padding: 18px 16px; display: flex; flex-direction: column; gap: 18px; background: #fbf7ee; border-right: 2px solid #e8dfc8; }
+  .side h4 { margin: 0 0 10px; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* 職業按鈕:職業色實心、亮面 */
+  .job { font-size: 13px; font-weight: 800; padding: 5px 12px 5px 5px; display: inline-flex; gap: 6px; align-items: center; border-radius: 999px; color: var(--ink); background: linear-gradient(#ffffff80, #ffffff10 48%, transparent 50%), var(--c); box-shadow: inset 0 0 0 1.5px var(--d), inset 0 -4px 0 var(--d), inset 0 2px 0 #ffffffaa, 0 2px 0 #0002, 0 4px 6px #0001; }
+  .job i { width: 24px; height: 24px; border-radius: 50%; background: #fff; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 14px; }
+  .job.off { background: #fff; text-shadow: none; box-shadow: inset 0 0 0 2px var(--c), 0 2px 0 #0001; }
+  .more { font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 2px #e3d9c2; }
+  /* 資金門檻:未選米白、選中金黃加星星 */
+  .tier-chip { position: relative; font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: #fffdf6; box-shadow: inset 0 0 0 2px #e3d9c2, 0 2px 0 #0001; }
+  .tier-chip.on { background: linear-gradient(#ffffff90, #ffffff10 48%, transparent 50%), linear-gradient(#ffe36a, #ffc21f); color: #5a3200; box-shadow: inset 0 -3px 0 #e59a00, 0 2px 0 #0002; }
+  .tier-chip.on::after { content: ""; position: absolute; right: -9px; top: -12px; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 L25 14 L38 15 L28 24 L31 37 L20 30 L9 37 L12 24 L2 15 L15 14Z' fill='%23ffd23a' stroke='%23d98a00' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; filter: drop-shadow(0 0 3px #fff6a8); }
+  .count { font-size: 15px; font-weight: 800; }
+  .count b { font-size: 28px; font-variant-numeric: tabular-nums; }
+  .bar { position: relative; height: 18px; border-radius: 999px; background: #e9e2cf; margin-top: 14px; box-shadow: inset 0 2px 3px #0002, 0 1px 0 #fff; padding: 3px; }
+  .bar span { position: absolute; inset: 3px auto 3px 3px; width: calc(77% - 3px); border-radius: 999px; background: linear-gradient(#ffffff99, #ffffff00 50%), repeating-linear-gradient(-45deg, #ffffff22 0 6px, transparent 6px 12px), linear-gradient(90deg, #2fd0c0, #8fe08a 55%, #ffc21f); box-shadow: inset 0 -2px 0 #0001; }
+  .bar .star { position: absolute; left: 77%; top: 50%; width: 42px; height: 42px; transform: translate(-50%, -52%) rotate(-8deg); filter: drop-shadow(0 0 6px #fff3a0) drop-shadow(0 2px 0 #d98a00); }
+  .bar .sp { position: absolute; color: #fff; font-size: 10px; text-shadow: 0 0 4px #ffd23a; }
+
+  /* 地圖(示意:實際是 OpenStreetMap 淺色底圖) */
+  .map { position: relative; overflow: hidden; background: #eef1f3; }
+  .map svg { position: absolute; inset: 0; }
+  .zoom { position: absolute; left: 12px; top: 12px; display: flex; flex-direction: column; background: #fff; border-radius: 8px; box-shadow: 0 2px 6px #0002; }
+  .zoom span { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
+  .zoom span + span { border-top: 1px solid #ddd; }
+  /* 地圖點:水滴形、職業色 */
+  .pin { position: absolute; width: 44px; height: 44px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--c); box-shadow: inset 0 0 0 3px #fff, 0 3px 0 var(--d), 0 6px 10px #0003; display: flex; align-items: center; justify-content: center; }
+  .pin i { transform: rotate(45deg); font-style: normal; font-size: 20px; width: 30px; height: 30px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .pin.cluster { --c: #ff5a6e; --d: #c9304a; width: 50px; height: 50px; }
+  .pin.cluster i { background: transparent; color: #fff; font-weight: 900; font-size: 19px; }
+  .crown { position: absolute; font-size: 20px; }
+
+  /* 小卡:粉紅框、緞帶標題 */
+  .pop { position: absolute; left: 330px; top: 40px; width: 290px; background: #fff; border-radius: 22px; box-shadow: inset 0 0 0 5px #ff8fa3, 0 6px 0 #e0687f, 0 12px 20px #0002; padding: 58px 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .ribbon { position: absolute; left: -10px; top: 14px; }
+  .ribbon b { display: block; padding: 7px 30px 7px 16px; background: linear-gradient(#ffffff70, #ffffff00 50%), linear-gradient(#ffa3b4, #ff6f8a); color: #fff; font-weight: 900; font-size: 15px; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%); text-shadow: 0 1px 0 #b83a55; box-shadow: inset 0 -3px 0 #e0506e; }
+  .ribbon::before { content: ""; position: absolute; left: 0; bottom: -8px; border-top: 8px solid #b83a55; border-left: 10px solid transparent; }
+  .pop .name { font-weight: 900; font-size: 20px; }
+  .pop .meta { font-size: 13px; font-weight: 700; color: #5b6478; }
+  .pop .money { font-size: 32px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .tier { align-self: flex-start; font-size: 13px; padding: 4px 12px; font-weight: 800; border-radius: 999px; background: linear-gradient(#ffe36a, #ffc21f); color: #5a3200; box-shadow: inset 0 -3px 0 #e59a00; }
+  /* 主要按鈕:青綠亮面(深一階讓白字過對比) */
+  .btn { padding: 12px 16px 14px; font-weight: 900; font-size: 19px; letter-spacing: .04em; text-align: center; border-radius: 16px; color: #fff; background: linear-gradient(#ffffff70, #ffffff08 46%, transparent 48%), linear-gradient(#30c4bb, #12968f 60%, #0d827c); box-shadow: inset 0 0 0 2px #0b6e6a, inset 0 3px 0 1px #8ff2e9, inset 0 -5px 0 #0b6e6a, 0 4px 0 #084f4c, 0 9px 12px #0a5f5b55; text-shadow: 0 2px 0 #0a5f5b; }
+
+  /* 系統提示:深藍底、青綠框、金色緞帶、四角星 */
+  .sys { position: absolute; right: 26px; bottom: 26px; width: 320px; padding: 38px 20px 20px; display: flex; flex-direction: column; gap: 10px; text-align: center; border-radius: 18px; color: #fff;
+    background: radial-gradient(ellipse at 50% 25%, #34508a, #1d2c55 65%, #17234a);
+    box-shadow: 0 0 0 4px #5fe6d6, 0 0 0 6px #1f9c92, 0 0 0 7px #0d5f59, 0 8px 0 7px #0d4d48, 0 18px 26px 6px #0005,
+                inset 0 0 0 3px #ffd75a, inset 0 0 0 5px #1d2c55, inset 0 0 0 6px #ffd75a66, inset 0 10px 30px #6fb6ff22; }
+  .sys .banner { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); width: 250px; height: 58px; filter: drop-shadow(0 3px 2px #0004); }
+  .sys .banner svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .sys .gem { position: absolute; width: 28px; height: 28px; filter: drop-shadow(0 2px 0 #0d4d48); }
+  .sys .gem svg { display: block; width: 100%; height: 100%; }
+  .sys .tw { position: absolute; color: #fff; font-size: 11px; text-shadow: 0 0 6px #fff6a8; }
+  .sys h3 { margin: 0; font-size: 24px; font-weight: 900; }
+  .sys p { margin: 0; font-size: 15px; font-weight: 700; }
+  .sys .row { display: flex; gap: 10px; }
+  .sys .row span { flex: 1; padding: 11px 10px 13px; border-radius: 14px; font-weight: 900; font-size: 19px; color: #5a3200; text-shadow: 0 1px 0 #fff6c0; background: linear-gradient(#ffffff90, #ffffff10 46%, transparent 48%), linear-gradient(#ffe680, #ffc21f 65%, #f0a800); box-shadow: inset 0 0 0 2px #b87400, inset 0 3px 0 1px #fff3a8, inset 0 -5px 0 #d99400, 0 4px 0 #6b4300, 0 9px 12px #0006; }
+
+  /* 亮面三層:上半高光帶(背景層)、左上小亮點、下緣厚邊 + 落地陰影 */
+  .shine { position: relative; }
+  .shine::after { content: ""; position: absolute; left: 10px; top: 5px; width: 12px; height: 5px; border-radius: 4px; background: #fff; opacity: .85; transform: rotate(-18deg); pointer-events: none; }
+  .note { position: absolute; left: 12px; bottom: 8px; font-size: 11px; font-weight: 700; background: #fff; border-radius: 6px; padding: 2px 6px; }
+
+  /* 職業色:實心底(--c)和下緣深色(--d) */
+  .drink { --c: #5fd6d0; --d: #2fa9a3; } .fried { --c: #ff8a5c; --d: #e05a2c; } .burger { --c: #8ddc6a; --d: #5db33e; }
+  .cvs { --c: #6cb8ff; --d: #3a8ee0; } .coffee { --c: #ffb547; --d: #e08a12; }
+</style>
+</head>
+<body>
+<section id="dir-B3"><p class="label">B3 照參考圖:藍綠漸層頂欄、職業色亮面按鈕、水滴地圖點、緞帶標題、深藍系統提示</p>
+<div class="frame">
+  <header class="top">
+    <span class="spark" style="left:8px;top:6px">✦</span><span class="spark" style="left:210px;top:40px">✦</span><span class="spark" style="right:10px;bottom:4px">✦</span>
+    <span class="logo">🗺 失業轉生地圖</span>
+    <nav class="tabs"><span class="tab on">地圖</span><span class="tab">清單</span></nav>
+    <span class="updated">資料更新 2026-12-08</span>
+  </header>
+  <div class="body">
+    <aside class="side">
+      <div><h4>⚔️ 轉生職業</h4><div class="chips">
+        <span class="job drink"><i>🧋</i>珍奶鍊金術師</span><span class="job fried"><i>🍗</i>炸物狂戰士</span><span class="job burger"><i>🍔</i>漢堡聖騎士</span>
+        <span class="job cvs off"><i>🏪</i>二十四小時守門人</span><span class="job coffee off"><i>☕</i>手沖吟遊詩人</span><span class="more">＋5</span></div></div>
+      <div><h4>💰 資金門檻</h4><div class="chips">
+        <span class="tier-chip">遣散費就夠</span><span class="tier-chip on">要動到存款</span><span class="tier-chip">要動到退休金</span><span class="tier-chip">需要富爸爸天賦</span><span class="tier-chip">大人的祕密</span></div></div>
+      <div><div class="count">符合 <b>23</b> / 30 個品牌</div><div class="bar"><span></span><svg class="star" viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="sg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fffbd0"/><stop offset=".55" stop-color="#ffd23a"/><stop offset="1" stop-color="#f5a300"/></radialGradient></defs><path d="M20 2.5 L25.2 14 L37.5 15.2 L28.3 23.6 L31 36.5 L20 30 L9 36.5 L11.7 23.6 L2.5 15.2 L14.8 14Z" fill="url(#sg)" stroke="#c97c00" stroke-width="2" stroke-linejoin="round"/><path d="M14 10 Q17 8 19 6" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".9"/><ellipse cx="16" cy="20.5" rx="1.7" ry="2.2" fill="#4a2a00"/><ellipse cx="24" cy="20.5" rx="1.7" ry="2.2" fill="#4a2a00"/><circle cx="16.5" cy="19.8" r=".6" fill="#fff"/><circle cx="24.5" cy="19.8" r=".6" fill="#fff"/><path d="M17 24.2 Q20 27.4 23 24.2" stroke="#4a2a00" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="13" cy="24" rx="2" ry="1.3" fill="#ff8fa3" opacity=".75"/><ellipse cx="27" cy="24" rx="2" ry="1.3" fill="#ff8fa3" opacity=".75"/></svg><i class="sp" style="left:calc(77% + 22px);top:-12px">✦</i><i class="sp" style="left:calc(77% - 30px);top:14px">✦</i></div></div>
+    </aside>
+    <div class="map">
+      <svg viewBox="0 0 730 566" preserveAspectRatio="none">
+        <path d="M0 120 C120 160 160 260 120 360 C90 440 160 520 260 566 L200 566 C110 520 40 440 70 360 C110 260 70 170 0 160Z" fill="#a9d3f2"/>
+        <path d="M260 566 C360 500 520 520 730 470 L730 510 C540 560 380 540 300 566Z" fill="#a9d3f2"/>
+        <rect x="170" y="420" width="120" height="70" rx="10" fill="#cfe8c4"/><rect x="430" y="160" width="80" height="60" rx="8" fill="#cfe8c4"/>
+        <g stroke="#fff" stroke-width="6" fill="none"><path d="M0 300 L730 260"/><path d="M180 0 L320 566"/><path d="M420 0 L460 566"/><path d="M0 60 L730 120"/><path d="M560 0 L620 566"/></g>
+        <g stroke="#fff" stroke-width="2.5" fill="none" opacity=".9"><path d="M0 200 L730 180"/><path d="M0 400 L730 380"/><path d="M260 0 L300 566"/><path d="M500 0 L520 566"/><path d="M660 0 L690 566"/><path d="M100 0 L140 566"/></g>
+      </svg>
+      <div class="zoom"><span>+</span><span>−</span></div>
+      <span class="crown" style="left:570px;top:4px">👑</span>
+      <span class="pin cluster" style="left:566px;top:30px"><i>12</i></span>
+      <span class="pin drink" style="left:330px;top:150px"><i>🧋</i></span>
+      <span class="pin fried" style="left:250px;top:270px"><i>🍗</i></span>
+      <span class="pin cluster" style="left:150px;top:390px"><i>6</i></span>
+      <div class="pop"><span class="ribbon"><b>🧋 珍奶鍊金術師</b></span>
+        <div class="name">珍奶研究所</div><span class="tier">🪙 要動到存款</span>
+        <div class="meta">總投資</div><div class="money">80–120 萬</div>
+        <span class="btn shine">查看職業詳情</span></div>
+      <div class="sys"><span class="banner" aria-label="系統提示"><svg viewBox="0 0 250 58" aria-hidden="true">
+  <defs>
+    <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a0"/><stop offset=".45" stop-color="#ffd23a"/><stop offset="1" stop-color="#f0a400"/></linearGradient>
+    <linearGradient id="rt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b21c"/><stop offset="1" stop-color="#c98200"/></linearGradient>
+    <path id="arc" d="M44 33 Q125 19 206 33"/>
+  </defs>
+  <!-- 兩邊尾巴:比本體低一點、在後面,尾端是燕尾 -->
+  <path d="M40 22 Q22 23 6 22 Q3 22 4 25 L15 36 L4 47 Q3 50 6 50 Q24 49 46 50 Z" fill="url(#rt)" stroke="#a86a00" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M210 22 Q228 23 244 22 Q247 22 246 25 L235 36 L246 47 Q247 50 244 50 Q226 49 204 50 Z" fill="url(#rt)" stroke="#a86a00" stroke-width="2" stroke-linejoin="round"/>
+  <!-- 摺進去的暗面 -->
+  <path d="M30 42 Q38 44 46 50 L46 41 Z" fill="#8a5600"/>
+  <path d="M220 42 Q212 44 204 50 L204 41 Z" fill="#8a5600"/>
+  <!-- 本體:往上拱的布條,圓角 -->
+  <path d="M30 14 Q125 -2 220 14 Q223 14.5 223 17.5 L223 39 Q223 42 220 42 Q125 26 30 42 Q27 42 27 39 L27 17.5 Q27 14.5 30 14 Z" fill="url(#rb)" stroke="#b87400" stroke-width="2"/>
+  <!-- 高光和縫線 -->
+  <path d="M40 18 Q125 4 210 18" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".75"/>
+  <path d="M34 20.5 Q125 6 216 20.5" stroke="#fff8" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+  <path d="M34 37 Q125 22 216 37" stroke="#b8740088" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+  <text font-size="16" font-weight="900" fill="#5a3200" letter-spacing="2" style="paint-order: stroke; stroke: #fff6c0; stroke-width: 2px;"><textPath href="#arc" startOffset="50%" text-anchor="middle">系統提示</textPath></text>
+</svg></span><span class="gem" style="left:-16px;top:-16px"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#1f9c92" stroke="#0d5f59" stroke-width="2"/><circle cx="20" cy="20" r="14.5" fill="#1d2c55" stroke="#ffd75a" stroke-width="2"/><path d="M20 8 L23.2 15.6 L31.4 16.2 L25.1 21.4 L27.1 29.4 L20 25 L12.9 29.4 L14.9 21.4 L8.6 16.2 L16.8 15.6Z" fill="#ffd23a" stroke="#c97c00" stroke-width="1.4" stroke-linejoin="round"/><path d="M15 12.5 Q17 11 18.5 9.8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></span><span class="gem" style="right:-16px;top:-16px"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#1f9c92" stroke="#0d5f59" stroke-width="2"/><circle cx="20" cy="20" r="14.5" fill="#1d2c55" stroke="#ffd75a" stroke-width="2"/><path d="M20 8 L23.2 15.6 L31.4 16.2 L25.1 21.4 L27.1 29.4 L20 25 L12.9 29.4 L14.9 21.4 L8.6 16.2 L16.8 15.6Z" fill="#ffd23a" stroke="#c97c00" stroke-width="1.4" stroke-linejoin="round"/><path d="M15 12.5 Q17 11 18.5 9.8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></span><span class="gem" style="left:-16px;bottom:-16px"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#1f9c92" stroke="#0d5f59" stroke-width="2"/><circle cx="20" cy="20" r="14.5" fill="#1d2c55" stroke="#ffd75a" stroke-width="2"/><path d="M20 8 L23.2 15.6 L31.4 16.2 L25.1 21.4 L27.1 29.4 L20 25 L12.9 29.4 L14.9 21.4 L8.6 16.2 L16.8 15.6Z" fill="#ffd23a" stroke="#c97c00" stroke-width="1.4" stroke-linejoin="round"/><path d="M15 12.5 Q17 11 18.5 9.8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></span><span class="gem" style="right:-16px;bottom:-16px"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#1f9c92" stroke="#0d5f59" stroke-width="2"/><circle cx="20" cy="20" r="14.5" fill="#1d2c55" stroke="#ffd75a" stroke-width="2"/><path d="M20 8 L23.2 15.6 L31.4 16.2 L25.1 21.4 L27.1 29.4 L20 25 L12.9 29.4 L14.9 21.4 L8.6 16.2 L16.8 15.6Z" fill="#ffd23a" stroke="#c97c00" stroke-width="1.4" stroke-linejoin="round"/><path d="M15 12.5 Q17 11 18.5 9.8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></span>
+        <i class="tw" style="left:60px;top:-26px">✦</i><i class="tw" style="right:56px;top:-24px">✦</i><i class="tw" style="right:30px;top:40px">✦</i>
+        <h3>你已被 AI 取代。</h3><p>偵測到可轉生的職業 30 種。是否接受轉生?</p>
+        <div class="row"><span class="shine">是</span><span class="shine">是</span></div></div>
+      <span class="note">圖示先用 emoji 佔位;地圖底色是示意,實際是 OpenStreetMap</span>
+    </div>
+  </div>
+</div></section>
+</body>
+</html>

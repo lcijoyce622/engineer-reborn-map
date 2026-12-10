@@ -215,10 +215,10 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 
 ## 常數與設定
 
-- `lib/brands/constants.ts`:10 種產業 `INDUSTRIES`(id、產業名、職業名、圖示 key)、5 級資金門檻 `MONEY_TIERS`(id、名稱、門檻金額)、費用項目 `FEE_KEYS`、排序 `BRAND_SORTS`、爬蟲錯誤代碼 `CRAWL_ERROR_CODES`(品牌的 stale 原因用到,所以放品牌領域)、金額顯示文字 `MONEY_TEXT`。
+- `lib/brands/constants.ts`:10 種產業 `INDUSTRIES`(id、產業名)、5 級資金門檻 `MONEY_TIERS`(id、門檻金額)、費用項目 `FEE_KEYS`、排序 `BRAND_SORTS`、爬蟲錯誤代碼 `CRAWL_ERROR_CODES`(品牌的 stale 原因用到,所以放品牌領域)、金額顯示文字 `MONEY_TEXT`。職業名、門檻名稱、圖示和顏色是給人看的,放主題素材 `theme/`(換主題時一起換)。
 - `crawler/config.ts`:抓取間隔 `FETCH_DELAY_MS`(預設 10000,網站要求更長就照它)、`GEOCODE_DELAY_MS`(1100)、`USER_AGENT`(寫網站名稱和專案網址)、`ABORT_FAILURE_RATIO`(0.5)、`MAX_RESPONSE_BYTES`(2 MB)、`FETCH_TIMEOUT_MS`(30000)、`ALLOWED_LINK_HOSTS`(官網以外允許的連結網域,v1 只有 LINE 官方網域)。
 - `theme/default/copy.ts`:所有給人看的梗文案和錯誤文字。
-- 設計 token:照設計規範(設計規範單定)。
+- 設計 token:`app/globals.css`(Tailwind 4 的 `@theme`);用法見 `docs/design.md`,範例頁 `/design`。
 
 ## 出錯的情況
 
@@ -303,7 +303,7 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 | 單 | 做技術設計裡的哪部分 | 依賴 |
 |---|---|---|
 | T-001 建骨架 | Next 靜態輸出(`images.unoptimized`)、TypeScript、ESLint(含引用邊界)、Vitest、Playwright、CI(`npm ci`、外掛鎖雜湊值)、Dependabot、Cloudflare Pages 部署、公開 GitHub repo;試做地圖 | — |
-| T-002 設計規範 | design token、共用元件、設計範例頁、`theme/` 結構、SpriteCook 生成 10 個職業圖示和開場角色圖 | 建骨架 |
+| T-002 設計規範 | design token、共用元件、設計範例頁、`theme/` 結構、Gemini 生成職業圖示、介面裝飾、門檻圖示、開場角色圖和 logo | 建骨架 |
 | T-003 品牌資料格式 | `lib/brands/`、`lib/data/`(含 `BRANDS_FILE`)、範例資料檔 | 建骨架 |
 | T-004 版面外框 | 頂欄、手機底部分頁、頁尾(重看開場、OpenStreetMap 標示)、`/about` | 設計規範、品牌資料格式 |
 | T-005 品牌名單調查 | 40 個候選品牌的可行性(含從排程主機試抓、人工打開官網確認),定 30 個寫進 `crawler/sources.ts` | 品牌資料格式 |
@@ -331,3 +331,6 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 - 2026-12-10:改分支流程:功能分支合回 dev,不定期把 dev 合回 main 才部署正式站;main 開保護(只能 PR、檢查要過、不能強推或刪除)。爬蟲改成開 PR 到 dev、檢查通過自動合併。不採用:爬蟲直接推 main(main 已有保護)。代價:爬蟲資料要等 dev 合回 main 才會上正式站。重新考慮的時機:整個專案做完後再調整分支流程。
 - 2026-12-10:爬蟲產生正式資料前,`data/brands.json` 先放 0 個品牌的空清單,正式打包照常成功;e2e 用 `BRANDS_FILE` 指到範例檔。由首頁在打包時呼叫一次 `loadBrands()` 觸發驗證。不採用:正式打包也用範例檔(預覽站會出現虛構品牌)、在 `next.config.ts` 驗證(頁面之後還會再讀一次)。重新考慮的時機:T-006 第一次產生正式資料後,空清單就被取代。
 - 2026-12-10:金額顯示格式:1 萬以上用「萬」、最多一位小數;不到 1 萬顯示元加千分位;只有上限寫「最高」;有金額的月付前面加「每月」,沒金額一律「未公開」。格式驗證另外擋品牌 id 重複、金額最小值大於最大值、統編不是 8 碼、沒有地點、不認得的欄位(T-003)。
+- 2026-12-10:樣式用 Tailwind 4(`tailwindcss`、`@tailwindcss/postcss`),token 寫在 `app/globals.css`。不採用:CSS Modules 加 CSS 變數(每個元件多一個樣式檔,跟看板專案寫法不一致)。重新考慮的時機:要做多套主題切換(W-004)時,看 token 分層夠不夠用。
+- 2026-12-10:素材改用 Gemini 生成(透明底 PNG),工程切圖、縮尺寸、轉 WebP;頁面只從 `theme/index.ts` 拿文案和圖片(lint 擋直接引用 `theme/default`)。不採用:SpriteCook(免費額度只夠一輪、不夠重畫)。重新考慮的時機:要大量重畫或做動畫素材時。
+- 2026-12-10:職業名、資金門檻名稱放主題素材(`theme/default/assets.ts`),`lib/brands/constants.ts` 只放 id 和門檻金額;`IndustryId`、`MoneyTier` 和 id 清單從常數檔拿,主題層只轉手(T-002 合併時把 T-003 常數檔裡的職業名、門檻名稱、圖示 key 拿掉)。不採用:名稱放常數檔(換主題時名稱換不掉)。

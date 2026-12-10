@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>v1 設計圖:軟體工程師失業轉生地圖</title>
+<link rel="stylesheet" href="_kit.css">
+<style>
+  /* 值照 app/globals.css 的 token(設計圖是獨立 HTML,不能直接用 Tailwind) */
+  :root {
+    --navy-900:#1f2a44; --navy-800:#1d2c55; --navy-700:#34508a; --navy-950:#16244a; --slate-600:#5b6478; --white:#fff;
+    --cream-50:#fffdf6; --cream-100:#fbf7ee; --cream-200:#ece6d6; --cream-300:#e3d9c2;
+    --teal-200:#8ff2e9; --teal-300:#5fe6d6; --teal-400:#2bb5ad; --teal-600:#0d7d77; --teal-700:#0b6e6a; --teal-800:#0a6b66; --teal-900:#084f4c;
+    --sky-50:#eaf8ff; --sky-200:#b9e2f5; --sky-500:#1f86d6; --sky-600:#1c6fb0; --sea-500:#13998e;
+    --gold-100:#fff6c0; --gold-200:#fff1a0; --gold-300:#ffe36a; --gold-400:#ffc21f; --gold-500:#f0a400; --gold-700:#b87400; --gold-800:#8a5800; --brown-900:#5a3200;
+    --pink-400:#ff8fa3; --pink-500:#e0687f; --pink-700:#c93a62; --pink-800:#a02f4f; --red-400:#ff5a6e; --red-600:#c62f3e;
+    --job-drink:#5fd6d0; --job-drink-e:#2fa9a3; --job-fried:#ff8a5c; --job-fried-e:#e05a2c; --job-fastFood:#8ddc6a; --job-fastFood-e:#5db33e;
+    --job-convenience:#6cb8ff; --job-convenience-e:#3a8ee0; --job-eggCake:#ffd84d; --job-eggCake-e:#e0b000; --job-duckHead:#d9a07a; --job-duckHead-e:#a8643a;
+    --job-fruit:#c3e86a; --job-fruit-e:#8bb52e; --job-breakfast:#ffc86b; --job-breakfast-e:#e0961a; --job-coffee:#c9a27a; --job-coffee-e:#94694a; --job-laundry:#b89cff; --job-laundry-e:#7f5ce0;
+    --tier-severance:#9cf0a8; --tier-severance-e:#4fbf63; --tier-savings:#ffe066; --tier-savings-e:#d9b200; --tier-pension:#ffb366; --tier-pension-e:#e07f1a;
+    --tier-richDad:#ff8a8a; --tier-richDad-e:#d94f4f; --tier-secret:#d6b8ff; --tier-secret-e:#9b6fe0;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --shadow-raised: 0 12px 20px rgb(31 42 68 / .15); --shadow-overlay: 0 18px 32px rgb(31 42 68 / .3);
+  }
+  body { font-family: var(--font); background: #d9d4c7; color: var(--navy-900); }
+  .app { grid-template-columns: 64px 1fr 300px; }
+  .nav span { cursor: pointer; font-size: 11px; height: 44px; text-align: center; line-height: 1.2; }
+  .main { background: var(--cream-100); overflow: hidden; }
+  img { display: block; }
+
+  /* 頂欄 */
+  .top { height: 64px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: linear-gradient(90deg, var(--sky-500), var(--sea-500)); border-bottom: 4px solid var(--sky-200); position: relative; z-index: 3; }
+  .logo { display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 900; font-size: 22px; text-shadow: 0 2px 0 var(--sky-600); }
+  .tabs { display: flex; gap: 8px; margin-left: 8px; }
+  .tab { padding: 6px 20px; font-size: 15px; font-weight: 800; border-radius: 999px; background: var(--sky-50); color: var(--sky-600); box-shadow: inset 0 -3px 0 var(--sky-200); border: 0; font-family: inherit; }
+  .tab.on { background: linear-gradient(#ffffff90, #ffffff10 46%, transparent 48%), linear-gradient(var(--gold-300), var(--gold-400) 60%, var(--gold-500)); color: var(--brown-900); box-shadow: inset 0 0 0 2px var(--gold-700), inset 0 -4px 0 var(--gold-700), 0 3px 0 var(--gold-800); }
+  .pill { margin-left: auto; font-size: 13px; font-weight: 800; padding: 6px 16px; border-radius: 999px; background: var(--sky-50); color: var(--sky-600); box-shadow: inset 0 -3px 0 var(--sky-200); font-variant-numeric: tabular-nums; }
+  .about { font-size: 13px; font-weight: 800; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* 篩選 */
+  .split { flex: 1; display: flex; min-height: 0; }
+  .side { width: 280px; flex: none; padding: 18px 16px; display: flex; flex-direction: column; gap: 18px; border-right: 2px solid var(--cream-300); overflow-y: auto; }
+  .side h4 { margin: 0 0 10px; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  .side h4 img { width: 22px; height: 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px 4px 4px; border-radius: 999px; font: 800 13px var(--font); color: var(--navy-900); background: #fff; box-shadow: inset 0 0 0 2px var(--c); border: 0; }
+  .chip i { width: 26px; height: 26px; border-radius: 50%; background: #fff; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
+  .chip i img { width: 24px; height: 24px; }
+  .chip.on { background: linear-gradient(#ffffff80, #ffffff10 48%, transparent 50%), var(--c); box-shadow: inset 0 0 0 1.5px var(--e), inset 0 -4px 0 var(--e), inset 0 2px 0 #ffffffaa, 0 2px 0 rgb(31 42 68 / .15); }
+  .chip.on::after { content: ""; position: absolute; right: -8px; top: -12px; width: 22px; height: 22px; background: url(../../public/theme/default/ui/star.webp) center/contain no-repeat; }
+  .chip.t { padding-left: 12px; }
+  .chip.more { padding: 4px 14px; box-shadow: inset 0 0 0 2px var(--cream-300); }
+  .count { font-size: 15px; font-weight: 800; }
+  .count b { font-size: 28px; font-variant-numeric: tabular-nums; }
+  .bar { position: relative; height: 18px; border-radius: 999px; background: var(--cream-200); margin-top: 14px; box-shadow: inset 0 2px 3px #0002, 0 1px 0 #fff; }
+  .bar span { position: absolute; inset: 3px auto 3px 3px; width: calc(77% - 3px); border-radius: 999px; background: linear-gradient(#ffffff99, #ffffff00 50%), repeating-linear-gradient(-45deg, #ffffff22 0 6px, transparent 6px 12px), linear-gradient(90deg, var(--teal-300), #8fe08a 55%, var(--gold-400)); }
+  .bar img { position: absolute; left: 77%; top: 50%; width: 40px; height: 40px; transform: translate(-50%, -55%) rotate(-8deg); filter: drop-shadow(0 0 6px #fff3a0); }
+
+  /* 按鈕 */
+  .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 22px; border-radius: 14px; border: 0; font: 800 16px var(--font); color: #fff; cursor: pointer;
+    background: linear-gradient(#ffffff70, #ffffff08 46%, transparent 48%), linear-gradient(var(--teal-400), var(--teal-600) 60%, var(--teal-800));
+    box-shadow: inset 0 0 0 2px var(--teal-700), inset 0 3px 0 1px var(--teal-200), inset 0 -5px 0 var(--teal-700), 0 4px 0 var(--teal-900); text-shadow: 0 1px 0 var(--teal-900); }
+  .btn::after { content: ""; position: absolute; left: 10px; top: 5px; width: 12px; height: 5px; border-radius: 4px; background: #fff; opacity: .85; transform: rotate(-18deg); }
+  .btn.gold { color: var(--brown-900); text-shadow: 0 1px 0 var(--gold-100); background: linear-gradient(#ffffff90, #ffffff10 46%, transparent 48%), linear-gradient(var(--gold-300), var(--gold-400) 60%, var(--gold-500)); box-shadow: inset 0 0 0 2px var(--gold-700), inset 0 3px 0 1px var(--gold-200), inset 0 -5px 0 var(--gold-700), 0 4px 0 var(--gold-800); }
+  .btn.sec { color: var(--navy-900); text-shadow: none; background: #fff; border: 2px solid var(--navy-900); box-shadow: 0 3px 0 var(--navy-900); }
+  .btn.sec::after, .btn.ghost::after { display: none; }
+  .btn.ghost { color: var(--sky-600); text-shadow: none; background: transparent; box-shadow: none; }
+  .btn.sm { min-height: 32px; padding: 0 12px; font-size: 14px; }
+
+  /* 地圖 */
+  .map { flex: 1; position: relative; overflow: hidden; background: #eef1f3; }
+  .map svg.bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .zoom { position: absolute; left: 12px; top: 12px; display: flex; flex-direction: column; background: #fff; border-radius: 8px; box-shadow: 0 2px 6px #0002; }
+  .zoom span { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  .zoom span + span { border-top: 1px solid #ddd; }
+  .pin { position: absolute; width: 44px; height: 44px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--c); box-shadow: inset 0 0 0 3px #fff, 0 3px 0 var(--e), 0 6px 10px #0003; display: flex; align-items: center; justify-content: center; }
+  .pin i { transform: rotate(45deg); width: 32px; height: 32px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .pin i img { width: 30px; height: 30px; }
+  .pin.cl { --c: var(--red-400); --e: #c9304a; width: 50px; height: 50px; }
+  .pin.cl i { background: transparent; color: #fff; font-weight: 900; font-size: 18px; }
+  .crown { position: absolute; width: 30px; height: 30px; }
+  .osm { position: absolute; right: 8px; bottom: 8px; font-size: 11px; background: #ffffffd0; padding: 2px 6px; border-radius: 4px; }
+  .to-list { position: absolute; left: 12px; bottom: 12px; }
+
+  /* 卡片和緞帶 */
+  .card { position: relative; background: #fff; border-radius: 22px; box-shadow: inset 0 0 0 5px var(--pink-400), 0 6px 0 var(--pink-500), var(--shadow-raised); padding: 56px 18px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .ribbon { position: absolute; left: -12px; top: 12px; }
+  .ribbon b { display: flex; align-items: center; gap: 6px; padding: 5px 30px 5px 14px; background: linear-gradient(#ffffff40, #ffffff00 50%), var(--pink-700); color: #fff; font: 800 14px var(--font); clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%); }
+  .ribbon b img { width: 20px; height: 20px; }
+  .ribbon::before { content: ""; position: absolute; left: 0; top: 100%; border-top: 8px solid var(--pink-800); border-left: 12px solid transparent; }
+  .name { font-weight: 800; font-size: 20px; }
+  .meta { font-size: 13px; font-weight: 700; color: var(--slate-600); }
+  .money { font-size: 30px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 2px 12px 2px 4px; border-radius: 999px; font: 700 12px var(--font); color: var(--navy-900); background: linear-gradient(#ffffff80, #ffffff10 48%, transparent 50%), var(--c); box-shadow: inset 0 0 0 1.5px var(--e), inset 0 -3px 0 var(--e); }
+  .tag img { width: 22px; height: 22px; }
+  .popup { position: absolute; left: 330px; top: 50px; width: 290px; }
+
+  /* 系統提示框 */
+  .overlay { position: absolute; inset: 0; background: rgb(31 42 68 / .55); display: grid; place-items: center; z-index: 5; }
+  .sys { position: relative; width: 420px; padding: 48px 24px 24px; border-radius: 18px; color: #fff; text-align: center;
+    background: radial-gradient(ellipse at 50% 25%, var(--navy-700), var(--navy-800) 65%, var(--navy-950));
+    box-shadow: 0 0 0 4px var(--teal-300), 0 0 0 6px var(--sea-500), 0 0 0 7px var(--teal-900), 0 8px 0 7px var(--teal-900), var(--shadow-overlay), inset 0 0 0 3px var(--gold-300), inset 0 0 0 5px var(--navy-800), inset 0 0 0 6px color-mix(in srgb, var(--gold-300) 40%, transparent); }
+  .sys h2 { margin: 0; font-size: 24px; font-weight: 800; }
+  .sys p { margin: 8px 0 0; font-size: 16px; font-weight: 500; }
+  .sys .row2 { display: flex; gap: 12px; margin-top: 24px; }
+  .sys .row2 .btn { flex: 1; }
+  .sys .skip { margin-top: 12px; color: #fff; text-decoration: underline; text-underline-offset: 4px; font-weight: 800; font-size: 14px; background: none; border: 0; font-family: inherit; }
+  .sys .gem { position: absolute; width: 28px; height: 28px; }
+  .sys .rib { position: absolute; left: 50%; top: -32px; width: 250px; height: 58px; transform: translateX(-50%); filter: drop-shadow(0 3px 2px #0004); overflow: visible; }
+  .hero { position: absolute; left: -200px; bottom: -30px; width: 200px; height: 300px; }
+
+  /* 清單 */
+  .content { flex: 1; overflow-y: auto; padding: 20px; min-height: 0; }
+  .tools { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 16px; }
+  .field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; }
+  .input { height: 44px; border-radius: 14px; border: 2px solid var(--navy-900); padding: 0 12px; font: 500 15px var(--font); background: #fff; box-shadow: inset 0 2px 0 #0001; }
+  .tbl { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: inset 0 0 0 2px var(--cream-300), var(--shadow-raised); }
+  .tbl th { background: var(--sky-50); color: var(--sky-600); font-size: 13px; font-weight: 800; text-align: left; padding: 10px 12px; }
+  .tbl td { padding: 10px 12px; font-size: 14px; border-top: 1px solid var(--cream-200); vertical-align: middle; font-variant-numeric: tabular-nums; }
+  .tbl tr.sel td { background: var(--gold-100); }
+  .tbl td b { display: block; max-width: 220px; }
+  .muted { color: var(--slate-600); }
+
+  /* 詳細面板 */
+  .panel2 { position: absolute; top: 64px; right: 0; bottom: 0; width: 420px; background: #fff; border-radius: 24px 0 0 24px; box-shadow: var(--shadow-overlay); padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; z-index: 4; }
+  .panel2 > * { flex: none; }
+  .panel2 h2 { margin: 0; font-size: 24px; font-weight: 800; }
+  .sec { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .sec img { width: 24px; height: 24px; }
+  .fields { display: grid; grid-template-columns: 96px 1fr; border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 2px var(--cream-300); }
+  .fields div { padding: 8px 12px; font-size: 14px; border-top: 1px solid var(--cream-200); }
+  .fields div:nth-child(-n+2) { border-top: 0; }
+  .fields div:nth-child(odd) { color: var(--slate-600); background: var(--cream-50); font-weight: 700; }
+  .big { display: flex; align-items: baseline; gap: 8px; }
+
+  /* 手機 */
+  .phones { display: flex; gap: 24px; padding: 20px; overflow-x: auto; }
+  .phone { width: 320px; height: 640px; flex: none; border: 8px solid var(--navy-900); border-radius: 32px; background: var(--cream-100); position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .ptop { height: 52px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: linear-gradient(90deg, var(--sky-500), var(--sea-500)); color: #fff; font-weight: 900; }
+  .ptop .btn { margin-left: auto; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 60px; background: #fff; border-radius: 24px 24px 0 0; box-shadow: var(--shadow-overlay); padding: 8px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .grab { width: 48px; height: 4px; background: var(--cream-200); border-radius: 999px; margin: 6px auto; }
+  .tabbar { height: 60px; flex: none; display: flex; background: #fff; border-top: 2px solid var(--cream-300); }
+  .tabbar span { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 800; color: var(--slate-600); }
+  .tabbar span img { width: 24px; height: 24px; }
+  .tabbar .on { color: var(--sky-600); }
+  .mlist { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 14px; }
+  .mcard { padding: 48px 14px 14px; }
+
+  /* 空的錯的 */
+  .states { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; padding: 24px; }
+  .state { align-items: center; text-align: center; padding: 56px 20px 24px; }
+  .state img.ill { width: 96px; height: 96px; }
+  .skeleton { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .skeleton i { height: 14px; border-radius: 999px; background: linear-gradient(90deg, var(--cream-200), var(--cream-50), var(--cream-200)); }
+  .notes .q { color: #a40; }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="nav" aria-label="切換畫面">
+    <span data-page="intro" class="current">開場</span>
+    <span data-page="map">地圖</span>
+    <span data-page="list">清單</span>
+    <span data-page="detail">詳細面板</span>
+    <span data-page="mobile">手機</span>
+    <span data-page="empty">空的錯的</span>
+  </nav>
+
+  <div class="main" id="main">
+    <header class="top">
+      <span class="logo"><img src="../../public/theme/default/brand/logo.webp" width="36" height="36" alt="">失業轉生地圖</span>
+      <nav class="tabs"><button class="tab on" id="tab-map">地圖</button><button class="tab" id="tab-list">清單</button></nav>
+      <span class="pill">資料更新 2026-12-08</span>
+      <span class="about">關於／免責聲明</span>
+    </header>
+    <div id="view" class="split"></div>
+  </div>
+
+  <aside class="notes"><h3>註記</h3><ol id="notes"></ol></aside>
+</div>
+
+<template id="filters">
+  <aside class="side">
+    <div><h4><img src="../../public/theme/default/ui/swords.webp" alt="">轉生職業</h4><div class="chips" id="jobchips"></div></div>
+    <div><h4><img src="../../public/theme/default/ui/money-bag.webp" alt="">資金門檻</h4><div class="chips" id="tierchips"></div></div>
+    <div><div class="count">符合 <b>23</b> / 30 個品牌</div><div class="bar"><span></span><img src="../../public/theme/default/ui/star-face.webp" alt=""></div></div>
+    <button class="btn sec sm" style="align-self:flex-start">清除篩選</button>
+  </aside>
+</template>
+
+<template id="mapbg">
+  <svg class="bg" viewBox="0 0 730 566" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 C120 160 160 260 120 360 C90 440 160 520 260 566 L200 566 C110 520 40 440 70 360 C110 260 70 170 0 160Z" fill="#a9d3f2"/>
+    <path d="M260 566 C360 500 520 520 730 470 L730 510 C540 560 380 540 300 566Z" fill="#a9d3f2"/>
+    <rect x="170" y="420" width="120" height="70" rx="10" fill="#cfe8c4"/><rect x="430" y="160" width="80" height="60" rx="8" fill="#cfe8c4"/>
+    <g stroke="#fff" stroke-width="6" fill="none"><path d="M0 300 L730 260"/><path d="M180 0 L320 566"/><path d="M420 0 L460 566"/><path d="M0 60 L730 120"/><path d="M560 0 L620 566"/></g>
+    <g stroke="#fff" stroke-width="2.5" fill="none"><path d="M0 200 L730 180"/><path d="M0 400 L730 380"/><path d="M260 0 L300 566"/><path d="M500 0 L520 566"/><path d="M660 0 L690 566"/><path d="M100 0 L140 566"/></g>
+  </svg>
+</template>
+
+<template id="ribbon">
+  <svg class="rib" viewBox="0 0 250 58" aria-hidden="true">
+    <defs>
+      <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a0"/><stop offset=".45" stop-color="#ffc21f"/><stop offset="1" stop-color="#f0a400"/></linearGradient>
+      <linearGradient id="rt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a400"/><stop offset="1" stop-color="#b87400"/></linearGradient>
+      <path id="arc" d="M44 33 Q125 19 206 33"/>
+    </defs>
+    <path d="M40 22 Q22 23 6 22 Q3 22 4 25 L15 36 L4 47 Q3 50 6 50 Q24 49 46 50 Z" fill="url(#rt)" stroke="#8a5800" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M210 22 Q228 23 244 22 Q247 22 246 25 L235 36 L246 47 Q247 50 244 50 Q226 49 204 50 Z" fill="url(#rt)" stroke="#8a5800" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M30 42 Q38 44 46 50 L46 41 Z" fill="#8a5800"/><path d="M220 42 Q212 44 204 50 L204 41 Z" fill="#8a5800"/>
+    <path d="M30 14 Q125 -2 220 14 Q223 14.5 223 17.5 L223 39 Q223 42 220 42 Q125 26 30 42 Q27 42 27 39 L27 17.5 Q27 14.5 30 14 Z" fill="url(#rb)" stroke="#b87400" stroke-width="2"/>
+    <path d="M40 18 Q125 4 210 18" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".75"/>
+    <path d="M34 20.5 Q125 6 216 20.5" stroke="#fff8" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+    <path d="M34 37 Q125 22 216 37" stroke="#b8740088" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+    <text font-size="16" font-weight="900" fill="#5a3200" letter-spacing="2" style="paint-order:stroke;stroke:#fff6c0;stroke-width:2px"><textPath href="#arc" startOffset="50%" text-anchor="middle">系統提示</textPath></text>
+  </svg>
+</template>
+
+<script>
+const IMG = '../../public/theme/default';
+const JOBS = [
+  ['drink','珍奶鍊金術師'],['fried','炸物狂戰士'],['fastFood','漢堡聖騎士'],['convenience','二十四小時守門人'],['eggCake','模具鑄造師'],
+  ['duckHead','滷炸雙修道士'],['fruit','果實德魯伊'],['breakfast','晨曦召喚師'],['coffee','手沖吟遊詩人'],['laundry','無人值守魔導士'],
+];
+const TIERS = [['severance','遣散費就夠'],['savings','要動到存款'],['pension','要動到退休金'],['richDad','需要富爸爸天賦'],['secret','大人的祕密']];
+const job = id => JOBS.find(j => j[0] === id);
+const tier = id => TIERS.find(t => t[0] === id);
+const cv = (k, id) => `--c:var(--${k}-${id});--e:var(--${k}-${id}-e)`;
+const tagJob = id => `<span class="tag" style="${cv('job',id)}"><img src="${IMG}/jobs/${id}.webp" alt="">${job(id)[1]}</span>`;
+const tagTier = id => `<span class="tag" style="${cv('tier',id)}"><img src="${IMG}/tiers/${id}.webp" alt="">${tier(id)[1]}</span>`;
+const ribbon = id => `<span class="ribbon"><b><img src="${IMG}/jobs/${id}.webp" alt="">${job(id)[1]}</b></span>`;
+const pin = (id, x, y) => `<span class="pin" style="${cv('job',id)};left:${x}px;top:${y}px"><i><img src="${IMG}/jobs/${id}.webp" alt=""></i></span>`;
+const cluster = (n, x, y, crown) => (crown ? `<img class="crown" src="${IMG}/ui/crown.webp" style="left:${x+10}px;top:${y-24}px" alt="">` : '') + `<span class="pin cl" style="left:${x}px;top:${y}px"><i>${n}</i></span>`;
+const tpl = id => document.getElementById(id).innerHTML;
+const gems = () => ['left:-16px;top:-16px','right:-16px;top:-16px','left:-16px;bottom:-16px','right:-16px;bottom:-16px'].map(p => `<img class="gem" src="${IMG}/ui/medallion.webp" style="${p}" alt="">`).join('');
+
+function filtersHtml() {
+  const on = ['drink','fried','fastFood'];
+  const jobs = JOBS.slice(0, 6).map(([id, name]) => `<button class="chip ${on.includes(id)?'on':''}" style="${cv('job',id)}"><i><img src="${IMG}/jobs/${id}.webp" alt=""></i>${name}</button>`).join('') + '<button class="chip more">＋4</button>';
+  const tiers = TIERS.map(([id, name]) => `<button class="chip t ${id==='savings'?'on':''}" style="${cv('tier',id)}">${name}</button>`).join('');
+  return tpl('filters').replace('<div class="chips" id="jobchips"></div>', `<div class="chips">${jobs}</div>`).replace('<div class="chips" id="tierchips"></div>', `<div class="chips">${tiers}</div>`);
+}
+
+function mapHtml(withPopup) {
+  return `<div class="map">${tpl('mapbg')}
+    <div class="zoom"><span>+</span><span>−</span></div>
+    ${cluster(12, 566, 40, true)}${pin('drink', 330, 170)}${pin('fried', 250, 290)}${pin('coffee', 470, 330)}${cluster(6, 150, 400)}
+    ${withPopup ? `<div class="card popup">${ribbon('drink')}<div class="name">珍奶研究所</div>${tagTier('savings')}<div class="meta">總投資</div><div class="money">80–120 萬</div><button class="btn">查看職業詳情</button></div>` : ''}
+    <button class="btn sec sm to-list">改看清單</button>
+    <span class="osm">© OpenStreetMap 貢獻者</span></div>`;
+}
+
+const ROWS = [
+  ['drink','珍奶研究所','savings','15 萬','80–120 萬','直營 3／加盟 112','台中市'],
+  ['duckHead','超長名字的東山鴨頭老店台南總本舖第三代傳人','severance','未公開','35 萬起','—','台南市'],
+  ['eggCake','轉角雞蛋糕','secret','未公開','未公開','加盟 18','新北市'],
+  ['convenience','巷口便利站','richDad','30 萬','300 萬以上','6,000+','台北市'],
+  ['laundry','泡泡自助洗衣','pension','20 萬','180–250 萬','加盟 64','桃園市'],
+];
+function listHtml(sel) {
+  return `<div class="content"><div class="tools">
+      <label class="field">搜尋品牌<input class="input" placeholder="輸入品牌名稱" value=""></label>
+      <label class="field" style="margin-left:auto">排序<select class="input"><option>總投資 低→高</option><option>加盟金 低→高</option><option>門市數 多→少</option><option>資料日期 新→舊</option></select></label></div>
+    <table class="tbl"><thead><tr><th>品牌</th><th>轉生職業</th><th>資金門檻</th><th>加盟金</th><th>總投資</th><th>門市數</th><th>總部縣市</th></tr></thead><tbody>
+    ${ROWS.map((r, i) => `<tr class="${sel===i?'sel':''}"><td><b>${r[1]}</b></td><td>${tagJob(r[0])}</td><td>${tagTier(r[2])}</td><td class="${r[3]==='未公開'?'muted':''}">${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function detailHtml() {
+  return `<aside class="panel2">
+    <div style="display:flex;gap:8px;align-items:center">${tagJob('drink')}${tagTier('savings')}<button class="btn ghost sm" style="margin-left:auto" aria-label="關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <h2>珍奶研究所</h2><div class="meta">範例股份有限公司 · 統編 12345678</div>
+    <div class="big"><span class="meta">總投資</span><span class="money">80–120 萬</span></div>
+    <div class="sec"><img src="${IMG}/ui/coin.webp" alt="">轉生費用</div>
+    <div class="fields"><div>加盟金</div><div>15 萬</div><div>保證金</div><div>10 萬(本票)</div><div>權利金</div><div>每月 3,000</div><div>裝潢設備</div><div class="muted">未公開</div><div>總投資</div><div>80–120 萬<br><span class="meta">官網原文:「總投資 80 萬起」</span></div><div>坪數</div><div>8–15 坪</div></div>
+    <div class="sec"><img src="${IMG}/ui/swords.webp" alt="">職業情報</div>
+    <div class="fields"><div>門市數</div><div>直營 3／加盟 112</div><div>總部</div><div>台中市西屯區範例路 1 號</div><div>說明會</div><div>2026-12-20 台中(以官網為準)</div></div>
+    <div class="sec"><img src="${IMG}/ui/money-bag.webp" alt="">怎麼聯絡</div>
+    <button class="btn">前往官網加盟專區 ↗</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec sm">加盟專線</button><button class="btn sec sm">官方 LINE ↗</button><button class="btn sec sm">email</button></div>
+    <p class="meta" style="margin:0">資料來源:官網加盟頁 ↗ · 抓取日期 2026-12-08<br>僅整理公開資訊,不構成投資建議,實際條件以品牌公布為準。</p>
+  </aside>`;
+}
+
+function introHtml() {
+  return `${filtersHtml()}${mapHtml(false)}<div class="overlay"><div class="sys">${tpl('ribbon')}${gems()}
+    <img class="hero" src="${IMG}/intro/hero.webp" alt="">
+    <h2>你已被 AI 取代。</h2><p>是否接受轉生?</p>
+    <div class="row2"><button class="btn gold">是</button><button class="btn gold">是</button></div>
+    <button class="skip">略過</button></div></div>`;
+}
+
+function mobileHtml() {
+  const tab = on => `<div class="tabbar"><span class="${on==='map'?'on':''}"><img src="${IMG}/brand/logo.webp" alt="">地圖</span><span class="${on==='list'?'on':''}"><img src="${IMG}/ui/swords.webp" alt="">清單</span><span><img src="${IMG}/ui/sparkle.webp" alt="">關於</span></div>`;
+  const mcard = r => `<div class="card mcard">${ribbon(r[0])}<div style="display:flex;gap:8px;align-items:flex-start"><div class="name" style="flex:1;font-size:18px">${r[1]}</div></div>${tagTier(r[2])}<div class="meta">${r[6]} · 加盟金 ${r[3]}</div><div class="big"><span class="meta">總投資</span><span class="money" style="font-size:24px">${r[4]}</span></div></div>`;
+  return `<div class="content" style="padding:0"><div class="phones">
+    <div class="phone"><div class="ptop"><img src="${IMG}/brand/logo.webp" width="28" height="28" alt="">轉生地圖<button class="btn sec sm">篩選</button></div>
+      <div class="map" style="flex:1">${tpl('mapbg')}${cluster(12, 160, 60, true)}${pin('drink', 90, 160)}${pin('fried', 200, 200)}</div>
+      <div class="sheet"><div class="grab"></div>${tagJob('drink')}<div class="name">珍奶研究所</div>${tagTier('savings')}<div class="big"><span class="meta">總投資</span><span class="money" style="font-size:24px">80–120 萬</span></div><div class="meta">往上拉看完整詳情</div></div>
+      ${tab('map')}</div>
+    <div class="phone"><div class="ptop">清單<button class="btn sec sm">篩選</button></div>
+      <div class="mlist">${ROWS.slice(0,3).map(mcard).join('')}</div>${tab('list')}</div>
+    <div class="phone"><div class="ptop">篩選<button class="btn ghost sm" style="color:#fff" aria-label="關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="side" style="width:auto;border:0;flex:1">${filtersHtml().replace(/<\/?aside[^>]*>/g,'').replace('<button class="btn sec sm" style="align-self:flex-start">清除篩選</button>','')}</div>
+      <div style="display:flex;gap:8px;padding:12px;background:#fff;border-top:2px solid var(--cream-300)"><button class="btn sec">清除</button><button class="btn" style="flex:1">看 23 個結果</button></div></div>
+  </div></div>`;
+}
+
+function emptyHtml() {
+  const box = (title, body, actions, ill) => `<div class="card state"><span class="ribbon"><b>${title}</b></span>${ill ? `<img class="ill" src="${IMG}/${ill}" alt="">` : ''}<p style="margin:0;font-size:16px;font-weight:500">${body}</p><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">${actions}</div></div>`;
+  return `<div class="content" style="padding:0"><div class="states">
+    ${box('篩選沒結果','這個條件下連一間店都沒有。你可能是開拓者,或條件太嚴格了。','<button class="btn">清除篩選</button>','tiers/secret.webp')}
+    ${box('地圖載入失敗','地圖暫時打不開(在我的電腦上是可以跑的)。先用清單看看?','<button class="btn">改看清單</button><button class="btn sec">重新載入</button>','ui/swords.webp')}
+    ${box('找不到頁面','此頁面已被 AI 優化掉了。','<button class="btn">回到地圖</button>','brand/logo.webp')}
+    ${box('斷線','連 AI 也沒網路,你們暫時平等了。','<button class="btn sec">重新載入</button>','ui/sparkle.webp')}
+    <div class="card state"><span class="ribbon"><b>載入中</b></span><img class="ill" src="${IMG}/ui/star-face.webp" alt=""><p style="margin:0;font-weight:700">正在把你的履歷餵給 AI…</p><div class="skeleton"><i></i><i style="width:80%"></i><i style="width:60%"></i></div><p class="meta" style="margin:0">輪播:正在跟 AI 搶最後一個職缺…</p></div>
+  </div></div>`;
+}
+
+const PAGES = {
+  intro: () => introHtml(),
+  map: () => filtersHtml() + mapHtml(true),
+  list: () => filtersHtml() + listHtml(-1),
+  detail: () => filtersHtml() + listHtml(0) + detailHtml(),
+  mobile: () => mobileHtml(),
+  empty: () => emptyHtml(),
+};
+
+const NOTES = {
+  intro: ['✅ 第一次進站:地圖上蓋一層半透明遮罩,系統提示框置中(T-010)。','✅ 兩顆金色「是」,下面一行「略過」小字。','✅ 提示框:深藍底、青綠斜面外框、金線、四角星星徽章、軟布條緞帶;旁邊站開場角色。','✅ 開了「減少動態」時只淡入。'],
+  map: ['✅ 頂欄藍綠漸層;目前的頁籤是金色亮面(T-004)。','✅ 篩選:職業按鈕選了變職業色實心、右上冒星星、彈一下;資金門檻同樣(T-007)。','✅ 符合品牌數用進度條,前端是笑臉星星。','✅ 地圖點是職業色水滴、裡面放職業圖示;群組是紅色數字,最大的戴皇冠(T-008)。','✅ 點了跳粉框小卡,緞帶寫職業,總投資放大;主要按鈕「查看職業詳情」。','✅ 地圖底圖是 OpenStreetMap,右下角標示來源;左下「改看清單」。'],
+  list: ['✅ 表格頭用淡藍底;職業、資金門檻用標籤(職業色、門檻色加圖示)(T-007)。','✅ 極端值:超長品牌名換行;未公開金額用次要色。','✅ 搜尋和排序欄位標籤在上面,高 44px。'],
+  detail: ['✅ 右側白色面板、左邊大圓角;點的那一列變淡金色(T-007)。','✅ 主角是總投資金額;各區標題配裝飾小圖。','✅ 主要按鈕「前往官網加盟專區」只有一個,其他聯絡方式用白底按鈕。','✅ Esc 或右上叉叉關閉,焦點回到點的那一列。'],
+  mobile: ['✅ 手機:頂欄縮成 52px、底部三個分頁(T-004)。','✅ 點地圖的點從下方拉起面板,把手按了展開(T-008)。','✅ 清單變成粉框卡片,緞帶寫職業(T-007)。','✅ 篩選開整頁,底部「看 N 個結果」(T-007)。','✅ 所有可以按的東西至少 44px 高。'],
+  empty: ['✅ 空的、錯的、404、斷線、載入中都用粉框卡片加緞帶標題,配一張裝飾圖(T-010)。','✅ 每個錯誤都給一個下一步按鈕。','✅ 載入中用骨架形狀,文案輪播。'],
+};
+
+function show(page) {
+  document.getElementById('view').innerHTML = PAGES[page]();
+  document.querySelectorAll('.nav span').forEach(n => n.classList.toggle('current', n.dataset.page === page));
+  document.getElementById('tab-map').classList.toggle('on', page !== 'list' && page !== 'detail');
+  document.getElementById('tab-list').classList.toggle('on', page === 'list' || page === 'detail');
+  document.getElementById('notes').innerHTML = NOTES[page].map(t => `<li><p>${t}</p></li>`).join('');
+}
+document.querySelectorAll('.nav span').forEach(n => n.onclick = () => show(n.dataset.page));
+show('intro');
+</script>
+</body>
+</html>
