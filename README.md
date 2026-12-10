@@ -17,7 +17,7 @@ npm run dev   # http://localhost:3000
 ## 檢查
 
 ```bash
-npm run check      # 型別、lint、單元測試
+npm run check      # 型別、lint、單元測試、套件漏洞(中度以上就失敗)
 npm run test:e2e   # 先打包,再用 scripts/serve-static.mjs 開在 3100 跑 Playwright
 ```
 

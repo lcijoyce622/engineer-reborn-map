@@ -4,7 +4,7 @@ status: verifying
 size: 大
 mode: 陪跑
 branch: feat/T-001-skeleton
-verified: tree:860d3ae9ed2a9dd33a1fadf044e1300632298903
+verified: tree:defcf08ff63aec9894ef64fd593b161c6ce16021
 updated: 2026-12-10
 ---
 
@@ -35,7 +35,7 @@ updated: 2026-12-10
 
 ## 作法
 
-1. `package.json`、`.nvmrc`｜套件和指令｜Node 22(`.nvmrc` 寫 `22`);dependencies:`next@16.5.1`、`react@19.3.1`、`react-dom@19.3.1`、`leaflet@1.9.4`、`react-leaflet@5.0.0`、`react-leaflet-cluster@4.1.3`、`zod@4.6.7`(cheerio 延到 T-006,見單的「不做」);devDependencies:`typescript@5.9.3`、`@types/node@22.20.7`、`@types/react@19.3.3`、`@types/react-dom@19.3.0`、`@types/leaflet@1.9.23`、`eslint@10.16.0`、`eslint-config-next@16.5.1`、`vitest@5.1.2`、`@playwright/test@1.65.2`;scripts:`dev`、`build`、`typecheck`、`lint`、`test:unit`、`test:e2e`、`check`(typecheck+lint+test:unit)｜指令名稱新定(task-board 只有 dev、build、lint、test)｜UI-01、ACT-01
+1. `package.json`、`.nvmrc`｜套件和指令｜Node 22(`.nvmrc` 寫 `22`);dependencies:`next@16.5.1`、`react@19.3.1`、`react-dom@19.3.1`、`leaflet@1.9.4`、`react-leaflet@5.0.0`、`react-leaflet-cluster@4.1.3`、`zod@4.6.7`(cheerio 延到 T-006,見單的「不做」);devDependencies:`typescript@5.9.3`、`@types/node@22.20.7`、`@types/react@19.3.3`、`@types/react-dom@19.3.0`、`@types/leaflet@1.9.23`、`eslint@10.16.0`、`eslint-config-next@16.5.1`、`vitest@5.1.2`、`@playwright/test@1.65.2`;scripts:`dev`、`build`、`typecheck`、`lint`、`test:unit`、`test:e2e`、`audit`(`npm audit --audit-level=moderate`)、`check`(typecheck+lint+test:unit+audit)｜指令名稱新定(task-board 只有 dev、build、lint、test)｜UI-01、ACT-01
 2. `next.config.ts`｜Next 設定｜`output: "export"`、`images: { unoptimized: true }`、`trailingSlash: true`、`reactStrictMode: true`｜新寫｜ACT-02
 3. `tsconfig.json`｜型別設定｜`strict: true`、路徑別名 `@/*` 指到專案根目錄｜沿用 `~/code/task-board/tsconfig.json`｜ACT-01
 4. `app/layout.tsx`、`app/page.tsx`｜根版面、暫時首頁｜`<html lang="zh-Hant">`;標題「軟體工程師失業轉生地圖」;首頁只顯示網站名稱和一行「轉生準備中」｜新寫,放畫面層｜UI-01
@@ -44,7 +44,7 @@ updated: 2026-12-10
 7. `vitest.config.mts`、`tests/unit/smoke.test.ts`｜單元測試｜只跑 `**/*.test.ts`,排除 `tests/e2e/`;smoke 測一個斷言:`1 + 1 === 2`,確認測試工具能跑(第一個真正的單元測試由 T-003 加)｜新寫｜ACT-01
 8. `scripts/serve-static.mjs`｜本機和 e2e 用的靜態伺服器｜只用 `node:http`、`node:fs`,把 `out/` 當根目錄;路徑結尾是 `/` 就回該資料夾的 `index.html`;找不到回 `out/404.html` 和狀態 404;路徑解析後必須等於 `out` 或以 `out` 加路徑分隔符開頭,否則 404(擋 `..` 和 `out2` 這類同層資料夾);網址解碼失敗回 400、伺服器不中斷;埠號讀參數,預設 3100｜新寫,放 `scripts/`｜ACT-04、ERR-02
 9. `playwright.config.ts`、`tests/e2e/smoke.spec.ts`｜e2e｜`webServer` 跑 `npm run build && node scripts/serve-static.mjs 3100`;只跑 Chromium;測 UI-01、UI-02、UI-03|沿用 `~/code/task-board/playwright.config.ts` 的 webServer 寫法｜UI-01～03
-10. `.github/workflows/ci.yml`｜推送和 PR 時的檢查｜觸發:push 到 `main`、所有 PR;權限 `contents: read`;`actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1`(v7.0.1)、`actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`(v7.2.0,`node-version-file: .nvmrc`、`cache: npm`);步驟 `npm ci` → typecheck → lint → test:unit → `npx playwright install --with-deps chromium` → test:e2e(含打包;使用者決定 CI 也跑 e2e,單的需求 4 已補)|新寫|ACT-05
+10. `.github/workflows/ci.yml`｜推送和 PR 時的檢查｜觸發:push 到 `main`、所有 PR;權限 `contents: read`;`actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1`(v7.0.1)、`actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`(v7.2.0,`node-version-file: .nvmrc`、`cache: npm`);步驟 `npm ci` → typecheck → lint → test:unit → audit → `npx playwright install --with-deps chromium` → test:e2e(含打包;使用者決定 CI 也跑 e2e,單的需求 4 已補)|新寫|ACT-05
 11. `.github/dependabot.yml`｜漏洞與版本檢查｜`npm` 和 `github-actions` 兩個生態系,每週檢查,`open-pull-requests-limit: 0`(只收漏洞修補 PR,不收一般版本更新)｜新寫｜ACT-06
 12. `README.md`、`app/README.md`、`scripts/README.md`、`tests/README.md`｜說明｜README:專案一句話、安裝(`nvm use`、`npm ci`)、啟動、檢查指令、資料夾分工、部署方式;資料夾 README 照 `coding-rules.md`「資料夾的 README」|沿用 `~/code/task-board/README.md` 的段落|UI-01
 13. GitHub(驗證時,推送前再問一次)｜公開 repo|`gh repo create engineer-reborn-map --public --source . --remote origin`;`gh api -X PUT repos/<帳號>/engineer-reborn-map/vulnerability-alerts`;`gh api -X PUT repos/<帳號>/engineer-reborn-map/automated-security-fixes`;推 `main` 和 `feat/T-001-skeleton`,開 PR,看 CI 跑完|—|ACT-05
@@ -174,6 +174,13 @@ updated: 2026-12-10
   - 判斷:每筆結果都確認不是金鑰
   - 佐證:指令輸出
 
+- [x] **ERR-04** 套件有已知漏洞時檢查會失敗(規格:安全;使用者在推送後要求補上)— 手動,弄壞驗證 — ✅ 舊 lock 檔 `npm audit --package-lock-only --audit-level=moderate` 結束碼 1、列出 css-what 3 筆;目前 `npm run audit` 結束碼 0、found 0 vulnerabilities;`npm run check` 結束碼 0(佐證:指令輸出)
+  - 前置:用 T-001 第一個 commit(`87723e7`,含 cheerio)的 lock 檔
+  - 步驟:1. 在暫存資料夾對舊 lock 檔跑 `npm audit --package-lock-only --audit-level=moderate` 2. 目前專案跑 `npm run audit`
+  - 預期:1 結束碼不是 0,列出 css-what;2 結束碼 0
+  - 判斷:結束碼比對
+  - 佐證:指令輸出
+
 ### 防呆對照
 
 - 錯誤(打包失敗時不上線):Cloudflare 打包失敗就不發布 → 由 Cloudflare 機制保證(使用者決定不實測),ACT-07 附部署紀錄截圖
@@ -190,7 +197,7 @@ updated: 2026-12-10
 
 ## 測試結果
 
-結果直接勾在上方測試項目。驗證版本:tree:860d3ae9ed2a9dd33a1fadf044e1300632298903(本機項目;ACT-05～07 等推送和 Cloudflare)。
+結果直接勾在上方測試項目。驗證版本:tree:defcf08ff63aec9894ef64fd593b161c6ce16021(本機項目;ACT-05～07 等推送和 Cloudflare)。
 
 ## 驗收把關
 
