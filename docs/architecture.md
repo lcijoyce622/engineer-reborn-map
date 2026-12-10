@@ -31,7 +31,8 @@
 | 共用元件 | `components/ui/` | 大寫開頭 |
 | 品牌規則、篩選、排序、顯示格式 | `lib/brands/` | `matches…`、`…Of`、`format…` |
 | 產業、資金門檻、欄位名這類常數 | `lib/brands/constants.ts` | 大寫底線 |
-| 給人看的文字(梗文案、錯誤) | `theme/default/copy.ts` | — |
+| 金額、數量的顯示單位和固定字(萬、元、起、未公開、—) | `lib/brands/constants.ts`(品牌領域要用,不能引用主題素材) | 大寫底線 |
+| 給人看的文字(梗文案、畫面上的錯誤文字) | `theme/default/copy.ts` | — |
 | 職業圖示、角色圖 | `public/theme/default/`,對照表在 `theme/default/` | 用職業 id 命名 |
 | 新品牌 | `crawler/sources.ts` 加一筆,`crawler/adapters/<品牌 id>.ts` 加解析規則 | 品牌 id 英文小寫加 `-` |
 | 爬蟲的間隔、上限 | `crawler/config.ts` | 單位寫進名稱 |
@@ -58,5 +59,5 @@
 - `app/**`、`components/**`、`theme/**` 不引用 `@/crawler/*`
 - `components/ui/**` 不引用 `@/lib/*`、`@/app/*`、`@/theme/*`
 - `lib/**` 不引用 `@/app/*`、`@/components/*`、`@/crawler/*`、`@/theme/*`
-- `lib/brands/**` 不引用 `node:fs`、`fs`
+- `lib/brands/**` 不引用 `node:fs`、`fs`、`@/lib/data/*`(相對路徑 `../data` 也擋)
 - 除了 `lib/data/**`、`crawler/**`、`scripts/**`(本機工具,例如靜態伺服器),不引用 `node:fs`、`fs`
