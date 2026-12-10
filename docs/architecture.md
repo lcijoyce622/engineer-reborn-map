@@ -35,6 +35,7 @@
 | 職業圖示、角色圖 | `public/theme/default/`,對照表在 `theme/default/` | 用職業 id 命名 |
 | 新品牌 | `crawler/sources.ts` 加一筆,`crawler/adapters/<品牌 id>.ts` 加解析規則 | 品牌 id 英文小寫加 `-` |
 | 爬蟲的間隔、上限 | `crawler/config.ts` | 單位寫進名稱 |
+| 試做頁、暫時頁 | `app/<路徑>/_components/`,正式功能做好後整個資料夾刪掉 | — |
 | 瀏覽器設定(開場看過沒) | 用到它的元件檔裡讀寫,包錯誤處理 | 前綴 `reborn-map:` |
 
 ## 共用的寫法
@@ -52,10 +53,10 @@
 
 ## 寫成 lint 的邊界
 
-由建骨架那張單寫進 ESLint(`no-restricted-imports`),每條用暫時檔故意違反一次確認會報錯:
+由建骨架那張單寫進 ESLint(`no-restricted-imports`),每條用暫時檔故意違反一次確認會報錯。別名(`@/crawler`)和相對路徑(`../crawler`)寫法都要擋;涵蓋 `ts`、`tsx`、`mts`、`cts`、`js`、`jsx`、`mjs`、`cjs`。目前擋不住 `require("fs")` 和執行時才載入的 `import()`,等爬蟲或資料入口的單用到時再補。
 
 - `app/**`、`components/**`、`theme/**` 不引用 `@/crawler/*`
 - `components/ui/**` 不引用 `@/lib/*`、`@/app/*`、`@/theme/*`
 - `lib/**` 不引用 `@/app/*`、`@/components/*`、`@/crawler/*`、`@/theme/*`
 - `lib/brands/**` 不引用 `node:fs`、`fs`
-- 除了 `lib/data/**` 和 `crawler/**`,不引用 `node:fs`、`fs`
+- 除了 `lib/data/**`、`crawler/**`、`scripts/**`(本機工具,例如靜態伺服器),不引用 `node:fs`、`fs`
