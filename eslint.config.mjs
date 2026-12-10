@@ -48,13 +48,20 @@ const NO_DATA_ENTRY = {
   message: "品牌領域是純計算,不引用資料入口 lib/data(docs/architecture.md)。",
 };
 
+const NO_THEME_INTERNALS = {
+  group: ["@/theme/default", "@/theme/default/*", "**/theme/default", "**/theme/default/*"],
+  message: "頁面只從 @/theme 拿文案和圖片,不直接引用 theme/default(docs/architecture.md)。",
+};
+
 const LIB_RULES = [NO_APP, NO_COMPONENTS, NO_CRAWLER, NO_THEME];
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // A 畫面、主題素材
-  boundary({ files: ["app/**", "theme/**"], rules: [NO_CRAWLER, NO_FS] }),
+  // A 畫面:素材只從 @/theme 拿
+  boundary({ files: ["app/**"], rules: [NO_CRAWLER, NO_FS, NO_THEME_INTERNALS] }),
+  // A2 主題素材:theme/index.ts 自己要引用 theme/default
+  boundary({ files: ["theme/**"], rules: [NO_CRAWLER, NO_FS] }),
   // B 共用元件
   boundary({ files: ["components/**"], rules: [NO_CRAWLER, NO_LIB, NO_APP, NO_THEME, NO_FS] }),
   // C 其他 lib

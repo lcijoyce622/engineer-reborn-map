@@ -2,6 +2,8 @@
   "name": "engineer-reborn-map",
   "productDoc": "docs/product.md",
   "techDoc": "docs/tech-v1.md",
+  "designDoc": "docs/design.md",
+  "designPage": "/design",
   "ticketDir": "tickets/",
   "ticketPrefix": "T",
   "taskDir": "plan/",
