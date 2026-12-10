@@ -1,6 +1,6 @@
 ---
 ticket: T-005
-status: shipped
+status: done
 size: 大
 mode: 陪跑
 branch: feat/T-005-brand-survey
