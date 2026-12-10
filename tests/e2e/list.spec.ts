@@ -498,22 +498,31 @@ test.describe("清單頁:行為", () => {
   test("ACT-11 篩選 100 毫秒內更新", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await page.goto("/list/");
+    // 打包出來的清單是靜態畫面,頁面接手互動時會換掉整段;先點一下確認已經能操作(網址會變),再點回來,才開始量
+    const chip = page.locator("aside").getByRole("button", { name: DRINK, exact: true });
+    await chip.click();
+    await expect.poll(() => paramsOf(page).get("industry")).toBe("drink");
+    await chip.click();
+    await expect.poll(() => paramsOf(page).has("industry")).toBe(false);
+    // 網址是立刻改的,畫面晚一點才跟上;等計數回到全部才開始量,不然計數本來就是「2」、量不到變化
+    await expect(page.locator("aside [data-filter-count]")).toHaveText(`符合 ${TOTAL_BRANDS} / 全部 ${TOTAL_BRANDS} 個品牌`);
     const elapsed = await page.evaluate(
       ({ chipName, expected }) =>
         new Promise<number>((resolve, reject) => {
-          const counter = document.querySelector("aside [data-filter-count]");
+          // 計數元素可能被整段換掉,每次有變化都重新找,不抓住舊的元素
+          const countText = () => document.querySelector("aside [data-filter-count]")?.textContent;
           const button = Array.from(document.querySelectorAll("aside button")).find((b) => b.textContent?.trim() === chipName);
-          if (!counter || !(button instanceof HTMLElement)) {
+          if (countText() === undefined || !(button instanceof HTMLElement)) {
             reject(new Error("找不到計數或按鈕"));
             return;
           }
           const observer = new MutationObserver(() => {
-            if (counter.textContent === expected) {
+            if (countText() === expected) {
               observer.disconnect();
               resolve(performance.now() - start);
             }
           });
-          observer.observe(counter, { childList: true, subtree: true, characterData: true });
+          observer.observe(document.body, { childList: true, subtree: true, characterData: true });
           const start = performance.now();
           button.click();
         }),
