@@ -9,6 +9,8 @@
 - `unit/brands-schema.test.ts`:資料格式驗證和範例檔。
 - `unit/load-brands.test.ts`:讀資料檔和三種錯誤。
 - `fixtures/brands/`:`not-json.json`(不是 JSON)、`invalid-url.json`(網址是 `javascript:`),給 `load-brands.test.ts` 用。
+- `unit/theme.test.ts`:主題素材對照表完整(每個職業和門檻都有名稱、圖示、顏色變數)、文案都有值。
+- `e2e/design.spec.ts`:設計範例頁 `/design/`:token、元件狀態、手機 44px、對比、素材規格、鍵盤操作、圖片載不到、減少動態;另含首頁吃到全域樣式。
 - `e2e/smoke.spec.ts`:Playwright,測首頁(UI-01)和試做地圖(UI-02、UI-03);地圖圖磚請求在測試裡攔截,不打外網。
 
 ## 怎麼跑

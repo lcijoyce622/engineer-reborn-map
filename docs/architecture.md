@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 畫面 | 地圖頁、清單頁、品牌頁、關於頁、版面外框、開場、錯誤頁 | `app/**/page.tsx`、`app/layout.tsx`、`app/_components/` | 共用元件、資料入口(只在打包時跑的頁面檔)、品牌領域、主題素材 |
 | 共用元件 | 按鈕、標籤、面板等跟品牌無關的元件 | `components/ui/` | 只引用 `react` |
-| 主題素材 | 文案、圖片對照表 | `theme/`、`public/theme/<主題>/` | 品牌領域的型別與常數(職業 id 對圖示) |
+| 主題素材 | 文案、職業名和資金門檻名稱、圖片和顏色對照表;頁面只從 `theme/index.ts` 拿 | `theme/`、`public/theme/<主題>/` | 品牌領域的型別與常數(職業 id 對圖示) |
 | 資料入口 | 唯一讀品牌資料檔的地方;打包時跑 | `lib/data/` | 品牌領域 |
 | 品牌領域 | 型別與格式驗證、常數、資金門檻、篩選、排序、顯示格式;純計算 | `lib/brands/` | 不引用其他層 |
 | 爬蟲 | 抓官網、解析、整理、補資料、轉座標、寫資料檔;只在排程和本機跑 | `crawler/` | 品牌領域 |
@@ -37,6 +37,9 @@
 | 新品牌 | `crawler/sources.ts` 加一筆,`crawler/adapters/<品牌 id>.ts` 加解析規則 | 品牌 id 英文小寫加 `-` |
 | 爬蟲的間隔、上限 | `crawler/config.ts` | 單位寫進名稱 |
 | 試做頁、暫時頁 | `app/<路徑>/_components/`,正式功能做好後整個資料夾刪掉 | — |
+| 設計範例頁 `/design` 的區塊 | `app/design/_components/`(上線後保留) | 大寫開頭 |
+| 設計 token(顏色、字、圓角、陰影、動態) | `app/globals.css`;元件只用 token,不寫色碼 | 照 `docs/design.md` |
+| 特效樣式(亮面、提示框外框、進場動畫) | `app/styles/effects.css`,由 `app/globals.css` 匯入 | `@utility` 小寫加 `-` |
 | 瀏覽器設定(開場看過沒) | 用到它的元件檔裡讀寫,包錯誤處理 | 前綴 `reborn-map:` |
 
 ## 共用的寫法
@@ -57,6 +60,7 @@
 由建骨架那張單寫進 ESLint(`no-restricted-imports`),每條用暫時檔故意違反一次確認會報錯。別名(`@/crawler`)和相對路徑(`../crawler`)寫法都要擋;涵蓋 `ts`、`tsx`、`mts`、`cts`、`js`、`jsx`、`mjs`、`cjs`。目前擋不住 `require("fs")` 和執行時才載入的 `import()`,等爬蟲或資料入口的單用到時再補。
 
 - `app/**`、`components/**`、`theme/**` 不引用 `@/crawler/*`
+- `app/**` 不引用 `@/theme/default/*`(只從 `@/theme` 拿)
 - `components/ui/**` 不引用 `@/lib/*`、`@/app/*`、`@/theme/*`
 - `lib/**` 不引用 `@/app/*`、`@/components/*`、`@/crawler/*`、`@/theme/*`
 - `lib/brands/**` 不引用 `node:fs`、`fs`、`@/lib/data/*`(相對路徑 `../data` 也擋)

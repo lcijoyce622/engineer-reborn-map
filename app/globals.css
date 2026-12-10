@@ -1,0 +1,246 @@
+@import "tailwindcss";
+/* 亮面、提示框外框、進場動畫這類特效樣式 */
+@import "./styles/effects.css";
+
+/*
+ * 設計 token(docs/design.md)。分層:原始色(:root,只在這裡寫色碼)→ 用途色(@theme inline)→ 元件。
+ * 只有一套配色,不做深色模式。
+ */
+
+/* 關掉內建色票:寫 bg-zinc-100 這種原始色會沒效果,只能用用途色 */
+@theme {
+  --color-*: initial;
+}
+
+/* ---------- 原始色 ---------- */
+:root {
+  --navy-900: #1f2a44;
+  --navy-950: #16244a;
+  --navy-800: #1d2c55;
+  --navy-700: #34508a;
+  --slate-600: #5b6478;
+  --white: #ffffff;
+  --cream-50: #fffdf6;
+  --cream-100: #fbf7ee;
+  --cream-200: #ece6d6;
+  --cream-300: #e3d9c2;
+  --teal-200: #8ff2e9;
+  --teal-300: #5fe6d6;
+  --teal-400: #2bb5ad;
+  --teal-600: #0d7d77;
+  --teal-700: #0b6e6a;
+  --teal-800: #0a6b66;
+  --teal-900: #084f4c;
+  --sky-50: #eaf8ff;
+  --sky-200: #b9e2f5;
+  --sky-500: #1f86d6;
+  --sky-600: #1c6fb0;
+  --sea-500: #13998e;
+  --gold-100: #fff6c0;
+  --gold-200: #fff1a0;
+  --gold-300: #ffe36a;
+  --gold-400: #ffc21f;
+  --gold-500: #f0a400;
+  --gold-600: #e59a00;
+  --gold-700: #b87400;
+  --gold-800: #8a5800;
+  --brown-900: #5a3200;
+  --pink-300: #ffa3b4;
+  --pink-400: #ff8fa3;
+  --pink-500: #e0687f;
+  --pink-700: #c93a62;
+  --pink-800: #a02f4f;
+  --red-400: #ff5a6e;
+  --red-600: #c62f3e;
+  --green-600: #2f8a3e;
+
+  /* 半透明:亮面高光、遮罩、陰影用 */
+  --white-a06: rgb(255 255 255 / 0.06);
+  --white-a12: rgb(255 255 255 / 0.12);
+  --white-a20: rgb(255 255 255 / 0.2);
+  --white-a35: rgb(255 255 255 / 0.35);
+  --white-a50: rgb(255 255 255 / 0.5);
+  --white-a67: rgb(255 255 255 / 0.67);
+  --navy-a10: rgb(31 42 68 / 0.1);
+  --navy-a15: rgb(31 42 68 / 0.15);
+  --navy-a30: rgb(31 42 68 / 0.3);
+  --navy-a55: rgb(31 42 68 / 0.55);
+  --black-a25: rgb(0 0 0 / 0.25);
+
+  /* 職業色:fill 是實心底,edge 是下緣厚邊 */
+  --color-job-drink: #5fd6d0;
+  --color-job-drink-edge: #2fa9a3;
+  --color-job-fried: #ff8a5c;
+  --color-job-fried-edge: #e05a2c;
+  --color-job-fastFood: #8ddc6a;
+  --color-job-fastFood-edge: #5db33e;
+  --color-job-convenience: #6cb8ff;
+  --color-job-convenience-edge: #3a8ee0;
+  --color-job-eggCake: #ffd84d;
+  --color-job-eggCake-edge: #e0b000;
+  --color-job-duckHead: #d9a07a;
+  --color-job-duckHead-edge: #a8643a;
+  --color-job-fruit: #c3e86a;
+  --color-job-fruit-edge: #8bb52e;
+  --color-job-breakfast: #ffc86b;
+  --color-job-breakfast-edge: #e0961a;
+  --color-job-coffee: #c9a27a;
+  --color-job-coffee-edge: #94694a;
+  --color-job-laundry: #b89cff;
+  --color-job-laundry-edge: #7f5ce0;
+
+  /* 資金門檻色:由便宜到貴,未公開用紫 */
+  --color-tier-severance: #9cf0a8;
+  --color-tier-severance-edge: #4fbf63;
+  --color-tier-savings: #ffe066;
+  --color-tier-savings-edge: #d9b200;
+  --color-tier-pension: #ffb366;
+  --color-tier-pension-edge: #e07f1a;
+  --color-tier-richDad: #ff8a8a;
+  --color-tier-richDad-edge: #d94f4f;
+  --color-tier-secret: #d6b8ff;
+  --color-tier-secret-edge: #9b6fe0;
+
+  --gradient-topbar-from: var(--sky-500);
+  --gradient-topbar-to: var(--sea-500);
+
+  /* 動態:元件一律引用這些,不直接寫時間 */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 250ms;
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.22, 1, 0.36, 1);
+  --pop-scale: 1.05;
+}
+
+/* ---------- 用途色:inline 讓 class 直接讀原始色 ---------- */
+@theme inline {
+  --background-color-page: var(--cream-100);
+  --background-color-surface: var(--white);
+  --background-color-surface-sunken: var(--cream-200);
+  --background-color-surface-dark: var(--navy-800);
+  --background-color-action-primary: var(--teal-600);
+  --background-color-action-gold: var(--gold-400);
+  --background-color-overlay: var(--navy-a55);
+  --background-color-tab: var(--sky-50);
+  --background-color-ribbon: var(--pink-700);
+
+  --text-color-primary: var(--navy-900);
+  --text-color-secondary: var(--slate-600);
+  --text-color-inverted: var(--white);
+  --text-color-on-gold: var(--brown-900);
+  --text-color-link: var(--sky-600);
+  --text-color-error: var(--red-600);
+  --text-color-ribbon: var(--white);
+
+  --border-color-default: var(--cream-300);
+  --border-color-strong: var(--navy-900);
+  --border-color-focus: var(--navy-900);
+  --border-color-focus-on-dark: var(--gold-300);
+}
+
+/* ---------- 字、圓角、陰影 ---------- */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+
+  --radius-pill: 9999px;
+  --radius-control: 14px;
+  --radius-card: 22px;
+  --radius-panel: 24px;
+  --radius-dialog: 18px;
+}
+
+@theme static {
+  --shadow-raised: 0 12px 20px var(--navy-a15);
+  --shadow-overlay: 0 18px 32px var(--navy-a30);
+}
+
+/* ---------- 文字樣式:字級＋行高＋字重綁在一起 ---------- */
+@utility type-display {
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 900;
+}
+@utility type-heading {
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 800;
+  text-wrap: balance;
+}
+@utility type-title {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 800;
+}
+@utility type-body {
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+@utility type-body-sm {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+@utility type-button {
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+@utility type-button-sm {
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+@utility type-button-lg {
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+/* 標籤、篩選按鈕、緞帶:比內文粗 */
+@utility type-chip {
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 800;
+}
+@utility type-caption {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+@utility type-money {
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 全域 ---------- */
+@layer base {
+  :focus-visible,
+  [data-preview="focus"] {
+    outline: 2px solid var(--border-color-focus);
+    outline-offset: 2px;
+  }
+  [data-surface="dark"] :focus-visible,
+  [data-surface="dark"] [data-preview="focus"] {
+    outline-color: var(--border-color-focus-on-dark);
+  }
+  ::selection {
+    background: var(--gold-300);
+    color: var(--navy-900);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -9,6 +9,7 @@
 ## 對外的接口
 
 - `node scripts/serve-static.mjs [port]`:埠號預設 3100;啟動時印 `serving out/ on http://localhost:<port>`。
+- 認得 `.webp`(主題圖片),回 `image/webp`。
 - 路徑結尾是 `/` 或指到資料夾時回該資料夾的 `index.html`;找不到回 `out/404.html` 和狀態 404;網址解碼失敗回 400;路徑跑出 `out/` 回 404。
 
 ## 改的時候注意
