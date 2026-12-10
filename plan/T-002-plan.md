@@ -10,7 +10,7 @@ updated: 2026-12-10
 
 # T-002 plan:設計規範(電玩風)
 
-對應的單:[T-002](../tickets/T-002.md)。需求、驗收條件、規格檢查都在單上,這裡只寫工程的部分。實作細節(色碼、元件 props、測試資料)在實作清單 `/private/tmp/claude-501/s/017022233245/scratchpad/task/T-002/brief.md`(不進版本)。
+對應的單:T-002。需求、驗收條件、規格檢查都在單上,這裡只寫工程的部分。實作細節(色碼、元件 props、測試資料)在實作清單 `/private/tmp/claude-501/s/017022233245/scratchpad/task/T-002/brief.md`(不進版本)。
 
 ## 契約(工程面)
 
