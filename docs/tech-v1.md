@@ -4,7 +4,7 @@
 
 ## 總覽
 
-沒有伺服器。爬蟲(GitHub Actions 定時跑)把 30 個品牌整理成一份資料檔存進程式碼庫;推上去後 Cloudflare Pages 自動用 Next 靜態輸出重新打包。打包時讀資料檔,產生地圖頁、清單頁、每個品牌各一頁(SEO);瀏覽器只拿到靜態檔,不再打任何 API。
+沒有伺服器。爬蟲在本機手動跑(加新品牌時只抓新的,想更新時再全部重抓,不排程),把品牌整理成一份資料檔存進程式碼庫;推上去後 Cloudflare Pages 自動用 Next 靜態輸出重新打包。打包時讀資料檔,產生地圖頁、清單頁、每個品牌各一頁(SEO);瀏覽器只拿到靜態檔,不再打任何 API。
 
 ## 品質屬性
 
@@ -34,7 +34,7 @@
 - `Brand.id` 建了就不改(網址 `/brands/<id>` 和分享連結靠它);只能用英文小寫、數字、`-`。
 - 產業只有 10 種、資金門檻只有 5 級,定義在 `lib/brands/constants.ts`。
 - 資金門檻由總投資最小值算出,不存在資料檔裡;最小值沒有就是「大人的祕密」。
-- 品牌狀態只有 `fresh`(這次抓成功)和 `stale`(這次失敗,用上次的資料)。`stale` 超過 60 天就從資料檔拿掉。
+- 品牌狀態只有 `fresh`(最近一次抓成功)和 `stale`(最近一次失敗,用上次的資料)。`stale` 不會自動拿掉,下次抓成功就回到 `fresh`。
 - 資料檔裡的品牌只來自品牌名單;從名單移除的品牌,下一次跑就拿掉。
 - 不收個人姓名、個人手機;聯絡方式只收公司層級。
 
@@ -56,8 +56,7 @@
 | 品牌詳細 | 詳細內容(面板和品牌頁共用)、品牌頁 SEO 資料 | 看品牌細節、去聯絡 | `app/_components/brand/`、`app/brands/[id]/page.tsx` | 新增 |
 | 版面外框 | 頂欄(地圖／清單切換、資料更新日期)、手機底部分頁、頁尾(重看開場、OpenStreetMap 標示)、`/about` 免責聲明頁 | 共用 | `app/layout.tsx`、`app/_components/shell/`、`app/about/page.tsx` | 新增 |
 | 開場與錯誤頁 | 第一次進站的系統提示、404 | 共用 | `app/_components/intro/`、`app/not-found.tsx` | 新增 |
-| 爬蟲 | 讀品牌名單 → 抓 → 解析 → 整理 → 補公司資料 → 轉座標 → 合併上次資料 → 驗證 → 寫檔 | 共用(資料來源) | `crawler/` | 新增 |
-| 排程 | 每週跑爬蟲,資料開 PR 到 dev、檢查通過自動合併;檢查和打包 | 共用 | `.github/workflows/` | 新增 |
+| 爬蟲 | 讀品牌名單 → 抓 → 解析 → 整理 → 補公司資料 → 轉座標 → 合併上次資料 → 驗證 → 寫檔;本機手動跑,可以只抓指定品牌 | 共用(資料來源) | `crawler/` | 新增 |
 
 ## 資料流
 
@@ -154,8 +153,9 @@ type BrandSource = {
   id: string; name: string; industry: IndustryId; franchiseUrl: string;
   taxId: string | null;                          // 有就填;用來補政府公司資料
   hqOverride: { address: string; lat: number; lng: number } | null;  // 轉座標不準或被擋時手動填
-  adapter: BrandAdapter;
+  adapter: BrandAdapter;                        // T-006 加;T-005 的 crawler/sourceSchema.ts 還沒有
 };
+// 實作:crawler/sourceSchema.ts 的 brandSourceSchema(欄位規則取 brandSchema 同名欄位)、brandSourcesSchema(擋 id 和加盟頁網址重複)
 // 解析規則只回官網上才有的欄位;id、名稱、產業、網址從 BrandSource 來
 type AdapterOutput = Pick<Brand, 'fees' | 'storeCount' | 'areaPing' | 'briefings' | 'contacts'> & { hqAddress: string | null; companyName: string | null };
 type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
@@ -172,12 +172,13 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 **爬蟲,每個品牌**:`pending → fetching → parsing → enriching → geocoding → done`;任何一步失敗 → `failed(code)`。
 
 - 每個品牌抓完先單獨驗證,不合格 → `failed(INVALID_RECORD)`。
-- `failed` 時:上次有這個品牌 → 用上次的資料,`freshness` 改 `stale`(已經是 `stale` 就保留原本的 `since`;超過 60 天就拿掉);上次沒有(包括第一次跑)→ 不放進資料檔。
+- `failed` 時:上次有這個品牌 → 用上次的資料,`freshness` 改 `stale`(已經是 `stale` 就保留原本的 `since`);上次沒有(包括第一次跑)→ 不放進資料檔。
+- 只抓指定品牌時(`npm run crawl -- --only <id>`):名單上其他品牌照上次的資料原樣留著,`freshness` 不變。
 
 **爬蟲,整次**:`running → validated → written`,或 `aborted`。
 
-- 全部品牌跑完後整份再驗一次(防程式錯誤);驗證不過 → `aborted`,不寫檔,排程顯示失敗。
-- 這次失敗的品牌超過一半 → `aborted`(多半是網路或排程主機被擋,不是品牌改版)。
+- 全部品牌跑完後整份再驗一次(防程式錯誤);驗證不過 → `aborted`,不寫檔,終端機顯示失敗。
+- 這次抓的品牌失敗超過一半 → `aborted`(多半是網路問題,不是品牌改版)。
 
 **網站,開場**:`checking → unseen → showing → dismissed`;打包出來的頁面不含開場,畫面出現後才讀瀏覽器紀錄(`localStorage`,讀寫包錯誤處理,讀不到就當 `unseen`)。第一次來的人會先看到地圖,接著跳出提示;回訪者不會閃一下。
 
@@ -224,21 +225,19 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 
 | 情況 | 怎麼處理 |
 |---|---|
-| 某品牌官網改版、解析失敗 | 那個品牌用上次資料、標 `stale`;排程摘要列出來 |
+| 某品牌官網改版、解析失敗 | 那個品牌用上次資料、標 `stale`;跑完的摘要列出來 |
 | robots.txt 不允許、回 403、要驗證碼 | 不抓、不繞過;標 `ROBOTS_DISALLOWED`／`HTTP_BLOCKED` |
 | 某品牌資料不合格 | 那個品牌照「解析失敗」處理(`INVALID_RECORD`),其他品牌照常 |
-| 一半以上失敗 | 整次不寫檔,排程顯示失敗 |
-| 整份驗證不過 | 不寫檔,排程顯示失敗和哪一筆哪個欄位 |
+| 一半以上失敗 | 整次不寫檔,終端機顯示失敗 |
+| 整份驗證不過 | 不寫檔,終端機顯示失敗和哪一筆哪個欄位 |
 | 品牌從名單移除 | 下次跑就從資料檔拿掉 |
 | 第一次跑、沒有上一版 | 只放成功的品牌 |
-| 台灣網站擋國外主機 | 標 `HTTP_BLOCKED`;品牌名單調查時就從排程主機試抓,擋的不收 |
 | 官網轉址到別的網域 | 不收這次內容,標 `REDIRECTED_OFFSITE`,照品牌失敗處理 |
 | 回應不是網頁、超過 2 MB、30 秒沒回應 | 中途放棄,標 `NOT_HTML`／`TOO_LARGE`／`TIMEOUT`,照品牌失敗處理 |
 | 抓到的連結不在允許的網域 | 那個連結欄位留空,其他欄位照常;摘要列出被丟掉的連結 |
 | 地址轉座標失敗或不準 | 品牌名單有 `hqOverride` 就用手動座標;沒有就標 `GEOCODE_FAILED`,照品牌失敗處理 |
 | 政府公司資料查不到 | 不算失敗,`taxId` 留 `null`,總部地址用官網的 |
 | 資料檔不見或格式壞掉(打包時) | `loadBrands` 丟錯,打包失敗,網站維持上一版 |
-| 兩次排程同時跑 | 排程設定同一時間只跑一個(`concurrency`) |
 | 網址參數亂填 | 不認得的值忽略,當成沒篩選 |
 | 網址 `?brand=` 指到不存在的品牌 | 不開面板 |
 | 地圖圖磚載不到 | 地圖顯示錯誤文案和「改看清單」 |
@@ -251,10 +250,9 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 
 ## 安全
 
-- 沒有伺服器、沒有資料庫、前端不放金鑰;v1 的排程不需要任何金鑰(政府資料和 Nominatim 不用金鑰,Cloudflare 用 Git 連動部署)。
+- 沒有伺服器、沒有資料庫、前端不放金鑰;v1 的爬蟲不需要任何金鑰(政府資料和 Nominatim 不用金鑰,Cloudflare 用 Git 連動部署)。
 - 爬來的文字只當純文字顯示,不用 `dangerouslySetInnerHTML`。
 - 網址欄位(`franchiseUrl`、`formUrl`、`line`、說明會網址、來源網址)驗證只收 `https:`,擋掉 `javascript:` 這類;電話和 email 存成純文字,`tel:`、`mailto:` 由畫面自己組。
-- 排程權限:爬蟲那個 job 只開 `contents: write`,其他 job 唯讀。
 - 地圖、Nominatim 結果都標示「© OpenStreetMap 貢獻者」(版面外框的頁尾和地圖右下角)。
 - 爬蟲照網站規則:讀 robots.txt、照規定的間隔、User-Agent 寫明網站。
 
@@ -267,17 +265,16 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 - 新品牌加進名單前,由人先打開官網看過一次(品牌名單調查單做第一批)。
 - 每次跑完的摘要列出「新出現或改變的網址」,人工掃過。
 
-套件與排程防護:
+套件與 CI 防護:
 
 - 用 lock 檔鎖定套件版本,CI 用 `npm ci` 安裝。
-- 開 Dependabot:每週檢查套件和排程外掛的已知漏洞並自動開 PR。
-- 排程用到的外掛(GitHub Actions)鎖定到特定版本的雜湊值,不用會自己變的標籤。
+- 開 Dependabot:每週檢查套件和 CI 外掛的已知漏洞並自動開 PR。
+- CI 用到的外掛(GitHub Actions)鎖定到特定版本的雜湊值,不用會自己變的標籤。
 
 ## 紀錄與追查
 
-- 爬蟲每次跑完在排程摘要(GitHub Actions job summary)列:每個品牌的結果、錯誤代碼、哪些是 `stale`、資料有變化的品牌、新出現或改變的網址、被丟掉的連結。
-- 每次跑完一律存一版、開 PR 到 dev(資料更新日期每週都是新的,也讓排程不會因 60 天沒活動被 GitHub 停用);PR 標題寫這次成功、過時、移除各幾個品牌。品牌資料的實際變化看 PR 差異。
-- 爬蟲 PR 自動檢查通過後自動合併。排程用內建權限開的 PR 不會觸發檢查,要用專用權限(GitHub App 或細粒度權杖)開 PR。
+- 爬蟲每次跑完在終端機印摘要:每個品牌的結果、錯誤代碼、哪些是 `stale`、資料有變化的品牌、新出現或改變的網址、被丟掉的連結。
+- 跑完的資料檔照一般分支流程送出:開分支、commit、PR 到 dev;品牌資料的實際變化看 PR 差異。
 - 分支流程:功能分支 → dev(PR)→ 不定期 dev → main(PR)。main 有保護:只能透過 PR、檢查 `check` 要通過、不能強制推送或刪除。Cloudflare 正式站只部署 main,dev 有預覽網址。
 
 ## 相容與上線順序
@@ -295,8 +292,8 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 | 要驗證什麼 | 怎麼試 | 試不成功的備案 | 由哪張單先做 | 結果 |
 |---|---|---|---|---|
 | Leaflet 和點合併在 Next 靜態輸出能正常打包、只在瀏覽器載入 | 骨架裡放一張有 3 個點的地圖,`next build` 後用打包結果開 | 改用 MapLibre GL | 建骨架 | 成功(T-001:react-leaflet 5 + react-leaflet-cluster 4.1.3,`next/dynamic` 關掉伺服器端產生;打包後 3 點合併、點了展開,主控台沒錯誤) |
-| 30 個品牌裡夠多官網允許爬、費用寫得夠清楚,而且從 GitHub 排程主機(國外)抓得到 | 調查 40 個候選品牌,逐一記 robots.txt、欄位齊不齊;用排程手動跑一次試抓 | 同產業換品牌;真的不夠就先少於 30 個上線 | 品牌名單調查 | 待試 |
-| Nominatim 和政府資料從排程主機呼叫不會被擋、台灣地址轉出來的座標夠準 | 排程手動跑一次,查 5 筆地址和 3 個統編,座標跟實際地址比對 | 座標改用品牌名單的 `hqOverride` 手動填 | 爬蟲與排程 | 待試 |
+| 30 個品牌裡夠多官網允許爬、費用寫得夠清楚,而且從本機抓得到 | 調查 40 個候選品牌,逐一記 robots.txt、欄位齊不齊;本機跑一次試抓 | 同產業換品牌;真的不夠就先少於 30 個上線 | 品牌名單調查 | 部分成功(T-005:40 個候選入選 27 個,水果類 0 個;5 個因 robots.txt 連不上或網站憑證錯誤不收;多數加盟頁沒寫費用。見 `docs/brand-survey.md`) |
+| 台灣地址用 Nominatim 轉出來的座標夠準、政府資料查得到 | 本機跑一次,查 5 筆地址和 3 個統編,座標跟實際地址比對 | 座標改用品牌名單的 `hqOverride` 手動填 | 爬蟲 | 待試 |
 
 ## 工作拆分
 
@@ -306,8 +303,8 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 | T-002 設計規範 | design token、共用元件、設計範例頁、`theme/` 結構、Gemini 生成職業圖示、介面裝飾、門檻圖示、開場角色圖和 logo | 建骨架 |
 | T-003 品牌資料格式 | `lib/brands/`、`lib/data/`(含 `BRANDS_FILE`)、範例資料檔 | 建骨架 |
 | T-004 版面外框 | 頂欄、手機底部分頁、頁尾(重看開場、OpenStreetMap 標示)、`/about` | 設計規範、品牌資料格式 |
-| T-005 品牌名單調查 | 40 個候選品牌的可行性(含從排程主機試抓、人工打開官網確認),定 30 個寫進 `crawler/sources.ts` | 品牌資料格式 |
-| T-006 爬蟲與排程 | `crawler/`(含爬蟲防護)、排程;試做 Nominatim | 品牌資料格式、品牌名單調查 |
+| T-005 品牌名單調查 | 40 個候選品牌的可行性(含本機試抓、人工打開官網確認),定第一版名單寫進 `crawler/sources.ts` | 品牌資料格式 |
+| T-006 爬蟲 | `crawler/`(含爬蟲防護、本機手動跑、只抓指定品牌);試做 Nominatim | 品牌資料格式、品牌名單調查 |
 | T-007 清單頁、共用篩選、詳細面板 | 篩選模組、清單模組(含手機)、品牌詳細內容和 `?brand=` 開關面板 | 版面外框 |
 | T-008 地圖頁 | 地圖模組(含手機底部面板;小卡開面板沿用上一張) | 清單頁、共用篩選、詳細面板 |
 | T-009 品牌頁(SEO) | `/brands/<id>`、標題、描述、分享預覽 | 清單頁、共用篩選、詳細面板 |
@@ -324,13 +321,15 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 - 2026-12-10:套件:Next、React、TypeScript、Leaflet、react-leaflet、點合併套件、zod、cheerio、Vitest、Playwright、ESLint。cheerio 延到 T-006 才裝(T-001 時它底下的 css-what 有 3 個中度漏洞,修好的版本不相容)。
 - 2026-12-10:每個品牌產生一頁 `/brands/<id>` 做 SEO;地圖和清單上用 `?brand=<id>` 開面板。
 - 2026-12-10:第一張單是建骨架,第二張是設計規範,畫面單都排在設計規範之後(設計規範要有能跑的專案才做得出範例頁)。
-- 2026-12-10:爬蟲每次跑完一律 commit。不採用:有變化才 commit(抓取時間每次都變;60 天沒活動排程會被停用)。
+- 2026-12-10:爬蟲每次跑完一律 commit。不採用:有變化才 commit(抓取時間每次都變;60 天沒活動排程會被停用)。(已被下方「爬蟲改成本機手動跑」取代)
 - 2026-12-10:地圖底圖先用 OpenStreetMap 官方圖磚。重新考慮的時機:流量變大或收到官方限制時,改用有免費額度的圖磚服務。
 - 2026-12-10:加爬蟲防護(只抓名單網址、只讀文字、轉址和連結限同網域、大小與逾時上限、新網址列進摘要)和套件防護(鎖版本、Dependabot、外掛鎖雜湊值)。不採用:Google 安全瀏覽檢查(要申請金鑰,放許願池 W-006)。重新考慮的時機:品牌數量多到人工掃不完網址時。
 - 2026-12-10:試做地圖成功(T-001)。點合併用 `react-leaflet-cluster`,要自己引入它的兩個樣式檔;點的圖示用 `L.divIcon`,不用 Leaflet 預設圖檔(打包後路徑會跑掉)。不採用:MapLibre GL 備案。重新考慮的時機:點數超過 2000 或要做向量圖磚時。
-- 2026-12-10:改分支流程:功能分支合回 dev,不定期把 dev 合回 main 才部署正式站;main 開保護(只能 PR、檢查要過、不能強推或刪除)。爬蟲改成開 PR 到 dev、檢查通過自動合併。不採用:爬蟲直接推 main(main 已有保護)。代價:爬蟲資料要等 dev 合回 main 才會上正式站。重新考慮的時機:整個專案做完後再調整分支流程。
+- 2026-12-10:改分支流程:功能分支合回 dev,不定期把 dev 合回 main 才部署正式站;main 開保護(只能 PR、檢查要過、不能強推或刪除)。爬蟲改成開 PR 到 dev、檢查通過自動合併。不採用:爬蟲直接推 main(main 已有保護)。代價:爬蟲資料要等 dev 合回 main 才會上正式站。重新考慮的時機:整個專案做完後再調整分支流程。(爬蟲自動開 PR 的部分已被下方「爬蟲改成本機手動跑」取代)
 - 2026-12-10:爬蟲產生正式資料前,`data/brands.json` 先放 0 個品牌的空清單,正式打包照常成功;e2e 用 `BRANDS_FILE` 指到範例檔。由首頁在打包時呼叫一次 `loadBrands()` 觸發驗證。不採用:正式打包也用範例檔(預覽站會出現虛構品牌)、在 `next.config.ts` 驗證(頁面之後還會再讀一次)。重新考慮的時機:T-006 第一次產生正式資料後,空清單就被取代。
 - 2026-12-10:金額顯示格式:1 萬以上用「萬」、最多一位小數;不到 1 萬顯示元加千分位;只有上限寫「最高」;有金額的月付前面加「每月」,沒金額一律「未公開」。格式驗證另外擋品牌 id 重複、金額最小值大於最大值、統編不是 8 碼、沒有地點、不認得的欄位(T-003)。
 - 2026-12-10:樣式用 Tailwind 4(`tailwindcss`、`@tailwindcss/postcss`),token 寫在 `app/globals.css`。不採用:CSS Modules 加 CSS 變數(每個元件多一個樣式檔,跟看板專案寫法不一致)。重新考慮的時機:要做多套主題切換(W-004)時,看 token 分層夠不夠用。
 - 2026-12-10:素材改用 Gemini 生成(透明底 PNG),工程切圖、縮尺寸、轉 WebP;頁面只從 `theme/index.ts` 拿文案和圖片(lint 擋直接引用 `theme/default`)。不採用:SpriteCook(免費額度只夠一輪、不夠重畫)。重新考慮的時機:要大量重畫或做動畫素材時。
 - 2026-12-10:職業名、資金門檻名稱放主題素材(`theme/default/assets.ts`),`lib/brands/constants.ts` 只放 id 和門檻金額;`IndustryId`、`MoneyTier` 和 id 清單從常數檔拿,主題層只轉手(T-002 合併時把 T-003 常數檔裡的職業名、門檻名稱、圖示 key 拿掉)。不採用:名稱放常數檔(換主題時名稱換不掉)。
+- 2026-12-10:爬蟲改成本機手動跑:加新品牌時只抓新的(`--only <id>`),想更新時再全部重抓;跑完的資料照一般分支流程開 PR 到 dev。拿掉每週排程、爬蟲自動開 PR 和自動合併、`stale` 超過 60 天拿掉的規則;品牌名單調查改成只從本機試抓。原因:資料不需要每週更新,要的是能一直加品牌;排程每次重抓全部品牌,品牌越多越浪費。不採用:GitHub 上按鈕手動跑(主機在國外,有些台灣官網會擋)、維持每週排程。代價:網站上的資料只會在手動跑之後更新;`stale` 品牌會一直顯示到下次抓成功。重新考慮的時機:要讓品牌方或別人也能觸發更新時。
+- 2026-12-10:品牌名單先不含 `adapter`(T-006 寫解析規則時加),驗證直接取品牌資料格式的同名欄位規則。第一版 27 個品牌、水果類空著:找不到有官網加盟頁的水果切盤／水果攤品牌;每類最多 4 個讓各類平均。重新考慮的時機:找到水果類品牌,或要讓單一產業多於 4 個時。

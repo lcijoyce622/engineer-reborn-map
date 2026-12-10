@@ -11,7 +11,7 @@
 | 主題素材 | 文案、職業名和資金門檻名稱、圖片和顏色對照表;頁面只從 `theme/index.ts` 拿 | `theme/`、`public/theme/<主題>/` | 品牌領域的型別與常數(職業 id 對圖示) |
 | 資料入口 | 唯一讀品牌資料檔的地方;打包時跑 | `lib/data/` | 品牌領域 |
 | 品牌領域 | 型別與格式驗證、常數、資金門檻、篩選、排序、顯示格式;純計算 | `lib/brands/` | 不引用其他層 |
-| 爬蟲 | 抓官網、解析、整理、補資料、轉座標、寫資料檔;只在排程和本機跑 | `crawler/` | 品牌領域 |
+| 爬蟲 | 抓官網、解析、整理、補資料、轉座標、寫資料檔;只在本機手動跑 | `crawler/` | 品牌領域 |
 
 不能做的:
 
@@ -34,6 +34,7 @@
 | 金額、數量的顯示單位和固定字(萬、元、起、未公開、—) | `lib/brands/constants.ts`(品牌領域要用,不能引用主題素材) | 大寫底線 |
 | 給人看的文字(梗文案、畫面上的錯誤文字) | `theme/default/copy.ts` | — |
 | 職業圖示、角色圖 | `public/theme/default/`,對照表在 `theme/default/` | 用職業 id 命名 |
+| 品牌名單的格式驗證和 `BrandSource` 型別 | `crawler/sourceSchema.ts`;欄位規則直接取 `lib/brands/schema.ts` 的同名欄位 | — |
 | 新品牌 | `crawler/sources.ts` 加一筆,`crawler/adapters/<品牌 id>.ts` 加解析規則 | 品牌 id 英文小寫加 `-` |
 | 爬蟲的間隔、上限 | `crawler/config.ts` | 單位寫進名稱 |
 | 試做頁、暫時頁 | `app/<路徑>/_components/`,正式功能做好後整個資料夾刪掉 | — |
