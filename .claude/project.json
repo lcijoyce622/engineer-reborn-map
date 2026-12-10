@@ -9,7 +9,8 @@
   "wishPrefix": "W",
   "knowledge": {
     "docs": "docs/",
-    "architecture": "docs/architecture.md"
+    "architecture": "docs/architecture.md",
+    "pitfalls": "docs/pitfalls.md"
   },
   "git": {
     "host": "github",

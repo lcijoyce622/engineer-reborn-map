@@ -1,6 +1,6 @@
 ---
 ticket: T-003
-status: shipped
+status: done
 size: 大
 mode: 放手
 branch: feat/T-003-brand-data
@@ -76,6 +76,7 @@ updated: 2026-12-10
 - S6 審查:三份審查沒有 🔴;🟡 測試寫法、架構文件、lint 邊界使用者決定全改。之後使用者說「放手跑」,從 S6 之後改放手。
 - S5 完整驗證:測試項目全勾(單元 28 個、打包 4 次、e2e 2 次含弄壞驗證);腳本把關對得上;驗收把關 AC-1～AC-8 全部 ✅。
 - S7 送出:合回前已打包並跑全套 e2e(3 passed);狀態改 shipped,等 commit 確認。
+- S8 回饋:任務紀錄、三個審查各一筆、lesson 一筆(測試資料先實算);寫回潛規則表 `docs/pitfalls.md`(新建,e2e 沿用 3100 舊伺服器、打包讀哪份資料)。
 
 ## 修改檔案
 
