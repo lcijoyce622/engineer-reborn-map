@@ -1,0 +1,31 @@
+/** 品牌名單:爬蟲要抓的品牌和加盟頁(調查結果見 docs/brand-survey.md)。新增品牌前先由人打開官網確認。 */
+import type { BrandSource } from "./sourceSchema";
+
+export const BRAND_SOURCES: BrandSource[] = [
+  { id: "chingshin", name: "清心福全", industry: "drink", franchiseUrl: "https://www.chingshin.tw/join.php", taxId: null, hqOverride: null },
+  { id: "dayungs", name: "大苑子", industry: "drink", franchiseUrl: "https://www.dayungs.com/home/procedure/", taxId: null, hqOverride: null },
+  { id: "macutea", name: "麻古茶坊", industry: "drink", franchiseUrl: "https://www.macutea.com.tw/recruit.php", taxId: null, hqOverride: null },
+  { id: "teamagichand", name: "茶的魔手", industry: "drink", franchiseUrl: "https://www.teamagichand.com.tw/franchisee/", taxId: null, hqOverride: null },
+  { id: "chickilicious", name: "大上海香酥雞", industry: "fried", franchiseUrl: "https://www.chickiliciousgroup.com.tw/article-affiliate.html", taxId: null, hqOverride: null },
+  { id: "clwfoods", name: "協力旺", industry: "fried", franchiseUrl: "https://clwfoods.com.tw/join.php", taxId: "28329602", hqOverride: null },
+  { id: "sdc", name: "吮指王", industry: "fried", franchiseUrl: "https://sdc.net.tw/how-to-franchise", taxId: null, hqOverride: null },
+  { id: "shixiangke", name: "食香客", industry: "fried", franchiseUrl: "https://www.w431-1.gu.com.tw/", taxId: null, hqOverride: null },
+  { id: "fatdfc", name: "胖老爹美式炸雞", industry: "fastFood", franchiseUrl: "https://www.fatdfc.com/join", taxId: null, hqOverride: null },
+  { id: "familymart", name: "全家便利商店", industry: "convenience", franchiseUrl: "https://www.family.com.tw/Web_Franchise/page/index.aspx", taxId: "23060248", hqOverride: null },
+  { id: "okmart", name: "OK mart", industry: "convenience", franchiseUrl: "https://www.okmart.com.tw/alliance_system", taxId: "22853565", hqOverride: null },
+  { id: "seven-eleven", name: "7-ELEVEN", industry: "convenience", franchiseUrl: "https://www.7-11.com.tw/fr/index.asp", taxId: null, hqOverride: null },
+  { id: "g100", name: "雞百分", industry: "eggCake", franchiseUrl: "https://www.g100.com.tw/zh-tw/franchise", taxId: "91036739", hqOverride: null },
+  { id: "erguoto", name: "二鍋頭東山鴨頭", industry: "duckHead", franchiseUrl: "https://www.erguoto-duck.com/", taxId: null, hqOverride: null },
+  { id: "yellowgirl", name: "黃毛丫頭", industry: "duckHead", franchiseUrl: "https://yellowgirl.tw/zh/franchise", taxId: null, hqOverride: null },
+  { id: "hongya", name: "弘爺漢堡", industry: "breakfast", franchiseUrl: "https://www.hongya88.com.tw/TW/Join/Join", taxId: "97220043", hqOverride: null },
+  { id: "laya", name: "拉亞漢堡", industry: "breakfast", franchiseUrl: "https://www.laya.com.tw/join/", taxId: "28813605", hqOverride: null },
+  { id: "macc", name: "早安美芝城", industry: "breakfast", franchiseUrl: "https://www.macc.com.tw/franchise_feature.php", taxId: null, hqOverride: null },
+  { id: "qburger", name: "Q Burger", industry: "breakfast", franchiseUrl: "https://www.qburger.com.tw/page/franchise-info", taxId: "54714095", hqOverride: null },
+  { id: "85cafe", name: "85度C", industry: "coffee", franchiseUrl: "https://www.85cafe.com/joinus.php", taxId: null, hqOverride: null },
+  { id: "cama", name: "cama café", industry: "coffee", franchiseUrl: "https://www.camacafe.com/Franchise/6", taxId: "53353122", hqOverride: null },
+  { id: "louisa", name: "路易莎咖啡", industry: "coffee", franchiseUrl: "https://www.louisacoffee.co/franchise", taxId: null, hqOverride: null },
+  { id: "citywash", name: "city-wash", industry: "laundry", franchiseUrl: "https://www.city-wash.com/", taxId: "16485796", hqOverride: null },
+  { id: "mej", name: "美衣潔", industry: "laundry", franchiseUrl: "https://mej.com.tw/", taxId: "53832030", hqOverride: null },
+  { id: "seater", name: "洗特樂", industry: "laundry", franchiseUrl: "https://www.seater-laundry.com.tw/main/join/join.html", taxId: null, hqOverride: null },
+  { id: "sisterwash", name: "洗思特", industry: "laundry", franchiseUrl: "https://www.sisterwash.com/join.htm", taxId: null, hqOverride: null },
+];
