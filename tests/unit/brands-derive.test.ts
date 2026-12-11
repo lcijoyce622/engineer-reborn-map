@@ -1,10 +1,14 @@
 import { expect, test } from "vitest";
 import { matchesFilter, moneyTierOf, sortBrands } from "../../lib/brands/derive";
 import type { BrandFilter, BrandSort } from "../../lib/brands/types";
-import { makeBrand } from "./brand-builder";
+import { TEST_FEE_SOURCE, makeBrand } from "./brand-builder";
 
-const total = (min: number | null) => ({ totalInvestment: { raw: "x", min, max: null, period: "once" as const } });
-const fee = (min: number | null) => ({ franchiseFee: { raw: "x", min, max: null, period: "once" as const } });
+const total = (min: number | null) => ({
+  totalInvestment: { raw: "x", min, max: null, period: "once" as const, source: TEST_FEE_SOURCE },
+});
+const fee = (min: number | null) => ({
+  franchiseFee: { raw: "x", min, max: null, period: "once" as const, source: TEST_FEE_SOURCE },
+});
 
 test("ACT-01 資金門檻邊界", () => {
   const mins = [490000, 500000, 1499999, 1500000, 2999999, 3000000, null];

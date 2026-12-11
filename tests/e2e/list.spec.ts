@@ -14,16 +14,27 @@ const BY_TOTAL_INVESTMENT = [
   "teatime-pearl",
   "fried-knights",
   "dawn-breakfast",
+  "sample-braised",
   "pearl-lab",
+  "sample-beauty",
   "allday-mart",
+  "sample-dessert",
   "pourover-bard",
   "auto-laundry",
   "burger-temple",
+  "sample-hotpot",
+  "sample-fitness",
   "donshan-duck",
+  "sample-bento",
+  "sample-education",
+  "sample-image",
+  "sample-noodles",
 ];
 const BY_FRANCHISE_FEE = [
   "fried-knights",
+  "sample-bento",
   "pearl-lab",
+  "sample-education",
   "allday-mart",
   "auto-laundry",
   "burger-temple",
@@ -32,6 +43,13 @@ const BY_FRANCHISE_FEE = [
   "guava-lab",
   "mold-eggcake",
   "pourover-bard",
+  "sample-beauty",
+  "sample-braised",
+  "sample-dessert",
+  "sample-fitness",
+  "sample-hotpot",
+  "sample-image",
+  "sample-noodles",
   "teatime-pearl",
 ];
 const BY_STORE_COUNT = [
@@ -46,6 +64,15 @@ const BY_STORE_COUNT = [
   "pourover-bard",
   "guava-lab",
   "mold-eggcake",
+  "sample-beauty",
+  "sample-bento",
+  "sample-braised",
+  "sample-dessert",
+  "sample-education",
+  "sample-fitness",
+  "sample-hotpot",
+  "sample-image",
+  "sample-noodles",
 ];
 const BY_FETCHED_AT = [
   "guava-lab",
@@ -58,6 +85,15 @@ const BY_FETCHED_AT = [
   "teatime-pearl",
   "pearl-lab",
   "pourover-bard",
+  "sample-beauty",
+  "sample-bento",
+  "sample-braised",
+  "sample-dessert",
+  "sample-education",
+  "sample-fitness",
+  "sample-hotpot",
+  "sample-image",
+  "sample-noodles",
   "dawn-breakfast",
 ];
 const TOTAL_BRANDS = brandsFile.brands.length;
@@ -81,6 +117,11 @@ const chip = (scope: Page | Locator, name: string) => scope.getByRole("button", 
 const desktopCount = (page: Page) => page.locator("aside [data-filter-count]");
 const openFiltersButton = (page: Page) => page.locator("[data-open-filters]");
 const closeButton = (scope: Page | Locator) => scope.getByRole("button", { name: ui.close, exact: true });
+/** 打開清單頁,等程式接上畫面、套用完網址上的篩選和面板(main 上的 data-url-ready)才往下;關掉 JavaScript 的測試不用 */
+async function gotoList(page: Page, path: string) {
+  await page.goto(path);
+  await page.locator("main[data-url-ready]").waitFor({ state: "attached" });
+}
 const overflowOf = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 const styleOf = (locator: Locator, prop: "color" | "backgroundColor") =>
   locator.evaluate((el, p) => getComputedStyle(el)[p], prop);
@@ -120,14 +161,14 @@ async function tabUntil(page: Page, match: (f: Focused) => boolean, key = "Tab")
 }
 
 async function openBrand(page: Page, id: string) {
-  await page.goto(`/list/?brand=${id}`);
+  await gotoList(page, `/list/?brand=${id}`);
   await expect(dialogOf(page)).toBeVisible();
 }
 
 test.describe("清單頁:介面", () => {
   test("UI-01 電腦清單表格與預設排序", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     expect(await page.locator("thead th").allInnerTexts()).toEqual([
       list.colName,
       list.colJob,
@@ -203,13 +244,13 @@ test.describe("清單頁:介面", () => {
 
   test("UI-04 過時品牌在清單和面板都看得到", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     await expect(page.locator('tr[data-brand-id="dawn-breakfast"] [data-stale]')).toHaveText(list.stale);
     await expect(page.locator('tbody tr[data-brand-id]:not([data-brand-id="dawn-breakfast"]) [data-stale]')).toHaveCount(0);
     await openBrand(page, "dawn-breakfast");
     await expect(page.locator("[data-stale-notice]")).toHaveText("資料可能過時(最後成功更新 2026-11-13)");
     await page.setViewportSize(MOBILE);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     await expect(page.locator('li [data-brand-id="dawn-breakfast"] [data-stale]')).toHaveText(list.stale);
   });
 
@@ -230,7 +271,7 @@ test.describe("清單頁:介面", () => {
 
   test("M-UI-06 手機卡片欄位、長名字、不破版", async ({ page }) => {
     await page.setViewportSize(MOBILE);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     await expect(page.locator("table")).toBeHidden();
     await expect(cards(page)).toHaveCount(TOTAL_BRANDS);
     const pearl = page.locator('li [data-brand-id="pearl-lab"]');
@@ -247,7 +288,7 @@ test.describe("清單頁:介面", () => {
 
   test("UI-07 手機觸控大小、焦點框、文字對比", async ({ page }) => {
     await page.setViewportSize(MOBILE);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     const heightOf = async (l: Locator) => (await l.boundingBox())?.height ?? 0;
     for (const target of [openFiltersButton(page), searchBox(page), sortSelect(page), cards(page).first()]) {
       expect(await heightOf(target)).toBeGreaterThanOrEqual(MIN_TOUCH_PX);
@@ -257,7 +298,7 @@ test.describe("清單頁:介面", () => {
       expect(await heightOf(el)).toBeGreaterThanOrEqual(MIN_TOUCH_PX);
     }
     await closeButton(dialogOf(page)).click();
-    await page.goto("/list/?brand=pearl-lab");
+    await gotoList(page, "/list/?brand=pearl-lab");
     // 面板進場時有位移動畫,量到的高度會有小數誤差;等動畫跑完再量
     await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
     for (const el of await dialogOf(page).locator("a, button").all()) {
@@ -267,7 +308,7 @@ test.describe("清單頁:介面", () => {
     expect((await focusedNow(page)).outlineWidth).toBeGreaterThanOrEqual(MIN_FOCUS_OUTLINE_PX);
 
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     const frame = page.locator("table").locator("xpath=..");
     const head = page.locator("thead th").first();
     expect(await contrastOf(head, head)).toBeGreaterThanOrEqual(AA_NORMAL);
@@ -282,7 +323,7 @@ test.describe("清單頁:介面", () => {
 test.describe("清單頁:狀態", () => {
   test("STATE-01 面板開著時改篩選", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     await page.locator('tr[data-brand-id="pearl-lab"] button[data-brand-id]').click();
     await chip(page, FRIED).click();
     await expect(dialogOf(page)).toBeVisible();
@@ -297,7 +338,7 @@ test.describe("清單頁:狀態", () => {
 
   test("STATE-02 手機篩選整頁:不套用就關、再打開", async ({ page }) => {
     await page.setViewportSize(MOBILE);
-    await page.goto("/list/?industry=drink");
+    await gotoList(page, "/list/?industry=drink");
     await openFiltersButton(page).click();
     await chip(dialogOf(page), FRIED).click();
     await closeButton(dialogOf(page)).click();
@@ -312,7 +353,7 @@ test.describe("清單頁:狀態", () => {
 test.describe("清單頁:行為", () => {
   test("ACT-01 / ACT-02 選職業和門檻、分享網址", async ({ page, context }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     await chip(page, DRINK).click();
     await chip(page, SEVERANCE).click();
     await expect.poll(() => rowIds(page)).toEqual(["teatime-pearl"]);
@@ -324,7 +365,7 @@ test.describe("清單頁:行為", () => {
 
     const other = await context.newPage();
     await other.setViewportSize(DESKTOP);
-    await other.goto(page.url());
+    await gotoList(other, page.url());
     expect(await rowIds(other)).toEqual(["teatime-pearl"]);
     await expect(desktopCount(other)).toHaveText(`符合 1 / 全部 ${TOTAL_BRANDS} 個品牌`);
     await expect(chip(other, DRINK)).toHaveAttribute("aria-pressed", "true");
@@ -333,7 +374,7 @@ test.describe("清單頁:行為", () => {
 
   test("ACT-03 篩到沒結果再清除", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/?industry=fruit&tier=richDad");
+    await gotoList(page, "/list/?industry=fruit&tier=richDad");
     await expect(page.locator("table")).toHaveCount(0);
     const box = page.locator("[data-empty]");
     await expect(box).toContainText(empty.body);
@@ -346,7 +387,7 @@ test.describe("清單頁:行為", () => {
 
   test("ACT-04 四種排序", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     const cases = [
       { label: list.sortFranchiseFeeAsc, ids: BY_FRANCHISE_FEE },
       { label: list.sortStoreCountDesc, ids: BY_STORE_COUNT },
@@ -361,7 +402,7 @@ test.describe("清單頁:行為", () => {
 
   test("ACT-05 搜尋珍奶", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     await searchBox(page).fill("珍奶");
     await expect.poll(() => rowIds(page)).toEqual(["teatime-pearl", "pearl-lab"]);
     const names = await page.locator("tbody tr[data-brand-id] button[data-brand-id]").allInnerTexts();
@@ -372,7 +413,7 @@ test.describe("清單頁:行為", () => {
 
   test("ACT-06 點一列開面板、Esc 關閉、焦點回到那一列", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     const row = page.locator('tr[data-brand-id="pearl-lab"]');
     await row.locator("td").nth(6).click();
     await expect(dialogOf(page)).toBeVisible();
@@ -387,7 +428,7 @@ test.describe("清單頁:行為", () => {
 
   test("ACT-12 面板開著換品牌,關閉後焦點回到最後點的那一列", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     await page.locator('tbody button[data-brand-id="pearl-lab"]').click();
     await expect(dialogOf(page).getByRole("heading", { name: "珍奶實驗室" })).toBeFocused();
     await page.locator('tbody button[data-brand-id="fried-knights"]').click();
@@ -401,7 +442,7 @@ test.describe("清單頁:行為", () => {
 
   test("ACT-07 面板開著按上一頁", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/?industry=drink");
+    await gotoList(page, "/list/?industry=drink");
     await page.locator('tr[data-brand-id="pearl-lab"] button[data-brand-id]').click();
     await expect(dialogOf(page)).toBeVisible();
     await page.goBack();
@@ -418,7 +459,7 @@ test.describe("清單頁:行為", () => {
 
   test("M-ACT-08 手機整條路:篩選 → 看品牌 → 官網", async ({ page, context }) => {
     await page.setViewportSize(MOBILE);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     await openFiltersButton(page).click();
     const filterDialog = dialogOf(page);
     await expect(filterDialog).toBeVisible();
@@ -454,7 +495,7 @@ test.describe("清單頁:行為", () => {
 
   test("M-ACT-09 手機篩選整頁的清除", async ({ page }) => {
     await page.setViewportSize(MOBILE);
-    await page.goto("/list/?industry=drink&tier=severance");
+    await gotoList(page, "/list/?industry=drink&tier=severance");
     await openFiltersButton(page).click();
     const dialog = dialogOf(page);
     await dialog.getByRole("button", { name: filters.reset, exact: true }).click();
@@ -468,7 +509,7 @@ test.describe("清單頁:行為", () => {
 
   test("ACT-10 只用鍵盤", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     const outline = (f: Focused) => expect(f.outlineWidth).toBeGreaterThanOrEqual(MIN_FOCUS_OUTLINE_PX);
     outline(await tabUntil(page, (f) => f.text === DRINK));
     await page.keyboard.press("Space");
@@ -497,7 +538,7 @@ test.describe("清單頁:行為", () => {
 
   test("ACT-11 篩選 100 毫秒內更新", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     // 打包出來的清單是靜態畫面,頁面接手互動時會換掉整段;先點一下確認已經能操作(網址會變),再點回來,才開始量
     const chip = page.locator("aside").getByRole("button", { name: DRINK, exact: true });
     await chip.click();
@@ -537,10 +578,10 @@ test.describe("清單頁:異常與邊界", () => {
   test("ERR-01 網址參數亂填", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     const errors = collectErrors(page);
-    await page.goto("/list/?industry=abc&tier=xyz");
+    await gotoList(page, "/list/?industry=abc&tier=xyz");
     expect(await rowIds(page)).toHaveLength(TOTAL_BRANDS);
     await expect(page.locator('aside [aria-pressed="true"]')).toHaveCount(0);
-    await page.goto("/list/?industry=drink,abc,drink&tier=,");
+    await gotoList(page, "/list/?industry=drink,abc,drink&tier=,");
     await expect(page.locator('aside [aria-pressed="true"]')).toHaveCount(1);
     await expect(chip(page, DRINK)).toHaveAttribute("aria-pressed", "true");
     await expect.poll(() => rowIds(page)).toHaveLength(2);
@@ -549,11 +590,11 @@ test.describe("清單頁:異常與邊界", () => {
 
   test("ERR-02 搜尋字前後空白、超過 30 字", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     await searchBox(page).fill("  珍奶  ");
     await expect.poll(() => rowIds(page)).toHaveLength(2);
     expect(paramsOf(page).get("q")).toBe("珍奶");
-    await page.goto(`/list/?q=${"珍".repeat(31)}`);
+    await gotoList(page, `/list/?q=${"珍".repeat(31)}`);
     expect((await searchBox(page).inputValue()).length).toBe(30);
     expect(await rowIds(page)).toHaveLength(0);
     await expect(page.locator("[data-empty]")).toContainText(empty.body);
@@ -564,12 +605,12 @@ test.describe("清單頁:異常與邊界", () => {
     await page.setViewportSize(DESKTOP);
     const errors = collectErrors(page);
     for (const url of ["/list/?brand=不存在", "/list/?brand="]) {
-      await page.goto(url);
+      await gotoList(page, url);
       await expect(page.locator("tbody tr[data-brand-id]").first()).toBeVisible();
       await expect(dialogOf(page)).toHaveCount(0);
     }
     expect(errors).toHaveLength(0);
-    await page.goto("/list/?brand=pearl-lab");
+    await gotoList(page, "/list/?brand=pearl-lab");
     await expect(dialogOf(page)).toBeVisible();
     await closeButton(dialogOf(page)).click();
     await expect(dialogOf(page)).toHaveCount(0);
@@ -583,7 +624,7 @@ test.describe("清單頁:迴歸", () => {
     const urls: string[] = [];
     page.on("request", (r) => urls.push(r.url()));
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/");
+    await gotoList(page, "/list/");
     await page.waitForLoadState("networkidle");
     expect(urls.filter((u) => u.includes("leaflet") || u.includes("tile.openstreetmap.org"))).toEqual([]);
   });

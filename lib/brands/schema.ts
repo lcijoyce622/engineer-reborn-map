@@ -4,6 +4,8 @@ import {
   BRAND_ID_PATTERN,
   BRANDS_SCHEMA_VERSION,
   CRAWL_ERROR_CODES,
+  FEE_NOTE_STATUSES,
+  FEE_SOURCE_KINDS,
   INDUSTRY_IDS,
   MONEY_PERIODS,
   TAX_ID_PATTERN,
@@ -25,14 +27,39 @@ function refineMinMax(range: { min: number | null; max: number | null }, ctx: z.
   }
 }
 
-export const moneySchema = z
+const moneyFields = {
+  raw: z.string(),
+  min: nonNegativeInt.nullable(),
+  max: nonNegativeInt.nullable(),
+  period: z.enum(MONEY_PERIODS),
+};
+
+/** 金額本身(不含來源):解析規則和金額整理用 */
+export const moneyValueSchema = z.strictObject(moneyFields).superRefine(refineMinMax);
+
+/** 費用來源:哪裡寫的、原頁網址、抓取時間 */
+export const feeSourceSchema = z.strictObject({
+  kind: z.enum(FEE_SOURCE_KINDS),
+  name: nonEmpty,
+  url: httpsUrl,
+  fetchedAt: isoDateTime,
+});
+
+/** 資料檔裡的金額:一定帶來源 */
+export const moneySchema = z.strictObject({ ...moneyFields, source: feeSourceSchema }).superRefine(refineMinMax);
+
+/** 費用說明;要洽詢的一定附官網原文 */
+export const feeNoteSchema = z
   .strictObject({
-    raw: z.string(),
-    min: nonNegativeInt.nullable(),
-    max: nonNegativeInt.nullable(),
-    period: z.enum(MONEY_PERIODS),
+    status: z.enum(FEE_NOTE_STATUSES),
+    text: nonEmpty.nullable(),
+    url: httpsUrl,
   })
-  .superRefine(refineMinMax);
+  .superRefine((note, ctx) => {
+    if (note.status === "contact" && note.text === null) {
+      ctx.addIssue({ code: "custom", path: ["text"], message: "要洽詢的費用說明要附官網原文" });
+    }
+  });
 
 export const brandLocationSchema = z.strictObject({
   kind: z.literal("hq"),
@@ -90,6 +117,7 @@ export const brandSchema = z.strictObject({
   }),
   source: z.strictObject({ url: httpsUrl, fetchedAt: isoDateTime }),
   freshness: freshnessSchema,
+  feeNote: feeNoteSchema,
 });
 
 export const brandsFileSchema = z

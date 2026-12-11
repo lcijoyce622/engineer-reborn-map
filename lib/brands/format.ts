@@ -41,7 +41,7 @@ export function formatMoney(money: Money | undefined): string {
 }
 
 /** 有沒有公開金額(min 或 max 有一個就算);畫面用它決定「未公開」要不要用次要色 */
-export function isMoneyDisclosed(money: Money | undefined): boolean {
+export function isMoneyDisclosed(money: Pick<Money, "min" | "max"> | undefined): boolean {
   return money !== undefined && (money.min !== null || money.max !== null);
 }
 

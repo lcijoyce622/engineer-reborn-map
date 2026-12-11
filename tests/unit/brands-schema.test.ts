@@ -4,7 +4,7 @@ import { INDUSTRY_IDS, MONEY_TIER_IDS } from "../../lib/brands/constants";
 import { moneyTierOf } from "../../lib/brands/derive";
 import { parseBrandsFile } from "../../lib/brands/schema";
 import type { Brand } from "../../lib/brands/types";
-import { makeBrand, makeFile } from "./brand-builder";
+import { TEST_FEE_SOURCE, makeBrand, makeFile } from "./brand-builder";
 
 /** 解析一筆品牌;回 ok 或失敗訊息 */
 function parseOne(brand: unknown) {
@@ -19,7 +19,7 @@ function failMessage(result: ReturnType<typeof parseBrandsFile>): string {
   return result.error.message;
 }
 
-const money = (min: unknown, max: unknown = null) => ({ raw: "x", min, max, period: "once" });
+const money = (min: unknown, max: unknown = null) => ({ raw: "x", min, max, period: "once", source: TEST_FEE_SOURCE });
 
 test("STATE-01 新舊狀態只收 fresh 和 stale", () => {
   const stale: Brand["freshness"] = { status: "stale", since: "2026-11-20T02:00:00Z", reason: "HTTP_BLOCKED" };
@@ -41,6 +41,9 @@ test("ACT-09 範例檔合格而且涵蓋極端值", () => {
 
   for (const industry of INDUSTRY_IDS) {
     expect(brands.some((b) => b.industry === industry)).toBe(true);
+  }
+  for (const status of ["listed", "contact", "imageOnly", "notMentioned"]) {
+    expect(brands.some((b) => b.feeNote.status === status)).toBe(true);
   }
   for (const tier of MONEY_TIER_IDS) {
     expect(brands.some((b) => moneyTierOf(b) === tier)).toBe(true);
@@ -175,13 +178,48 @@ test("ERR-10 日期不是 ISO", () => {
   }
 });
 
-test("ERR-11 產業不在 10 種裡", () => {
+test("ERR-11 產業不在 18 種裡", () => {
   expect(failMessage(parseOne({ ...makeBrand({ id: "a" }), industry: "bubbleTea" }))).toContain("industry");
 });
 
 test("ERR-12 整份檔的外層格式", () => {
   const file = makeFile([]);
-  expect(failMessage(parseBrandsFile({ ...file, schemaVersion: 2 }))).toContain("schemaVersion");
+  expect(failMessage(parseBrandsFile({ ...file, schemaVersion: 1 }))).toContain("schemaVersion");
   expect(failMessage(parseBrandsFile({ ...file, brands: {} }))).toContain("brands");
   expect(parseBrandsFile(null).status).toBe("error");
+});
+
+test("UNIT-11 費用來源:每筆金額都要有來源,網址只收 https", () => {
+  const { source, ...noSource } = money(300000);
+  expect(source.name).toBe("官網");
+  expect(failMessage(parseOne({ ...makeBrand({ id: "a" }), fees: { franchiseFee: noSource } }))).toContain("source");
+  const httpSource = { ...TEST_FEE_SOURCE, url: "http://example.com/franchise" };
+  expect(
+    failMessage(parseOne({ ...makeBrand({ id: "b" }), fees: { franchiseFee: { ...money(300000), source: httpSource } } })),
+  ).toContain("source");
+  const badKind = { ...TEST_FEE_SOURCE, kind: "blog" };
+  expect(
+    failMessage(parseOne({ ...makeBrand({ id: "c" }), fees: { franchiseFee: { ...money(300000), source: badKind } } })),
+  ).toContain("source");
+  expect(parseOne(makeBrand({ id: "d", fees: { franchiseFee: money(300000) } as Brand["fees"] })).status).toBe("ok");
+});
+
+test("UNIT-11 費用說明:四種狀態,要洽詢的一定要有官網原文", () => {
+  const url = "https://a.example.com/qa";
+  for (const status of ["listed", "contact", "imageOnly", "notMentioned"] as const) {
+    const text = status === "contact" ? "詳細費用於說明會說明" : null;
+    expect(parseOne(makeBrand({ id: `ok-${status.toLowerCase()}`, feeNote: { status, text, url } })).status).toBe("ok");
+  }
+  expect(failMessage(parseOne({ ...makeBrand({ id: "a" }), feeNote: { status: "contact", text: null, url } }))).toContain(
+    "feeNote",
+  );
+  expect(failMessage(parseOne({ ...makeBrand({ id: "b" }), feeNote: { status: "unknown", text: null, url } }))).toContain(
+    "feeNote",
+  );
+  expect(
+    failMessage(parseOne({ ...makeBrand({ id: "c" }), feeNote: { status: "listed", text: null, url: "http://a.example.com" } })),
+  ).toContain("feeNote");
+  const { feeNote, ...noFeeNote } = makeBrand({ id: "d" });
+  expect(feeNote.status).toBe("notMentioned");
+  expect(failMessage(parseOne(noFeeNote))).toContain("feeNote");
 });

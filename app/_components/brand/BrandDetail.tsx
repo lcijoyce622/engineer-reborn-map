@@ -6,7 +6,7 @@ import { Tag } from "@/components/ui/Tag";
 import { FEE_KEYS, META_SEPARATOR } from "@/lib/brands/constants";
 import { moneyTierOf } from "@/lib/brands/derive";
 import { formatArea, formatDate, formatMoney, formatStoreCount, isMoneyDisclosed } from "@/lib/brands/format";
-import type { Brand } from "@/lib/brands/types";
+import type { Brand, Money } from "@/lib/brands/types";
 import { theme } from "@/theme";
 import { fillCopy } from "../fillCopy";
 import { TEXT_LINK_CLASS } from "../links";
@@ -21,7 +21,9 @@ const LINK_CLASS = cx(TEXT_LINK_CLASS, "inline-flex min-h-11 items-center sm:min
 /** 費用列的順序照 FEE_KEYS;文案的鍵名跟費用項目同名 */
 const FEE_ROWS = FEE_KEYS.map((key) => ({ key, label: copy[key] }));
 
-function Field({ name, label, raw, children }: { name: string; label: string; raw?: string; children: ReactNode }) {
+type FieldProps = { name: string; label: string; raw?: string; source?: Money["source"]; children: ReactNode };
+
+function Field({ name, label, raw, source, children }: FieldProps) {
   return (
     <div data-field={name} className="grid grid-cols-[96px_1fr] border-t border-[var(--cream-200)] first:border-t-0">
       <dt className="bg-[var(--cream-50)] px-3 py-2 type-body-sm font-bold text-secondary">{label}</dt>
@@ -31,6 +33,11 @@ function Field({ name, label, raw, children }: { name: string; label: string; ra
           <span data-raw className="block type-caption text-secondary">
             {fillCopy(copy.rawText, { raw })}
           </span>
+        ) : null}
+        {source ? (
+          <a data-fee-source href={source.url} {...EXTERNAL} className={cx(LINK_CLASS, "type-caption")}>
+            {fillCopy(copy.feeSource, { name: source.name })}
+          </a>
         ) : null}
       </dd>
     </div>
@@ -46,6 +53,27 @@ function Section({ icon, title, children }: { icon: string; title: string; child
       </h3>
       {children}
     </section>
+  );
+}
+
+/** 沒有金額時的費用說明:官網怎麼寫,附看原頁連結(要洽詢的照官網原文) */
+function FeeNote({ note }: { note: Brand["feeNote"] }) {
+  if (note.status === "listed") return null;
+  const text =
+    note.status === "contact"
+      ? fillCopy(copy.feeNoteContact, { text: note.text ?? "" })
+      : note.status === "imageOnly"
+        ? copy.feeNoteImageOnly
+        : copy.feeNoteNotMentioned;
+  return (
+    <p data-fee-note={note.status} className="rounded-control bg-[var(--cream-50)] px-3 py-2 type-body-sm">
+      <span data-fee-note-text className="block">
+        {text}
+      </span>
+      <a href={note.url} {...EXTERNAL} className={LINK_CLASS}>
+        {copy.feeNoteLink}
+      </a>
+    </p>
   );
 }
 
@@ -81,9 +109,10 @@ export function BrandDetail({ brand }: { brand: Brand }) {
         </span>
       </p>
       <Section icon={ui.coin} title={copy.feesTitle}>
+        <FeeNote note={brand.feeNote} />
         <dl className={FIELDS_CLASS}>
           {FEE_ROWS.map(({ key, label }) => (
-            <Field key={key} name={key} label={label} raw={fees[key]?.raw}>
+            <Field key={key} name={key} label={label} raw={fees[key]?.raw} source={fees[key]?.source}>
               <span className={isMoneyDisclosed(fees[key]) ? undefined : "text-secondary"}>{formatMoney(fees[key])}</span>
             </Field>
           ))}

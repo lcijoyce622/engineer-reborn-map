@@ -43,6 +43,10 @@ const NO_THEME = {
 };
 
 // 品牌領域在資料入口的下層:lib/brands 不引用 lib/data(別名和相對路徑)
+const NO_LIB_DATA = {
+  group: ["@/lib/data", "@/lib/data/*", "**/lib/data", "**/lib/data/*"],
+  message: "爬蟲不引用資料入口 lib/data(docs/architecture.md)。",
+};
 const NO_DATA_ENTRY = {
   group: ["@/lib/data", "@/lib/data/*", "../data", "../data/*"],
   message: "品牌領域是純計算,不引用資料入口 lib/data(docs/architecture.md)。",
@@ -70,12 +74,19 @@ const eslintConfig = defineConfig([
   boundary({ files: ["lib/brands/**"], rules: [...LIB_RULES, NO_DATA_ENTRY, NO_FS] }),
   // E 資料入口:打包時讀資料檔
   boundary({ files: ["lib/data/**"], rules: LIB_RULES }),
+  // G 爬蟲:不引用畫面、共用元件、主題素材、資料入口
+  boundary({ files: ["crawler/**"], rules: [NO_APP, NO_COMPONENTS, NO_THEME, NO_LIB_DATA] }),
   // F 其他所有檔(tests、根目錄設定檔)
   boundary({
     files: ["**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}"],
     ignores: ["app/**", "theme/**", "components/**", "lib/**", "crawler/**", "scripts/**"],
     rules: [NO_FS],
   }),
+  // Node 直接跑 TypeScript(爬蟲):只當型別用的 import 要寫 type,不然執行時才會壞
+  {
+    files: ["crawler/**", "lib/brands/**", "scripts/**"],
+    rules: { "@typescript-eslint/consistent-type-imports": "error" },
+  },
   globalIgnores([".next/**", "out/**", "next-env.d.ts", "playwright-report/**", "test-results/**"]),
 ]);
 

@@ -5,8 +5,8 @@
 ## 檔案
 
 - `constants.ts`:產業、資金門檻、費用項目、排序、錯誤代碼、顯示文字等常數。轉生職業名、門檻名稱、圖示和顏色不在這裡,在主題素材 `theme/`(`docs/tech-v1.md` 決策紀錄)。
-- `schema.ts`:zod 格式驗證(`brandSchema`、`brandsFileSchema`)和 `parseBrandsFile`。
-- `types.ts`:型別,由 schema 推出,另有 `Result`、`BrandFilter`。
+- `schema.ts`:zod 格式驗證(`brandSchema`、`brandsFileSchema`、`moneySchema` 每筆帶來源、`moneyValueSchema` 不含來源、`feeNoteSchema` 費用說明)和 `parseBrandsFile`。資料格式版本 2。
+- `types.ts`:型別,由 schema 推出(含 `MoneyValue` 不含來源的金額),另有 `Result`、`BrandFilter`。
 - `derive.ts`:`moneyTierOf` 算資金門檻、`matchesFilter` 篩選、`sortBrands` 排序。
 - `format.ts`:`formatMoney` 金額顯示、`formatCount` 數量顯示、`formatDate` 台灣時間日期(`YYYY-MM-DD`)、`formatStoreCount` 門市數(直營／加盟)、`formatArea` 坪數、`isMoneyDisclosed` 金額有沒有公開。
 

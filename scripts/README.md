@@ -5,6 +5,7 @@
 ## 檔案
 
 - `serve-static.mjs`:把 `out/` 當根目錄的靜態伺服器,給本機預覽(`npm run serve`)和 e2e 用。
+- `ts-loader.mjs`:讓 Node 直接跑專案的 TypeScript(認得 `@/` 寫法、補上沒寫的 `.ts`);`npm run crawl` 用它。要 Node 22.18 以上。
 
 ## 對外的接口
 

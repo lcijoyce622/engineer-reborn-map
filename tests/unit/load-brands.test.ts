@@ -1,4 +1,5 @@
 import { afterEach, expect, test, vi } from "vitest";
+import { BRANDS_SCHEMA_VERSION } from "../../lib/brands/constants";
 import { loadBrands } from "../../lib/data/loadBrands";
 
 afterEach(() => vi.unstubAllEnvs());
@@ -6,13 +7,13 @@ afterEach(() => vi.unstubAllEnvs());
 test("ACT-10 讀範例檔", () => {
   vi.stubEnv("BRANDS_FILE", "data/fixtures/brands.sample.json");
   const file = loadBrands();
-  expect(file.schemaVersion).toBe(1);
-  expect(file.brands.length).toBe(11);
+  expect(file.schemaVersion).toBe(BRANDS_SCHEMA_VERSION);
+  expect(file.brands.length).toBe(20);
 });
 
-test("ACT-11 沒設 BRANDS_FILE 讀正式檔", () => {
+test("ACT-11 沒設 BRANDS_FILE 讀正式檔(爬蟲產生的,至少 1 個品牌)", () => {
   vi.stubEnv("BRANDS_FILE", "");
-  expect(loadBrands().brands.length).toBe(0);
+  expect(loadBrands().brands.length).toBeGreaterThan(0);
 });
 
 test("ERR-13 資料檔不存在", () => {

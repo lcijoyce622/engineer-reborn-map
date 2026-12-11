@@ -4,7 +4,7 @@ import { INDUSTRY_IDS, MONEY_TIER_IDS, theme } from "../../theme";
 describe("主題素材對照表", () => {
   it("UNIT-01 每個職業和門檻都有名稱、圖示、顏色變數", () => {
     expect(Object.keys(theme.assets.jobs).sort()).toEqual([...INDUSTRY_IDS].sort());
-    expect(INDUSTRY_IDS).toHaveLength(10);
+    expect(INDUSTRY_IDS).toHaveLength(18);
     for (const id of INDUSTRY_IDS) {
       const job = theme.assets.jobs[id];
       expect(job.label).not.toBe("");

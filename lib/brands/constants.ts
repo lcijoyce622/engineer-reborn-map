@@ -11,6 +11,14 @@ export const INDUSTRY_IDS = [
   "breakfast",
   "coffee",
   "laundry",
+  "braised",
+  "bento",
+  "noodles",
+  "dessert",
+  "hotpot",
+  "education",
+  "beauty",
+  "fitness",
 ] as const;
 export type IndustryId = (typeof INDUSTRY_IDS)[number];
 
@@ -31,6 +39,14 @@ export const INDUSTRIES: Record<IndustryId, IndustryInfo> = {
   breakfast: { id: "breakfast", name: "早餐" },
   coffee: { id: "coffee", name: "咖啡" },
   laundry: { id: "laundry", name: "自助洗衣" },
+  braised: { id: "braised", name: "滷味" },
+  bento: { id: "bento", name: "便當自助餐" },
+  noodles: { id: "noodles", name: "麵食" },
+  dessert: { id: "dessert", name: "甜點烘焙" },
+  hotpot: { id: "hotpot", name: "火鍋" },
+  education: { id: "education", name: "補習教育" },
+  beauty: { id: "beauty", name: "美容美髮" },
+  fitness: { id: "fitness", name: "健身" },
 };
 
 /** 由低到高;判斷時從高往低找第一個符合的門檻。門檻名稱(例如「遣散費就夠」)在主題素材 theme/ */
@@ -56,6 +72,14 @@ export type FeeKey = (typeof FEE_KEYS)[number];
 
 export const MONEY_PERIODS = ["once", "monthly"] as const;
 
+/** 費用從哪裡來:official 官網(加盟頁或同官網的費用頁)、platform 加盟媒合平台(保留,目前沒收) */
+export const FEE_SOURCE_KINDS = ["official", "platform"] as const;
+export type FeeSourceKind = (typeof FEE_SOURCE_KINDS)[number];
+
+/** 費用說明:listed 有金額、contact 官網寫明要洽詢、imageOnly 金額只在圖片或 PDF、notMentioned 官網沒提費用 */
+export const FEE_NOTE_STATUSES = ["listed", "contact", "imageOnly", "notMentioned"] as const;
+export type FeeNoteStatus = (typeof FEE_NOTE_STATUSES)[number];
+
 /** 爬蟲的錯誤代碼;品牌的 stale 原因會用到,所以定義在品牌領域 */
 export const CRAWL_ERROR_CODES = [
   "ROBOTS_DISALLOWED",
@@ -74,7 +98,7 @@ export type CrawlErrorCode = (typeof CRAWL_ERROR_CODES)[number];
 export const BRAND_SORTS = ["totalInvestmentAsc", "franchiseFeeAsc", "storeCountDesc", "fetchedAtDesc"] as const;
 export type BrandSort = (typeof BRAND_SORTS)[number];
 
-export const BRANDS_SCHEMA_VERSION = 1;
+export const BRANDS_SCHEMA_VERSION = 2;
 export const YUAN_PER_WAN = 10_000;
 
 /** 品牌 id 會變成網址 /brands/<id>,只能用英文小寫、數字、- */
