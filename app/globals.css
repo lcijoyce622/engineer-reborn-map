@@ -88,6 +88,22 @@
   --color-job-coffee-edge: #94694a;
   --color-job-laundry: #b89cff;
   --color-job-laundry-edge: #7f5ce0;
+  --color-job-braised: #e0707a;
+  --color-job-braised-edge: #b23f4b;
+  --color-job-bento: #a9c46a;
+  --color-job-bento-edge: #77923a;
+  --color-job-noodles: #ffa86b;
+  --color-job-noodles-edge: #e0782e;
+  --color-job-dessert: #ff9ccf;
+  --color-job-dessert-edge: #e0609f;
+  --color-job-hotpot: #ff6b5c;
+  --color-job-hotpot-edge: #d63a2c;
+  --color-job-education: #8c9cff;
+  --color-job-education-edge: #5466e0;
+  --color-job-beauty: #e88ae8;
+  --color-job-beauty-edge: #b04fb0;
+  --color-job-fitness: #7fb3d5;
+  --color-job-fitness-edge: #4a82a8;
 
   /* 資金門檻色:由便宜到貴,未公開用紫 */
   --color-tier-severance: #9cf0a8;

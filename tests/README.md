@@ -9,8 +9,10 @@
 - `unit/shell-nav.test.ts`:網址對到哪個分頁(`navIdOf`)。
 - `unit/brands-schema.test.ts`:資料格式驗證和範例檔。
 - `unit/load-brands.test.ts`:讀資料檔和三種錯誤。
-- `fixtures/brands/`:`not-json.json`(不是 JSON)、`invalid-url.json`(網址是 `javascript:`),給 `load-brands.test.ts` 用。
-- `unit/crawler-sources.test.ts`:品牌名單格式(https 網址、統編、id 和網址不重複、不認得的欄位)和水果以外 9 類都有品牌。
+- `fixtures/brands/`:`not-json.json`(不是 JSON)、`invalid-url.json`(網址是 `javascript:`),給 `load-brands.test.ts` 用;`not-json.json` 也給 `crawler-store.test.ts` 用(上次的資料檔壞掉)。
+- `unit/crawler-sources.test.ts`:品牌名單格式(https 網址、統編、id 和網址不重複、不認得的欄位、解析規則必須是函式)和水果以外 9 類都有品牌。
+- `unit/crawler-*.test.ts`:爬蟲各模組(抓網頁、robots、網域檢查、HTML 工具、金額、政府資料、轉座標、跑品牌、合併、摘要、讀寫檔、命令列參數)。抓網頁的測試用本機起的 `node:http` 伺服器,其他外部服務用 `unit/crawler-helpers.ts` 的假依賴,不打外網。
+- `unit/crawler-adapters-a.test.ts`、`unit/crawler-adapters-b.test.ts`:每個品牌的解析規則;片段在 `fixtures/crawler/<品牌 id>.html`(從官網切出的最小片段,手機和人名已換掉),用 Vitest 的 `?raw` 讀(`raw-imports.d.ts` 宣告型別)。
 - `unit/theme.test.ts`:主題素材對照表完整(每個職業和門檻都有名稱、圖示、顏色變數)、文案都有值。
 - `e2e/design.spec.ts`:設計範例頁 `/design/`:token、元件狀態、手機 44px、對比、素材規格、鍵盤操作、圖片載不到、減少動態;另含首頁吃到全域樣式。
 - `e2e/a11y.ts`:e2e 共用的無障礙門檻(手機尺寸、44px、焦點框、AA 對比)和對比計算 `contrastRatio`。

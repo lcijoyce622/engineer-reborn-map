@@ -10,18 +10,18 @@
 
 | 排序 | 品質 | 情境(可以檢查) | 怎麼做到 | 刻意不做 |
 |---|---|---|---|---|
-| 1 | 資料可信 | 某品牌官網改版、抓不到時,那個品牌保留上一次的資料並標「可能過時」;其他品牌照常更新;資料檔不會被寫成壞的或清空 | 逐品牌各自成功／失敗;寫檔前整份驗證;失敗超過一半整次不寫;資料檔進版本控制可退回 | 不做人工審核後台:30 個品牌靠 GitHub 上的差異比對就看得出變化 |
+| 1 | 資料可信 | 某品牌官網改版、抓不到時,那個品牌保留上一次的資料並標「可能過時」;其他品牌照常更新;資料檔不會被寫成壞的或清空 | 逐品牌各自成功／失敗,失敗或抓回來是空的就保留上次資料;寫檔前整份驗證;資料檔進版本控制可退回 | 不做人工審核後台:30 個品牌靠 GitHub 上的差異比對就看得出變化 |
 | 2 | 零花費且安全 | 網站沒有可以被打的伺服器和資料庫;前端原始碼和打包結果裡找不到任何金鑰 | 純靜態輸出;v1 不接 Supabase;爬來的文字一律當純文字顯示,連結只收 `https:` | 不做登入、不收使用者資料 |
 | 3 | 手機上快 | 手機 4G 打開清單頁 3 秒內看到品牌;清單頁不下載地圖程式 | 打包時就輸出完整清單,進到瀏覽器後才套用網址上的篩選;地圖程式只在地圖頁、只在瀏覽器載入 | 不做離線使用 |
 
-沒排進前三:擴展性(只有 30 個品牌、全靜態)、多語系(只做台灣)。
+沒排進前三:擴展性(約 100 個品牌、全靜態)、多語系(只做台灣)。
 
 ## 領域
 
 | 名詞 | 程式名稱 | 意思 |
 |---|---|---|
 | 品牌 | `Brand` | 一個開放加盟的品牌;網站上的一筆資料 |
-| 產業／轉生職業 | `IndustryId` | 10 種之一;每種對應一個轉生職業名稱 |
+| 產業／轉生職業 | `IndustryId` | 18 種之一;每種對應一個轉生職業名稱 |
 | 資金門檻 | `MoneyTier` | 依總投資最小值分的 5 級:遣散費就夠／要動到存款／要動到退休金／需要富爸爸天賦／大人的祕密 |
 | 金額 | `Money` | 官網原文加整理後的最小值、最大值;兩個都沒有＝未公開 |
 | 地點 | `BrandLocation` | 品牌在地圖上的點;v1 只有總部一筆 |
@@ -32,7 +32,7 @@
 不變的規則:
 
 - `Brand.id` 建了就不改(網址 `/brands/<id>` 和分享連結靠它);只能用英文小寫、數字、`-`。
-- 產業只有 10 種、資金門檻只有 5 級,定義在 `lib/brands/constants.ts`。
+- 產業只有 18 種、資金門檻只有 5 級,定義在 `lib/brands/constants.ts`。
 - 資金門檻由總投資最小值算出,不存在資料檔裡;最小值沒有就是「大人的祕密」。
 - 品牌狀態只有 `fresh`(最近一次抓成功)和 `stale`(最近一次失敗,用上次的資料)。`stale` 不會自動拿掉,下次抓成功就回到 `fresh`。
 - 資料檔裡的品牌只來自品牌名單;從名單移除的品牌,下一次跑就拿掉。
@@ -159,7 +159,13 @@ type BrandSource = {
 // 實作:crawler/sourceSchema.ts 的 brandSourceSchema(欄位規則取 brandSchema 同名欄位)、brandSourcesSchema(擋 id 和加盟頁網址重複)
 // 解析規則只回官網上才有的欄位;id、名稱、產業、網址從 BrandSource 來
 type AdapterOutput = Pick<Brand, 'fees' | 'storeCount' | 'areaPing' | 'briefings' | 'contacts'> & { hqAddress: string | null; companyName: string | null };
-type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
+type AdapterContext = { fetchedAt: Date };   // 官網日期沒寫年份時用抓取日判斷今年或明年
+type BrandAdapter = (html: string, context: AdapterContext) => Result<AdapterOutput, 'PARSE_FAILED'>;
+// 實作(T-006):crawler/main.ts 進入點 → run.ts runCrawl／crawlBrand(每個品牌的狀態)→ merge.ts mergeWithPrevious → store.ts writeBrandsFile(先整份驗證、寫暫存檔再改名)→ summary.ts formatSummary
+// 抓網頁:fetchPage.ts createPoliteFetcher(robots.txt、同網站間隔、轉址限同網域、2 MB、30 秒);robots.ts、urls.ts isSameSite
+// 連結檢查統一在 run.ts 用最後的頁面網址做(urls.ts filterLinks),解析規則只回原始 href
+// 補資料:company.ts lookupCompany、createCompanyLookup(只用統編查政府資料、兩次間隔);geocode.ts normalizeAddress、createGeocoder(分欄查 Nominatim:有區名時 city=區、state=縣市;快取;連不上和查不到分開講)
+// 命令列:args.ts parseArgs(--only 只收一個品牌 id)
 ```
 
 網址:
@@ -170,16 +176,18 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 
 ## 狀態
 
-**爬蟲,每個品牌**:`pending → fetching → parsing → enriching → geocoding → done`;任何一步失敗 → `failed(code)`。
+**爬蟲,每個品牌**:`pending → fetching → parsing → enriching → geocoding → done`;任何一步失敗 → `failed(code)`。實作:`crawlBrand` 依序執行這幾步,對外只回 `done`／`failed(code)`(`BrandOutcome.status`)。
 
 - 每個品牌抓完先單獨驗證,不合格 → `failed(INVALID_RECORD)`。
+- 解析規則跑完,官網上才有的欄位(費用、門市數、坪數、說明會、聯絡方式、總部地址、公司名)全部是空的 → 當成解析失敗 `failed(PARSE_FAILED)`,不拿空資料覆蓋上次的。
 - `failed` 時:上次有這個品牌 → 用上次的資料,`freshness` 改 `stale`(已經是 `stale` 就保留原本的 `since`);上次沒有(包括第一次跑)→ 不放進資料檔。
 - 只抓指定品牌時(`npm run crawl -- --only <id>`):名單上其他品牌照上次的資料原樣留著,`freshness` 不變。
 
 **爬蟲,整次**:`running → validated → written`,或 `aborted`。
 
+- 每個品牌各自判斷,不看整次失敗幾個:全部品牌都失敗(例如斷網)時,每個品牌都保留上次資料、標 `stale`,資料檔不會變空。
+
 - 全部品牌跑完後整份再驗一次(防程式錯誤);驗證不過 → `aborted`,不寫檔,終端機顯示失敗。
-- 這次抓的品牌失敗超過一半 → `aborted`(多半是網路問題,不是品牌改版)。
 
 **網站,開場**:`checking → unseen → showing → dismissed`;打包出來的頁面不含開場,畫面出現後才讀瀏覽器紀錄(`localStorage`,讀寫包錯誤處理,讀不到就當 `unseen`)。第一次來的人會先看到地圖,接著跳出提示;回訪者不會閃一下。
 
@@ -206,7 +214,7 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 
 ## 效能
 
-- 資料量:30 個品牌,資料檔預估 100 KB 以內;一年內不超過 200 個品牌。
+- 資料量:約 100 個品牌,資料檔預估 300 KB 以內;一年內不超過 200 個品牌。
 - 目標:手機 4G 清單頁 3 秒內看到品牌;地圖頁 4 秒內看到點;篩選後 100 毫秒內更新。
 - 對策:
   - 品牌資料在打包時放進頁面,不另外下載。
@@ -217,8 +225,8 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 
 ## 常數與設定
 
-- `lib/brands/constants.ts`:10 種產業 `INDUSTRIES`(id、產業名)、5 級資金門檻 `MONEY_TIERS`(id、門檻金額)、費用項目 `FEE_KEYS`、排序 `BRAND_SORTS`、爬蟲錯誤代碼 `CRAWL_ERROR_CODES`(品牌的 stale 原因用到,所以放品牌領域)、金額顯示文字 `MONEY_TEXT`。職業名、門檻名稱、圖示和顏色是給人看的,放主題素材 `theme/`(換主題時一起換)。
-- `crawler/config.ts`:抓取間隔 `FETCH_DELAY_MS`(預設 10000,網站要求更長就照它)、`GEOCODE_DELAY_MS`(1100)、`USER_AGENT`(寫網站名稱和專案網址)、`ABORT_FAILURE_RATIO`(0.5)、`MAX_RESPONSE_BYTES`(2 MB)、`FETCH_TIMEOUT_MS`(30000)、`ALLOWED_LINK_HOSTS`(官網以外允許的連結網域,v1 只有 LINE 官方網域)。
+- `lib/brands/constants.ts`:18 種產業 `INDUSTRIES`(id、產業名)、5 級資金門檻 `MONEY_TIERS`(id、門檻金額)、費用項目 `FEE_KEYS`、排序 `BRAND_SORTS`、爬蟲錯誤代碼 `CRAWL_ERROR_CODES`(品牌的 stale 原因用到,所以放品牌領域)、金額顯示文字 `MONEY_TEXT`。職業名、門檻名稱、圖示和顏色是給人看的,放主題素材 `theme/`(換主題時一起換)。
+- `crawler/config.ts`:抓取間隔 `FETCH_DELAY_MS`(預設 10000,網站要求更長就照它)、`GEOCODE_DELAY_MS`(1100)、`USER_AGENT`(寫網站名稱和專案網址)、`MAX_RESPONSE_BYTES`(2 MB)、`FETCH_TIMEOUT_MS`(30000)、`ALLOWED_LINK_HOSTS`(官網以外允許的連結網域,v1 只有 LINE 官方網域)。
 - `theme/default/copy.ts`:所有給人看的梗文案和錯誤文字。
 - 設計 token:`app/globals.css`(Tailwind 4 的 `@theme`);用法見 `docs/design.md`,範例頁 `/design`。
 
@@ -229,7 +237,8 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 | 某品牌官網改版、解析失敗 | 那個品牌用上次資料、標 `stale`;跑完的摘要列出來 |
 | robots.txt 不允許、回 403、要驗證碼 | 不抓、不繞過;標 `ROBOTS_DISALLOWED`／`HTTP_BLOCKED` |
 | 某品牌資料不合格 | 那個品牌照「解析失敗」處理(`INVALID_RECORD`),其他品牌照常 |
-| 一半以上失敗 | 整次不寫檔,終端機顯示失敗 |
+| 全部或大部分品牌都失敗(例如斷網) | 每個品牌各自保留上次資料、標 `stale`;資料檔不會變空 |
+| 官網抓得到,但解析出來的欄位全部是空的 | 當成解析失敗(`PARSE_FAILED`),保留上次資料、標 `stale` |
 | 整份驗證不過 | 不寫檔,終端機顯示失敗和哪一筆哪個欄位 |
 | 品牌從名單移除 | 下次跑就從資料檔拿掉 |
 | 第一次跑、沒有上一版 | 只放成功的品牌 |
@@ -293,8 +302,8 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 | 要驗證什麼 | 怎麼試 | 試不成功的備案 | 由哪張單先做 | 結果 |
 |---|---|---|---|---|
 | Leaflet 和點合併在 Next 靜態輸出能正常打包、只在瀏覽器載入 | 骨架裡放一張有 3 個點的地圖,`next build` 後用打包結果開 | 改用 MapLibre GL | 建骨架 | 成功(T-001:react-leaflet 5 + react-leaflet-cluster 4.1.3,`next/dynamic` 關掉伺服器端產生;打包後 3 點合併、點了展開,主控台沒錯誤) |
-| 30 個品牌裡夠多官網允許爬、費用寫得夠清楚,而且從本機抓得到 | 調查 40 個候選品牌,逐一記 robots.txt、欄位齊不齊;本機跑一次試抓 | 同產業換品牌;真的不夠就先少於 30 個上線 | 品牌名單調查 | 部分成功(T-005:40 個候選入選 27 個,水果類 0 個;5 個因 robots.txt 連不上或網站憑證錯誤不收;多數加盟頁沒寫費用。見 `docs/brand-survey.md`) |
-| 台灣地址用 Nominatim 轉出來的座標夠準、政府資料查得到 | 本機跑一次,查 5 筆地址和 3 個統編,座標跟實際地址比對 | 座標改用品牌名單的 `hqOverride` 手動填 | 爬蟲 | 待試 |
+| 30 個品牌裡夠多官網允許爬、費用寫得夠清楚,而且從本機抓得到 | 調查 40 個候選品牌,逐一記 robots.txt、欄位齊不齊;本機跑一次試抓 | 同產業換品牌;真的不夠就先少於 30 個上線 | 品牌名單調查 | 部分成功(T-005:40 個候選入選 26 個,水果類 0 個;5 個因 robots.txt 連不上或網站憑證錯誤不收;多數加盟頁沒寫費用。見 `docs/brand-survey.md`) |
+| 台灣地址用 Nominatim 轉出來的座標夠準、政府資料查得到 | 本機跑一次,查 5 筆地址和 3 個統編,座標跟實際地址比對 | 座標改用品牌名單的 `hqOverride` 手動填 | 爬蟲 | 成功(T-006,2026-12-10:政府公司登記 API 5 個統編都查到公司名和地址;Nominatim 直接丟完整地址 5 筆都查不到,改成分欄查詢——`street` 填「門牌 路名」、段數寫中文數字(「2段」→「二段」)、去掉里和樓層、`city` 填縣市——5 筆都對到門牌;查不到門牌時退一步只查路名) |
 
 ## 工作拆分
 
@@ -319,7 +328,7 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 - 2026-12-10:爬蟲用 TypeScript,放同一個專案。不採用:Python(資料格式要兩種語言各寫一份)。重新考慮的時機:需要執行網頁程式才看得到內容的品牌變多時。
 - 2026-12-10:網站放 Cloudflare Pages。不採用:GitHub Pages(流量有建議上限)。重新考慮的時機:Cloudflare 免費方案條件改變時。
 - 2026-12-10:資料檔存進程式碼庫。不採用:部署時重爬(爬失敗就沒有上一版可用)。重新考慮的時機:資料檔超過 5 MB 時。
-- 2026-12-10:套件:Next、React、TypeScript、Leaflet、react-leaflet、點合併套件、zod、cheerio、Vitest、Playwright、ESLint。cheerio 延到 T-006 才裝(T-001 時它底下的 css-what 有 3 個中度漏洞,修好的版本不相容)。
+- 2026-12-10:套件:Next、React、TypeScript、Leaflet、react-leaflet、點合併套件、zod、htmlparser2、Vitest、Playwright、ESLint。cheerio 延到 T-006 才裝(T-001 時它底下的 css-what 有 3 個中度漏洞,修好的版本不相容)。
 - 2026-12-10:每個品牌產生一頁 `/brands/<id>` 做 SEO;地圖和清單上用 `?brand=<id>` 開面板。
 - 2026-12-10:第一張單是建骨架,第二張是設計規範,畫面單都排在設計規範之後(設計規範要有能跑的專案才做得出範例頁)。
 - 2026-12-10:爬蟲每次跑完一律 commit。不採用:有變化才 commit(抓取時間每次都變;60 天沒活動排程會被停用)。(已被下方「爬蟲改成本機手動跑」取代)
@@ -333,4 +342,7 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 - 2026-12-10:素材改用 Gemini 生成(透明底 PNG),工程切圖、縮尺寸、轉 WebP;頁面只從 `theme/index.ts` 拿文案和圖片(lint 擋直接引用 `theme/default`)。不採用:SpriteCook(免費額度只夠一輪、不夠重畫)。重新考慮的時機:要大量重畫或做動畫素材時。
 - 2026-12-10:職業名、資金門檻名稱放主題素材(`theme/default/assets.ts`),`lib/brands/constants.ts` 只放 id 和門檻金額;`IndustryId`、`MoneyTier` 和 id 清單從常數檔拿,主題層只轉手(T-002 合併時把 T-003 常數檔裡的職業名、門檻名稱、圖示 key 拿掉)。不採用:名稱放常數檔(換主題時名稱換不掉)。
 - 2026-12-10:爬蟲改成本機手動跑:加新品牌時只抓新的(`--only <id>`),想更新時再全部重抓;跑完的資料照一般分支流程開 PR 到 dev。拿掉每週排程、爬蟲自動開 PR 和自動合併、`stale` 超過 60 天拿掉的規則;品牌名單調查改成只從本機試抓。原因:資料不需要每週更新,要的是能一直加品牌;排程每次重抓全部品牌,品牌越多越浪費。不採用:GitHub 上按鈕手動跑(主機在國外,有些台灣官網會擋)、維持每週排程。代價:網站上的資料只會在手動跑之後更新;`stale` 品牌會一直顯示到下次抓成功。重新考慮的時機:要讓品牌方或別人也能觸發更新時。
-- 2026-12-10:品牌名單先不含 `adapter`(T-006 寫解析規則時加),驗證直接取品牌資料格式的同名欄位規則。第一版 27 個品牌、水果類空著:找不到有官網加盟頁的水果切盤／水果攤品牌;每類最多 4 個讓各類平均。重新考慮的時機:找到水果類品牌,或要讓單一產業多於 4 個時。
+- 2026-12-10:品牌名單先不含 `adapter`(T-006 寫解析規則時加),驗證直接取品牌資料格式的同名欄位規則。第一版 26 個品牌、水果類空著:找不到有官網加盟頁的水果切盤／水果攤品牌;每類最多 4 個讓各類平均。重新考慮的時機:找到水果類品牌,或要讓單一產業多於 4 個時。
+- 2026-12-10:拿掉「這次抓的品牌失敗超過一半就整次不寫檔」,改成每個品牌各自判斷:抓失敗或抓回來是空的就保留上次資料、標 `stale`(使用者 T-006 決定)。原因:逐品牌保留已經能讓斷網時資料檔不變空,一半門檻只會多一種「整次沒跑」的情況。不採用:保留一半門檻(斷網那天整份不更新,跟逐品牌保留的結果一樣,但多一條規則要記)。代價:斷網那天跑完,所有品牌都會被標過時,要等下次跑成功才回到最新。重新考慮的時機:改成排程自動跑、沒人看結果時。
+- 2026-12-10:解析網頁改用 `htmlparser2` + `domutils`,不裝 cheerio(T-006 查:cheerio 最新版 1.2.0 底下仍是有漏洞的 css-what 6.2.2,`npm audit` 會失敗;`htmlparser2`、`domutils` 0 個漏洞,也是 cheerio 底層用的解析器)。不採用:裝 cheerio 再強制換 css-what 8.1.0(中間那層 css-select 沒跟新版一起測過)、不用套件只用文字比對(官網排版一變就抓錯,連結也難準確取出)。代價:找標籤、取文字的小工具要自己寫在 `crawler/`。重新考慮的時機:cheerio 出了不帶漏洞的版本時。
+- 2026-12-11:品牌擴充到網站上至少 100 個、產業增加到 18 種、每類最多 10 個(使用者決定,在 T-006 一起做;同日再放寬成 80 個);沒有統編的品牌查政府公司登記補統編,官網或登記對得上、使用者核對過才寫進名單。不採用:另開一張單做擴充(使用者要一起做)。代價:T-006 變大,新產業要同時改 `lib/brands/constants.ts`、主題素材和設計 token。

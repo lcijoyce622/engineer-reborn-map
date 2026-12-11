@@ -11,6 +11,14 @@ export const INDUSTRY_IDS = [
   "breakfast",
   "coffee",
   "laundry",
+  "braised",
+  "bento",
+  "noodles",
+  "dessert",
+  "hotpot",
+  "education",
+  "beauty",
+  "fitness",
 ] as const;
 export type IndustryId = (typeof INDUSTRY_IDS)[number];
 
@@ -31,6 +39,14 @@ export const INDUSTRIES: Record<IndustryId, IndustryInfo> = {
   breakfast: { id: "breakfast", name: "早餐" },
   coffee: { id: "coffee", name: "咖啡" },
   laundry: { id: "laundry", name: "自助洗衣" },
+  braised: { id: "braised", name: "滷味" },
+  bento: { id: "bento", name: "便當自助餐" },
+  noodles: { id: "noodles", name: "麵食" },
+  dessert: { id: "dessert", name: "甜點烘焙" },
+  hotpot: { id: "hotpot", name: "火鍋" },
+  education: { id: "education", name: "補習教育" },
+  beauty: { id: "beauty", name: "美容美髮" },
+  fitness: { id: "fitness", name: "健身" },
 };
 
 /** 由低到高;判斷時從高往低找第一個符合的門檻。門檻名稱(例如「遣散費就夠」)在主題素材 theme/ */

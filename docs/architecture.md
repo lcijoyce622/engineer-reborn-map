@@ -1,6 +1,6 @@
 # engineer-reborn-map 架構
 
-更新:2026-12-10(T-004 補瀏覽器設定、網址常數的位置)。這一輪的細節見技術設計 `docs/tech-v1.md`。
+更新:2026-12-10(T-006 補爬蟲的 lint 邊界、載入程式和解析共用工具的位置)。這一輪的細節見技術設計 `docs/tech-v1.md`。
 
 ## 分層
 
@@ -37,6 +37,9 @@
 | 品牌名單的格式驗證和 `BrandSource` 型別 | `crawler/sourceSchema.ts`;欄位規則直接取 `lib/brands/schema.ts` 的同名欄位 | — |
 | 新品牌 | `crawler/sources.ts` 加一筆,`crawler/adapters/<品牌 id>.ts` 加解析規則 | 品牌 id 英文小寫加 `-` |
 | 爬蟲的間隔、上限 | `crawler/config.ts` | 單位寫進名稱 |
+| 呼叫外部服務時的等待間隔(抓網頁、查座標、查政府資料) | 該服務自己的模組(`fetchPage.ts`、`geocode.ts`、`company.ts`),進入點 `main.ts` 只負責組裝 | `create…` |
+| 解析規則共用的找法(按行取文字、電話、email、地址、公司名、沒寫年份的日期) | `crawler/html.ts`;金額相關(含「免」記成 0 元)放 `crawler/money.ts` | `find…`、`…Of` |
+| 讓 Node 直接跑 TypeScript 的載入程式(爬蟲用) | `scripts/ts-loader.mjs` | — |
 | 試做頁、暫時頁 | `app/<路徑>/_components/`,正式功能做好後整個資料夾刪掉 | — |
 | 設計範例頁 `/design` 的區塊 | `app/design/_components/`(上線後保留) | 大寫開頭 |
 | 設計 token(顏色、字、圓角、陰影、動態) | `app/globals.css`;元件只用 token,不寫色碼 | 照 `docs/design.md` |
@@ -53,7 +56,7 @@
 
 ## 長太大的警訊
 
-- 單一檔案超過 300 行
+- 單一檔案超過 300 行(品牌名單 `crawler/sources.ts` 除外:一個品牌一行引用、一行名單,沒有邏輯,長度跟品牌數成正比)
 - 一個解析規則裡出現別的品牌的判斷(該拆成共用小工具)
 - 畫面元件裡出現金額或門檻的計算(該搬到品牌領域)
 
@@ -67,3 +70,5 @@
 - `lib/**` 不引用 `@/app/*`、`@/components/*`、`@/crawler/*`、`@/theme/*`
 - `lib/brands/**` 不引用 `node:fs`、`fs`、`@/lib/data/*`(相對路徑 `../data` 也擋)
 - 除了 `lib/data/**`、`crawler/**`、`scripts/**`(本機工具,例如靜態伺服器),不引用 `node:fs`、`fs`
+- `crawler/**` 不引用 `@/app/*`、`@/components/*`、`@/theme/*`、`@/lib/data/*`(T-006)
+- `crawler/**`、`lib/brands/**`、`scripts/**` 只當型別用的 import 要寫 `import type`(爬蟲由 Node 直接跑 TypeScript,少寫 `type` 只有執行時才會壞;T-006)

@@ -1,5 +1,4822 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T00:00:00Z",
-  "brands": []
+  "generatedAt": "2026-12-11T08:10:58.421Z",
+  "brands": [
+    {
+      "id": "chingshin",
+      "name": "清心福全",
+      "industry": "drink",
+      "company": {
+        "name": "清心福全股份有限公司",
+        "taxId": "80582719"
+      },
+      "franchiseUrl": "https://www.chingshin.tw/join.php",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺南市北區福德里育德路518號",
+          "city": "臺南市",
+          "lat": 23.0148705,
+          "lng": 120.2067975
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [
+        {
+          "date": "2027-01-13",
+          "place": "台南市北區育德路520號",
+          "url": null
+        }
+      ],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": "csfc1987@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.chingshin.tw/join.php",
+        "fetchedAt": "2026-12-11T07:29:41.992Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "dayungs",
+      "name": "大苑子",
+      "industry": "drink",
+      "company": {
+        "name": "大苑子開發股份有限公司",
+        "taxId": "27785285"
+      },
+      "franchiseUrl": "https://www.dayungs.com/home/procedure/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "彰化縣大村鄉黃厝村美港路412號",
+          "city": "彰化縣",
+          "lat": 23.9844716,
+          "lng": 120.5827004
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "30萬",
+          "min": 300000,
+          "max": 300000,
+          "period": "once"
+        },
+        "deposit": {
+          "raw": "商業本票100萬元",
+          "min": 1000000,
+          "max": 1000000,
+          "period": "once"
+        },
+        "fitout": {
+          "raw": "設備器具120萬(實報實銷);裝潢工程、水電、看板100萬(施工前估價，實報實銷)",
+          "min": null,
+          "max": null,
+          "period": "once"
+        },
+        "totalInvestment": {
+          "raw": "250萬",
+          "min": 2500000,
+          "max": 2500000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": {
+        "min": 15,
+        "max": null
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-393998",
+        "line": "https://line.me/ti/p/@dayungs_tea",
+        "email": null,
+        "formUrl": "https://www.dayungs.com/home/procedure/franchisee_form/"
+      },
+      "source": {
+        "url": "https://www.dayungs.com/home/procedure/",
+        "fetchedAt": "2026-12-11T07:29:57.217Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "macutea",
+      "name": "麻古茶坊",
+      "industry": "drink",
+      "company": {
+        "name": "麻古茶坊股份有限公司",
+        "taxId": "54213331"
+      },
+      "franchiseUrl": "https://www.macutea.com.tw/recruit.php",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "高雄市左營區文育路72號1樓",
+          "city": "高雄市",
+          "lat": 22.6735712,
+          "lng": 120.3148991
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": "https://www.macutea.com.tw/franchisee.php"
+      },
+      "source": {
+        "url": "https://www.macutea.com.tw/recruit.php",
+        "fetchedAt": "2026-12-11T07:30:10.519Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "clwfoods",
+      "name": "協力旺",
+      "industry": "fried",
+      "company": {
+        "name": "協力旺食品有限公司",
+        "taxId": "28329602"
+      },
+      "franchiseUrl": "https://clwfoods.com.tw/join.php",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市北區錦村里南京東路2段17號1樓",
+          "city": "臺中市",
+          "lat": 24.1521531,
+          "lng": 120.6977691
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "0",
+          "min": 0,
+          "max": 0,
+          "period": "once"
+        },
+        "royalty": {
+          "raw": "0",
+          "min": 0,
+          "max": 0,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "04-23601112",
+        "line": null,
+        "email": "lihsingchiang01@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://clwfoods.com.tw/join.php",
+        "fetchedAt": "2026-12-11T07:30:45.821Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "fatdfc",
+      "name": "胖老爹美式炸雞",
+      "industry": "fastFood",
+      "company": {
+        "name": "胖老爹炸雞有限公司",
+        "taxId": "42675890"
+      },
+      "franchiseUrl": "https://www.fatdfc.com/join",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市西屯區潮洋里環中路二段1508號1樓",
+          "city": "臺中市",
+          "lat": 24.1740955,
+          "lng": 120.633401
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": 400
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.fatdfc.com/join",
+        "fetchedAt": "2026-12-11T07:31:12.843Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "okmart",
+      "name": "OK mart",
+      "industry": "convenience",
+      "company": {
+        "name": "富達零售股份有限公司",
+        "taxId": "22853565"
+      },
+      "franchiseUrl": "https://www.okmart.com.tw/alliance_system",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市中山區民權東路3段4號地下一層之1",
+          "city": "臺北市",
+          "lat": 25.0620906,
+          "lng": 121.5385841
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.okmart.com.tw/alliance_system",
+        "fetchedAt": "2026-12-11T07:31:25.723Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "seven-eleven",
+      "name": "7-ELEVEN",
+      "industry": "convenience",
+      "company": {
+        "name": "統一超商股份有限公司",
+        "taxId": "22555003"
+      },
+      "franchiseUrl": "https://www.7-11.com.tw/fr/index.asp",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市松山區東興路8號8樓",
+          "city": "臺北市",
+          "lat": 25.0502264,
+          "lng": 121.5651572
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": {
+        "min": 40,
+        "max": null
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": "https://www.7-11.com.tw/fr/apply.asp"
+      },
+      "source": {
+        "url": "https://www.7-11.com.tw/fr/index.asp",
+        "fetchedAt": "2026-12-11T07:31:38.960Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "g100",
+      "name": "雞百分",
+      "industry": "eggCake",
+      "company": {
+        "name": "一百分股份有限公司",
+        "taxId": "91036739"
+      },
+      "franchiseUrl": "https://www.g100.com.tw/zh-tw/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市信義區基隆路1段111號1樓",
+          "city": "臺北市",
+          "lat": 25.0450109,
+          "lng": 121.5669842
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-87875825",
+        "line": "https://lin.ee/mgThq0N",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.g100.com.tw/zh-tw/franchise",
+        "fetchedAt": "2026-12-11T07:31:52.342Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "hongya",
+      "name": "弘爺漢堡",
+      "industry": "breakfast",
+      "company": {
+        "name": "弘爺國際企業股份有限公司",
+        "taxId": "97220043"
+      },
+      "franchiseUrl": "https://www.hongya88.com.tw/TW/Join/Join",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市烏日區溪埧里溪福路128巷50號2樓",
+          "city": "臺中市",
+          "lat": 24.0730829,
+          "lng": 120.648976
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-068-118",
+        "line": null,
+        "email": null,
+        "formUrl": "https://www.hongya88.com.tw/TW/Join/JoinUS"
+      },
+      "source": {
+        "url": "https://www.hongya88.com.tw/TW/Join/Join",
+        "fetchedAt": "2026-12-11T07:32:30.054Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "laya",
+      "name": "拉亞漢堡",
+      "industry": "breakfast",
+      "company": {
+        "name": "森邦股份有限公司",
+        "taxId": "28813605"
+      },
+      "franchiseUrl": "https://www.laya.com.tw/join/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "桃園市桃園區中德里國際路一段718號",
+          "city": "桃園市",
+          "lat": 24.978453,
+          "lng": 121.2897156
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-268-998",
+        "line": "https://lin.ee/BT7MaUP",
+        "email": "layaservice@sunspark-group.com",
+        "formUrl": "https://www.join.laya.com.tw/contact-us"
+      },
+      "source": {
+        "url": "https://www.laya.com.tw/join/",
+        "fetchedAt": "2026-12-11T07:32:47.157Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "macc",
+      "name": "早安美芝城",
+      "industry": "breakfast",
+      "company": {
+        "name": "美芝城實業股份有限公司",
+        "taxId": "86744304"
+      },
+      "franchiseUrl": "https://www.macc.com.tw/franchise_feature.php",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺南市南區彰南里新平路7-1號",
+          "city": "臺南市",
+          "lat": 22.9644454,
+          "lng": 120.1804616
+        }
+      ],
+      "fees": {
+        "fitout": {
+          "raw": "99.8萬元起",
+          "min": 998000,
+          "max": null,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800076077",
+        "line": "https://page.line.me/kwj2604e",
+        "email": null,
+        "formUrl": "https://www.macc.com.tw/franchise.php"
+      },
+      "source": {
+        "url": "https://www.macc.com.tw/franchise_feature.php",
+        "fetchedAt": "2026-12-11T07:33:02.122Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "qburger",
+      "name": "Q Burger",
+      "industry": "breakfast",
+      "company": {
+        "name": "饗樂餐飲實業股份有限公司",
+        "taxId": "54714095"
+      },
+      "franchiseUrl": "https://www.qburger.com.tw/page/franchise-info",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市三重區中興北街238號",
+          "city": "新北市",
+          "lat": 25.0609802,
+          "lng": 121.4689139
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-011-188",
+        "line": null,
+        "email": null,
+        "formUrl": "https://www.qburger.com.tw/contact/franchise"
+      },
+      "source": {
+        "url": "https://www.qburger.com.tw/page/franchise-info",
+        "fetchedAt": "2026-12-11T07:33:16.489Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "cama",
+      "name": "cama café",
+      "industry": "coffee",
+      "company": {
+        "name": "咖碼股份有限公司",
+        "taxId": "53353122"
+      },
+      "franchiseUrl": "https://www.camacafe.com/Franchise/6",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市大安區安和路1段27號18樓",
+          "city": "臺北市",
+          "lat": 25.0391415,
+          "lng": 121.5503916
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-068-566",
+        "line": "https://line.me/R/ti/p/@wtd0258v",
+        "email": "service@camacafe.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.camacafe.com/Franchise/6",
+        "fetchedAt": "2026-12-11T07:33:32.303Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "louisa",
+      "name": "路易莎咖啡",
+      "industry": "coffee",
+      "company": {
+        "name": "路易莎職人咖啡股份有限公司",
+        "taxId": "54857699"
+      },
+      "franchiseUrl": "https://www.louisacoffee.co/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市新莊區富貴路558號2樓",
+          "city": "新北市",
+          "lat": 25.0569731,
+          "lng": 121.4497764
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": "https://lin.ee/xXlOp1m",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.louisacoffee.co/franchise",
+        "fetchedAt": "2026-12-11T07:33:45.341Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "citywash",
+      "name": "city-wash",
+      "industry": "laundry",
+      "company": {
+        "name": "宏閩洗衣設備有限公司",
+        "taxId": "16485796"
+      },
+      "franchiseUrl": "https://www.city-wash.com/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市林口區東明一街101號(1樓)",
+          "city": "新北市",
+          "lat": 25.0708211,
+          "lng": 121.390719
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "免加盟金",
+          "min": 0,
+          "max": 0,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2609-8833",
+        "line": null,
+        "email": "lin.fs@asian168.com.tw",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.city-wash.com/",
+        "fetchedAt": "2026-12-11T07:33:59.611Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "mej",
+      "name": "美衣潔",
+      "industry": "laundry",
+      "company": {
+        "name": "合友安有限公司",
+        "taxId": "53832030"
+      },
+      "franchiseUrl": "https://mej.com.tw/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市北區建興里梅亭街233號1樓",
+          "city": "臺中市",
+          "lat": 24.1602147,
+          "lng": 120.6816443
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "免加盟金",
+          "min": 0,
+          "max": 0,
+          "period": "once"
+        },
+        "royalty": {
+          "raw": "免權利金",
+          "min": 0,
+          "max": 0,
+          "period": "monthly"
+        },
+        "fitout": {
+          "raw": "300 萬元",
+          "min": 3000000,
+          "max": 3000000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": "https://lin.ee/YLHr3jA",
+        "email": "2019mejmej@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://mej.com.tw/",
+        "fetchedAt": "2026-12-11T07:34:13.259Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "kebuke",
+      "name": "可不可熟成紅茶",
+      "industry": "drink",
+      "company": {
+        "name": "永醇誠股份有限公司",
+        "taxId": "54231252"
+      },
+      "franchiseUrl": "https://kebuke.com/franchise/domestic/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市北屯區文心路四段448號",
+          "city": "臺中市",
+          "lat": 24.1721963,
+          "lng": 120.6821583
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-000-961",
+        "line": "https://lin.ee/oRPIIcr",
+        "email": "info@kebuke.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://kebuke.com/franchise/domestic/",
+        "fetchedAt": "2026-12-11T07:34:36.931Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "teatop",
+      "name": "TEA TOP 第一味",
+      "industry": "drink",
+      "company": {
+        "name": "珍鼎記茶飲股份有限公司",
+        "taxId": "28962490"
+      },
+      "franchiseUrl": "https://www.teatop.com.tw/franchise/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市北屯區南興路929號",
+          "city": "臺中市",
+          "lat": 24.1764492,
+          "lng": 120.7038074
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-265568",
+        "line": null,
+        "email": null,
+        "formUrl": "https://www.teatop.com.tw/join/"
+      },
+      "source": {
+        "url": "https://www.teatop.com.tw/franchise/",
+        "fetchedAt": "2026-12-11T07:35:04.732Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "8yotea",
+      "name": "八曜和茶",
+      "industry": "drink",
+      "company": {
+        "name": "八曜國際有限公司",
+        "taxId": "59326881"
+      },
+      "franchiseUrl": "https://8yotea.com/affiliate-area/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "高雄市三民區自立一路72號2樓",
+          "city": "高雄市",
+          "lat": 22.6365002,
+          "lng": 120.2970859
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": {
+        "min": 15,
+        "max": null
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": "https://line.me/R/ti/p/@274xgrzj?oat__id=3390941",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://8yotea.com/affiliate-area/",
+        "fetchedAt": "2026-12-11T07:35:25.489Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "presotea",
+      "name": "鮮茶道",
+      "industry": "drink",
+      "company": {
+        "name": "鮮茶道股份有限公司",
+        "taxId": "28408922"
+      },
+      "franchiseUrl": "https://www.presotea.com/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市土城區復興街3號",
+          "city": "新北市",
+          "lat": 24.9678403,
+          "lng": 121.4262975
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-222-658",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.presotea.com/franchise",
+        "fetchedAt": "2026-12-11T07:35:39.884Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "tp-tea",
+      "name": "茶湯會 TP TEA",
+      "industry": "drink",
+      "company": {
+        "name": "茶湯會股份有限公司",
+        "taxId": "27817792"
+      },
+      "franchiseUrl": "https://tw.tp-tea.com/join/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市南屯區新生里龍富路三段565號2樓之1",
+          "city": "臺中市",
+          "lat": 24.1378038,
+          "lng": 120.625671
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": {
+        "min": 10,
+        "max": 15
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-800533",
+        "line": null,
+        "email": null,
+        "formUrl": "https://tw.tp-tea.com/join/form.php"
+      },
+      "source": {
+        "url": "https://tw.tp-tea.com/join/",
+        "fetchedAt": "2026-12-11T07:35:53.324Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "t4",
+      "name": "T4清茶達人",
+      "industry": "drink",
+      "company": {
+        "name": "晴天美食股份有限公司",
+        "taxId": "24216873"
+      },
+      "franchiseUrl": "https://www.t4.com.tw/franchising1.php",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市豐原區南陽里保康路131巷7號",
+          "city": "臺中市",
+          "lat": 24.2419093,
+          "lng": 120.7225397
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": "t4@t4.com.tw",
+        "formUrl": "https://www.t4.com.tw/contact2.php"
+      },
+      "source": {
+        "url": "https://www.t4.com.tw/franchising1.php",
+        "fetchedAt": "2026-12-11T07:36:06.482Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "twopac",
+      "name": "2派克雞排",
+      "industry": "fried",
+      "company": {
+        "name": "二派克食品有限公司",
+        "taxId": "24357660"
+      },
+      "franchiseUrl": "https://www.twopac.com.tw/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市三重區雙園街1巷11號",
+          "city": "新北市",
+          "lat": 25.0680317,
+          "lng": 121.4966732
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": "https://line.me/ti/p/~pac923",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.twopac.com.tw/franchise",
+        "fetchedAt": "2026-12-11T07:36:30.170Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "tengzhi",
+      "name": "騰之雞排",
+      "industry": "fried",
+      "company": {
+        "name": "騰之有限公司",
+        "taxId": "93376396"
+      },
+      "franchiseUrl": "https://tengzhi.tw/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "高雄市左營區高鐵路682號1樓",
+          "city": "高雄市",
+          "lat": 22.6905805,
+          "lng": 120.312812
+        }
+      ],
+      "fees": {
+        "deposit": {
+          "raw": "免保證金",
+          "min": 0,
+          "max": 0,
+          "period": "once"
+        },
+        "royalty": {
+          "raw": "免權利金",
+          "min": 0,
+          "max": 0,
+          "period": "monthly"
+        },
+        "totalInvestment": {
+          "raw": "NT$ 1,150,000起",
+          "min": 1150000,
+          "max": null,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": "https://line.me/ti/p/YGEXd8mbEk",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://tengzhi.tw/",
+        "fetchedAt": "2026-12-11T07:37:00.985Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "sinlisiang",
+      "name": "國哥炸雞雞排",
+      "industry": "fried",
+      "company": {
+        "name": "鑫立祥食品有限公司",
+        "taxId": "54553204"
+      },
+      "franchiseUrl": "https://www.sinlisiang.com.tw/franchise.htm",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺南市新市區中正路22號2樓",
+          "city": "臺南市",
+          "lat": 23.0702894,
+          "lng": 120.292814
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "06-2039131",
+        "line": "https://line.me/R/ti/p/@693mhxys?from=page&accountId=693mhxys",
+        "email": "b9046373@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.sinlisiang.com.tw/franchise.htm",
+        "fetchedAt": "2026-12-11T07:37:13.530Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "cheogajip",
+      "name": "起家雞 Cheogajip",
+      "industry": "fried",
+      "company": {
+        "name": "好味食飲股份有限公司",
+        "taxId": "42655058"
+      },
+      "franchiseUrl": "https://www.cheogajip.com.tw/franchisee/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市中山區南京東路2段6號11樓",
+          "city": "臺北市",
+          "lat": 25.05177,
+          "lng": 121.528426
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": "https://line.me/R/ti/p/%40mcs9708u",
+        "email": null,
+        "formUrl": "https://www.cheogajip.com.tw/franchisee/form/"
+      },
+      "source": {
+        "url": "https://www.cheogajip.com.tw/franchisee/",
+        "fetchedAt": "2026-12-11T07:37:26.616Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "dicos",
+      "name": "德克士 Dicos",
+      "industry": "fastFood",
+      "company": {
+        "name": "台灣頂巧餐飲事業股份有限公司",
+        "taxId": "54165767"
+      },
+      "franchiseUrl": "https://www.dicos.com.tw/autopage/3/apply-dicos-franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市中正區重慶南路1段100號4樓",
+          "city": "臺北市",
+          "lat": 25.042544,
+          "lng": 121.5130332
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.dicos.com.tw/autopage/3/apply-dicos-franchise",
+        "fetchedAt": "2026-12-11T07:37:52.755Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "tkkinc",
+      "name": "頂呱呱",
+      "industry": "fastFood",
+      "company": {
+        "name": "頂呱呱國際股份有限公司",
+        "taxId": "22368753"
+      },
+      "franchiseUrl": "https://www.tkkinc.com.tw/QA.html",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市大安區仁愛路4段337號15樓",
+          "city": "臺北市",
+          "lat": 25.0381253,
+          "lng": 121.5538129
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": "store888@tkkinc.com.tw",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.tkkinc.com.tw/QA.html",
+        "fetchedAt": "2026-12-11T07:38:07.489Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "hambdas",
+      "name": "漢堡大師",
+      "industry": "fastFood",
+      "company": {
+        "name": "金斗雲企業有限公司",
+        "taxId": "25188500"
+      },
+      "franchiseUrl": "https://www.hambdas.com/%E6%97%A9%E9%A4%90%E5%BA%97%E5%8A%A0%E7%9B%9F/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市北屯區軍榮街2號11樓之5",
+          "city": "臺中市",
+          "lat": 24.1814914,
+          "lng": 120.71921
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "新台幣 0 元",
+          "min": 0,
+          "max": 0,
+          "period": "once"
+        },
+        "deposit": {
+          "raw": "新台幣 0 元",
+          "min": 0,
+          "max": 0,
+          "period": "once"
+        },
+        "royalty": {
+          "raw": "免權利金",
+          "min": 0,
+          "max": 0,
+          "period": "monthly"
+        },
+        "totalInvestment": {
+          "raw": "39.9 萬元",
+          "min": 399000,
+          "max": 399000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": "hambdas@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.hambdas.com/%E6%97%A9%E9%A4%90%E5%BA%97%E5%8A%A0%E7%9B%9F/",
+        "fetchedAt": "2026-12-11T07:38:21.821Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "simplemartretail",
+      "name": "美廉社",
+      "industry": "convenience",
+      "company": {
+        "name": "三商家購股份有限公司",
+        "taxId": "54164937"
+      },
+      "franchiseUrl": "https://www.simplemartretail.com/%e9%80%a3%e9%8e%96%e5%8a%a0%e7%9b%9f/%e5%8a%a0%e7%9b%9f%e5%84%aa%e5%8b%a2/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市中山區民權東路3段4號地下一層",
+          "city": "臺北市",
+          "lat": 25.0620906,
+          "lng": 121.5385841
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2792-0501",
+        "line": null,
+        "email": null,
+        "formUrl": "https://www.simplemartretail.com/%e9%80%a3%e9%8e%96%e5%8a%a0%e7%9b%9f/%e5%8a%a0%e7%9b%9f%e7%94%b3%e8%ab%8b/"
+      },
+      "source": {
+        "url": "https://www.simplemartretail.com/%e9%80%a3%e9%8e%96%e5%8a%a0%e7%9b%9f/%e5%8a%a0%e7%9b%9f%e5%84%aa%e5%8b%a2/",
+        "fetchedAt": "2026-12-11T07:38:37.875Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "cityburger",
+      "name": "城市漢堡",
+      "industry": "breakfast",
+      "company": {
+        "name": "屹澧股份有限公司",
+        "taxId": "54938525"
+      },
+      "franchiseUrl": "https://cityburger.com.tw/join",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "桃園市蘆竹區內厝里油管路一段696號",
+          "city": "桃園市",
+          "lat": 25.0726081,
+          "lng": 121.2835376
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-872-642",
+        "line": null,
+        "email": null,
+        "formUrl": "https://cityburger.com.tw/join_form.html"
+      },
+      "source": {
+        "url": "https://cityburger.com.tw/join",
+        "fetchedAt": "2026-12-11T07:39:11.817Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "morningchicken",
+      "name": "早安公雞",
+      "industry": "breakfast",
+      "company": {
+        "name": "清吉堂餐飲有限公司",
+        "taxId": "60379180"
+      },
+      "franchiseUrl": "https://www.morningchicken.com.tw/franchise/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市東區建智街106號1樓",
+          "city": "臺中市",
+          "lat": 24.1268305,
+          "lng": 120.692172
+        }
+      ],
+      "fees": {
+        "totalInvestment": {
+          "raw": "新台幣 100 萬元以上",
+          "min": 1000000,
+          "max": null,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": {
+        "min": 15,
+        "max": null
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-200-501",
+        "line": null,
+        "email": "mcck7k7@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.morningchicken.com.tw/franchise/",
+        "fetchedAt": "2026-12-11T07:39:24.573Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "apple203",
+      "name": "蘋果203早午餐",
+      "industry": "breakfast",
+      "company": {
+        "name": "輝久股份有限公司",
+        "taxId": "54363176"
+      },
+      "franchiseUrl": "https://apple203.com.tw/store",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市中正區惠安街15號1樓",
+          "city": "臺北市",
+          "lat": 25.0297047,
+          "lng": 121.5065799
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2333-1203",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://apple203.com.tw/store",
+        "fetchedAt": "2026-12-11T07:39:50.355Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "laoo-coffee",
+      "name": "老窩咖啡",
+      "industry": "coffee",
+      "company": {
+        "name": "老窩咖啡股份有限公司",
+        "taxId": "42766505"
+      },
+      "franchiseUrl": "https://laoo-coffee.com.tw/franchise/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "桃園市龜山區南上路384號(1樓)",
+          "city": "桃園市",
+          "lat": 25.0453159,
+          "lng": 121.3040469
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "03-3221161",
+        "line": null,
+        "email": "laoo.coffee@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://laoo-coffee.com.tw/franchise/",
+        "fetchedAt": "2026-12-11T07:40:03.593Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "komeda",
+      "name": "客美多咖啡",
+      "industry": "coffee",
+      "company": {
+        "name": "台灣客美多股份有限公司",
+        "taxId": "50895094"
+      },
+      "franchiseUrl": "https://komeda.com.tw/join_us",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市中山區復興北路48號9樓",
+          "city": "臺北市",
+          "lat": 25.049641,
+          "lng": 121.5437102
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": "https://komeda.com.tw/join_us/joiningshops"
+      },
+      "source": {
+        "url": "https://komeda.com.tw/join_us",
+        "fetchedAt": "2026-12-11T07:40:15.973Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "barista",
+      "name": "西雅圖極品咖啡",
+      "industry": "coffee",
+      "company": {
+        "name": "台灣西雅圖極品咖啡股份有限公司",
+        "taxId": "97433067"
+      },
+      "franchiseUrl": "https://www.barista.com.tw/Home/Join",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市內湖區環山路1段28巷11號",
+          "city": "臺北市",
+          "lat": 25.0845003,
+          "lng": 121.565556
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "新台幣30~100萬",
+          "min": 300000,
+          "max": 1000000,
+          "period": "once"
+        },
+        "deposit": {
+          "raw": "新台幣30~100萬",
+          "min": 300000,
+          "max": 1000000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-8751-2008",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.barista.com.tw/Home/Join",
+        "fetchedAt": "2026-12-11T07:40:29.087Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "yglohas",
+      "name": "揚格樂活",
+      "industry": "laundry",
+      "company": {
+        "name": "揚格樂活有限公司",
+        "taxId": "91034417"
+      },
+      "franchiseUrl": "https://yglohas.com.tw/affiliate/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市汐止區東勢街201巷163弄2號",
+          "city": "新北市",
+          "lat": 25.0413137,
+          "lng": 121.6339634
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": {
+        "min": 15,
+        "max": 20
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2660-2520",
+        "line": "https://line.me/R/ti/p/%40892nixeu",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://yglohas.com.tw/affiliate/",
+        "fetchedAt": "2026-12-11T07:41:03.427Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "eje",
+      "name": "衣潔",
+      "industry": "laundry",
+      "company": {
+        "name": "衣潔有限公司",
+        "taxId": "28579278"
+      },
+      "franchiseUrl": "https://www.eje.com.tw/join.html",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市三重區集成路11號",
+          "city": "新北市",
+          "lat": 25.0519829,
+          "lng": 121.4887352
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2278-9663",
+        "line": null,
+        "email": "ejelaundry@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.eje.com.tw/join.html",
+        "fetchedAt": "2026-12-11T07:41:19.673Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "3good",
+      "name": "三顧茅廬",
+      "industry": "braised",
+      "company": {
+        "name": "紅廚國際有限公司",
+        "taxId": "28957877"
+      },
+      "franchiseUrl": "https://www.3good.org.tw/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市三重區重新路5段609巷4號9樓",
+          "city": "新北市",
+          "lat": 25.0453032,
+          "lng": 121.4697083
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2995-0651",
+        "line": "https://line.me/R/ti/p/@826alglb",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.3good.org.tw/franchise",
+        "fetchedAt": "2026-12-11T07:41:43.123Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "ciaowin",
+      "name": "潮味決",
+      "industry": "braised",
+      "company": {
+        "name": "潮藝國際股份有限公司",
+        "taxId": "66510406"
+      },
+      "franchiseUrl": "https://www.ciaowin.com/about2/17",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市三重區重新路5段609巷10號6樓之1",
+          "city": "新北市",
+          "lat": 25.0447662,
+          "lng": 121.4673912
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2999-3118",
+        "line": "https://line.me/R/ti/p/@xgw7034u",
+        "email": null,
+        "formUrl": "https://www.ciaowin.com/about2/14#sign-form"
+      },
+      "source": {
+        "url": "https://www.ciaowin.com/about2/17",
+        "fetchedAt": "2026-12-11T07:41:55.525Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "shihshennew",
+      "name": "食神滷味",
+      "industry": "braised",
+      "company": {
+        "name": "大瀛冠有限公司",
+        "taxId": "54099697"
+      },
+      "franchiseUrl": "https://www.shihshennew.com.tw/join.php",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "彰化縣員林市萬年里員水路二段465巷31號1樓",
+          "city": "彰化縣",
+          "lat": 23.9546638,
+          "lng": 120.5884456
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": "https://line.me/R/ti/p/%40zpg3866p",
+        "email": "dayingguan@shihshennew.com.tw",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.shihshennew.com.tw/join.php",
+        "fetchedAt": "2026-12-11T07:42:51.524Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "yangguo",
+      "name": "養鍋石頭涮涮鍋",
+      "industry": "hotpot",
+      "company": {
+        "name": "美客餐飲有限公司",
+        "taxId": "60282860"
+      },
+      "franchiseUrl": "https://www.yangguo.com.tw/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市北屯區崇德十路二段468號",
+          "city": "臺中市",
+          "lat": 24.1964475,
+          "lng": 120.6763659
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "04-22990351",
+        "line": "https://page.line.me/yangguo6028",
+        "email": "yangguo6028@gmail.com",
+        "formUrl": "https://www.yangguo.com.tw/franchise/form"
+      },
+      "source": {
+        "url": "https://www.yangguo.com.tw/franchise",
+        "fetchedAt": "2026-12-11T07:43:25.462Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "myhotpot",
+      "name": "売鍋",
+      "industry": "hotpot",
+      "company": {
+        "name": "天地國際股份有限公司",
+        "taxId": "90570516"
+      },
+      "franchiseUrl": "https://www.myhotpot.com.tw/%e5%8a%a0%e7%9b%9f%e5%89%b5%e6%a5%ad/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市中和區中正路963號10樓",
+          "city": "新北市",
+          "lat": 25.0072077,
+          "lng": 121.4831389
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.myhotpot.com.tw/%e5%8a%a0%e7%9b%9f%e5%89%b5%e6%a5%ad/",
+        "fetchedAt": "2026-12-11T07:43:49.101Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "8funyay",
+      "name": "八方悅鍋物",
+      "industry": "hotpot",
+      "company": {
+        "name": "八方悅餐飲事業有限公司",
+        "taxId": null
+      },
+      "franchiseUrl": "https://8funyay.com/join-us/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "台北市內湖區民權東路六段262號8樓",
+          "city": "臺北市",
+          "lat": 25.0716417,
+          "lng": 121.6047565
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-26305875",
+        "line": null,
+        "email": "a0954072626@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://8funyay.com/join-us/",
+        "fetchedAt": "2026-12-11T07:44:11.807Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "giraffe",
+      "name": "長頸鹿美語",
+      "industry": "education",
+      "company": {
+        "name": "長頸鹿文化事業股份有限公司",
+        "taxId": "86323471"
+      },
+      "franchiseUrl": "https://giraffe.com.tw/franchise/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市中正區忠孝東路1段9號11樓",
+          "city": "臺北市",
+          "lat": 25.0449149,
+          "lng": 121.5236574
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": {
+        "min": 50,
+        "max": null
+      },
+      "briefings": [
+        {
+          "date": "2026-12-24",
+          "place": "台北市中正區忠孝東路一段9號11F",
+          "url": null
+        },
+        {
+          "date": "2026-12-17",
+          "place": "桃園市桃園區三民路三段284號13F",
+          "url": null
+        },
+        {
+          "date": "2026-11-24",
+          "place": "台中市北屯區文心路四段81號14F之1",
+          "url": null
+        },
+        {
+          "date": "2026-12-16",
+          "place": "台南市永康區中華路1-129號19F",
+          "url": null
+        }
+      ],
+      "contacts": {
+        "phone": "02-5582-5168",
+        "line": "https://lin.ee/vwOsjzU",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://giraffe.com.tw/franchise/",
+        "fetchedAt": "2026-12-11T07:44:45.396Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "curves",
+      "name": "Curves可爾姿",
+      "industry": "fitness",
+      "company": {
+        "name": "韻智股份有限公司",
+        "taxId": "66481177"
+      },
+      "franchiseUrl": "https://www.curves.com.tw/join",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市永和區永和路2段57號8樓",
+          "city": "新北市",
+          "lat": 25.0109804,
+          "lng": 121.5146143
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-070-887",
+        "line": "https://line.me/R/ti/p/@879anewg",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.curves.com.tw/join",
+        "fetchedAt": "2026-12-11T07:45:09.564Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "morewarm",
+      "name": "莫忘鯛魚燒",
+      "industry": "eggCake",
+      "company": {
+        "name": "漢欣有限公司",
+        "taxId": "83583712"
+      },
+      "franchiseUrl": "https://www.morewarm.com.tw/service/4",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "彰化縣花壇鄉南口村花壇街397號",
+          "city": "彰化縣",
+          "lat": 24.0289027,
+          "lng": 120.5376099
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": "https://lin.ee/VSuvo2D",
+        "email": "morewarm.service@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.morewarm.com.tw/service/4",
+        "fetchedAt": "2026-12-11T07:45:34.548Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "fishcroissant",
+      "name": "尋蜜可頌鯛",
+      "industry": "eggCake",
+      "company": {
+        "name": "富宣餐飲開發有限公司",
+        "taxId": "82995526"
+      },
+      "franchiseUrl": "https://www.fishcroissant.com/paper/other_page.php?id=2038",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新竹縣竹北市斗崙里縣政二路93號",
+          "city": "新竹縣",
+          "lat": 24.8240746,
+          "lng": 121.0144908
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "10萬",
+          "min": 100000,
+          "max": 100000,
+          "period": "once"
+        },
+        "deposit": {
+          "raw": "5萬",
+          "min": 50000,
+          "max": 50000,
+          "period": "once"
+        },
+        "totalInvestment": {
+          "raw": "39～79 萬元",
+          "min": 390000,
+          "max": 790000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "03-5331781",
+        "line": "https://line.me/ti/p/~@fish-croissant",
+        "email": "hsiang.sung99@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.fishcroissant.com/paper/other_page.php?id=2038",
+        "fetchedAt": "2026-12-11T07:45:48.004Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "canthelp",
+      "name": "CAN'T HELP(元沏國際)",
+      "industry": "eggCake",
+      "company": {
+        "name": "元沏國際股份有限公司",
+        "taxId": "83586083"
+      },
+      "franchiseUrl": "https://www.canthelp.com.tw/franchise/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市西區公德里精誠路237號1樓",
+          "city": "臺中市",
+          "lat": 24.1470843,
+          "lng": 120.6552517
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "04-23100680",
+        "line": "https://page.line.me/canthelp.tw",
+        "email": "canthelp.tw@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.canthelp.com.tw/franchise/",
+        "fetchedAt": "2026-12-11T08:10:58.420Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "chaorui",
+      "name": "超瑞機器(快洗可得、泡泡先生)",
+      "industry": "laundry",
+      "company": {
+        "name": "超瑞機器工程股份有限公司",
+        "taxId": "21266595"
+      },
+      "franchiseUrl": "https://www.chaorui.com.tw/join.html",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市三重區興德路111之7號12樓",
+          "city": "新北市",
+          "lat": 25.0536319,
+          "lng": 121.4742699
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "免加盟金",
+          "min": 0,
+          "max": 0,
+          "period": "once"
+        },
+        "royalty": {
+          "raw": "免權利金",
+          "min": 0,
+          "max": 0,
+          "period": "monthly"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2278-9660",
+        "line": null,
+        "email": "sme258@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.chaorui.com.tw/join.html",
+        "fetchedAt": "2026-12-11T07:46:54.504Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "wu-tau",
+      "name": "悟饕池上飯包",
+      "industry": "bento",
+      "company": {
+        "name": "集山實業股份有限公司",
+        "taxId": "22004085"
+      },
+      "franchiseUrl": "https://www.wu-tau.com/join_features.php",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "宜蘭縣五結鄉成興村五濱路1段18號",
+          "city": "宜蘭縣",
+          "lat": 24.6571477,
+          "lng": 121.8303234
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "03-990-3366",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.wu-tau.com/join_features.php",
+        "fetchedAt": "2026-12-11T07:47:09.793Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "ohoh-yes",
+      "name": "大呼過癮",
+      "industry": "hotpot",
+      "company": {
+        "name": "大呼過癮有限公司",
+        "taxId": "80575554"
+      },
+      "franchiseUrl": "https://www.ohoh-yes.com.tw/zh-tw/join",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市大里區中興路一段2巷25弄5號",
+          "city": "臺中市",
+          "lat": 24.0902271,
+          "lng": 120.6935968
+        }
+      ],
+      "fees": {
+        "totalInvestment": {
+          "raw": "180萬",
+          "min": 1800000,
+          "max": 1800000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "04-2495-4183",
+        "line": null,
+        "email": "hn85472787@yahoo.com.tw",
+        "formUrl": "https://www.ohoh-yes.com.tw/zh-tw/join/form"
+      },
+      "source": {
+        "url": "https://www.ohoh-yes.com.tw/zh-tw/join",
+        "fetchedAt": "2026-12-11T07:47:23.710Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "oldgod",
+      "name": "老先覺麻辣窯燒鍋",
+      "industry": "hotpot",
+      "company": {
+        "name": "留鮮覺國際股份有限公司",
+        "taxId": "29151110"
+      },
+      "franchiseUrl": "https://www.oldgod.com.tw/about2/4",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市三重區重新路5段609巷10號6樓之1",
+          "city": "新北市",
+          "lat": 25.0447662,
+          "lng": 121.4673912
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2999-1008",
+        "line": "https://line.me/R/ti/p/%40txi5566q",
+        "email": null,
+        "formUrl": "https://www.oldgod.com.tw/about2/11"
+      },
+      "source": {
+        "url": "https://www.oldgod.com.tw/about2/4",
+        "fetchedAt": "2026-12-11T07:47:35.221Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "je",
+      "name": "佳音英語",
+      "industry": "education",
+      "company": {
+        "name": "佳音事業股份有限公司",
+        "taxId": "97456687"
+      },
+      "franchiseUrl": "https://je.joy.com.tw/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市大安區信義路4段306號15樓",
+          "city": "臺北市",
+          "lat": 25.032942,
+          "lng": 121.5548505
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": {
+        "min": 70,
+        "max": null
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-000-091",
+        "line": "https://lin.ee/sUs4FNW",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://je.joy.com.tw/franchise",
+        "fetchedAt": "2026-12-11T07:48:13.066Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "kumon-km",
+      "name": "公文式",
+      "industry": "education",
+      "company": {
+        "name": "孔孟文化事業有限公司",
+        "taxId": "52404664"
+      },
+      "franchiseUrl": "https://www.kumon-km.com.tw/franchise/join/join.jsp",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市中山區民權西路48號11樓",
+          "city": "臺北市",
+          "lat": 25.0626279,
+          "lng": 121.5207075
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-738-899",
+        "line": null,
+        "email": "service@kumon-km.com.tw",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.kumon-km.com.tw/franchise/join/join.jsp",
+        "fetchedAt": "2026-12-11T07:48:25.353Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "yamahamusic",
+      "name": "山葉音樂教室",
+      "industry": "education",
+      "company": {
+        "name": "台灣山葉音樂股份有限公司",
+        "taxId": "97170000"
+      },
+      "franchiseUrl": "https://www.yamahamusic.tw/yms/music-lesson/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市板橋區遠東路3號2樓",
+          "city": "新北市",
+          "lat": 25.0003927,
+          "lng": 121.4554292
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": {
+        "min": 40,
+        "max": null
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "0809-091-366",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.yamahamusic.tw/yms/music-lesson/franchise",
+        "fetchedAt": "2026-12-11T07:48:38.258Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "jourdeness",
+      "name": "佐登妮絲",
+      "industry": "beauty",
+      "company": {
+        "name": "佐登妮絲國際股份有限公司",
+        "taxId": "89826011"
+      },
+      "franchiseUrl": "https://www.jourdeness.com.tw/tw/news/content/join-jourdeness",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市北區賴旺里中清路一段812號、816號",
+          "city": "臺中市",
+          "lat": 24.171809,
+          "lng": 120.6720415
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "04-2292-2999",
+        "line": "https://lin.ee/XpEBW7L",
+        "email": "liuwanzhen@jourdeness.com.tw",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.jourdeness.com.tw/tw/news/content/join-jourdeness",
+        "fetchedAt": "2026-12-11T07:48:51.661Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "comebuy2002",
+      "name": "COMEBUY",
+      "industry": "drink",
+      "company": {
+        "name": "長沂國際實業股份有限公司",
+        "taxId": "24483673"
+      },
+      "franchiseUrl": "https://www.comebuy2002.com.tw/join/Franchising_Now/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市中正區博愛路53號5樓",
+          "city": "臺北市",
+          "lat": 25.0444998,
+          "lng": 121.5115756
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-580-668",
+        "line": "https://line.me/ti/p/hYyLahMCNa",
+        "email": "eservice@comebuy2002.com.tw",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.comebuy2002.com.tw/join/Franchising_Now/",
+        "fetchedAt": "2026-12-11T07:49:14.895Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "shangyulin",
+      "name": "上宇林",
+      "industry": "drink",
+      "company": {
+        "name": "上宇林有限公司",
+        "taxId": "64815939"
+      },
+      "franchiseUrl": "https://www.shangyulin.com.tw/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺南市新市區新和里仁愛街215號2樓",
+          "city": "臺南市",
+          "lat": 23.0756831,
+          "lng": 120.2933359
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800898171",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.shangyulin.com.tw/franchise",
+        "fetchedAt": "2026-12-11T07:49:27.093Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "kungfutea",
+      "name": "功夫茶",
+      "industry": "drink",
+      "company": {
+        "name": "紅茗國際有限公司",
+        "taxId": "24424513"
+      },
+      "franchiseUrl": "https://www.kungfutea.com.tw/franchise/franchise-flow__1/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市北屯區同榮里崇德十路二段488號2樓",
+          "city": "臺中市",
+          "lat": 24.1979826,
+          "lng": 120.6761455
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "04-2350-1166",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.kungfutea.com.tw/franchise/franchise-flow__1/",
+        "fetchedAt": "2026-12-11T07:49:39.899Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "teashop168",
+      "name": "喫茶小舖",
+      "industry": "drink",
+      "company": {
+        "name": "方圓國際事業股份有限公司",
+        "taxId": "42676096"
+      },
+      "franchiseUrl": "https://www.teashop168.com.tw/affiliate/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市西屯區西屯路二段10之3號2樓",
+          "city": "臺中市",
+          "lat": 24.1675001,
+          "lng": 120.6499044
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "04-2206-5533",
+        "line": "https://line.me/ti/p/%40xat.0000141033.grz",
+        "email": null,
+        "formUrl": "https://www.teashop168.com.tw/affiliate/form.php"
+      },
+      "source": {
+        "url": "https://www.teashop168.com.tw/affiliate/",
+        "fetchedAt": "2026-12-11T07:49:53.010Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "hechaloutea",
+      "name": "鶴茶樓",
+      "industry": "drink",
+      "company": {
+        "name": "鶴茶樓本部股份有限公司",
+        "taxId": "60619707"
+      },
+      "franchiseUrl": "https://hechaloutea.com.tw/franchisee/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市大安區大安路1段21號1樓",
+          "city": "臺北市",
+          "lat": 25.0443648,
+          "lng": 121.5463412
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": "https://lin.ee/qANEO3b",
+        "email": "hechaloutea@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://hechaloutea.com.tw/franchisee/",
+        "fetchedAt": "2026-12-11T07:50:20.237Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "brianblacktea",
+      "name": "布萊恩紅茶",
+      "industry": "drink",
+      "company": {
+        "name": "布萊恩紅茶有限公司",
+        "taxId": "54576369"
+      },
+      "franchiseUrl": "https://www.brianblacktea.com.tw/profile4-tchinese.html",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺南市中西區中正里正興街62之2號",
+          "city": "臺南市",
+          "lat": 22.9948604,
+          "lng": 120.1950202
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": "brianblacktea244@gmail.com",
+        "formUrl": "https://www.brianblacktea.com.tw/contact-tchinese.html"
+      },
+      "source": {
+        "url": "https://www.brianblacktea.com.tw/profile4-tchinese.html",
+        "fetchedAt": "2026-12-11T07:50:53.631Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "liketeashop",
+      "name": "老賴茶棧",
+      "industry": "drink",
+      "company": {
+        "name": "老賴國際有限公司",
+        "taxId": "82894169"
+      },
+      "franchiseUrl": "https://www.liketeashop.com/tw/join-us",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市北屯區松茂里遼寧路二段61號1樓",
+          "city": "臺中市",
+          "lat": 24.1850113,
+          "lng": 120.6961968
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "04-2422-6600",
+        "line": null,
+        "email": "liketeashop.service@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.liketeashop.com/tw/join-us",
+        "fetchedAt": "2026-12-11T07:51:17.081Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "chanung",
+      "name": "水巷茶弄",
+      "industry": "drink",
+      "company": {
+        "name": "水巷茶弄餐飲事業有限公司",
+        "taxId": "28599990"
+      },
+      "franchiseUrl": "https://www.chanung.com.tw/service",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "高雄市大社區旗楠路82號",
+          "city": "高雄市",
+          "lat": 22.7473823,
+          "lng": 120.3463648
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "07-3544735",
+        "line": null,
+        "email": "service@chanung.com.tw",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.chanung.com.tw/service",
+        "fetchedAt": "2026-12-11T07:51:30.596Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "onezotea",
+      "name": "丸作食茶",
+      "industry": "drink",
+      "company": {
+        "name": "宥泓食品有限公司",
+        "taxId": "24679466"
+      },
+      "franchiseUrl": "https://www.onezotea.com/franchise.html",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺南市永康區甲頂里小北路38號1樓",
+          "city": "臺南市",
+          "lat": 23.0209476,
+          "lng": 120.2154345
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": "playbobatea@gmail.com",
+        "formUrl": "https://www.onezotea.com/franchise/contact-us.html"
+      },
+      "source": {
+        "url": "https://www.onezotea.com/franchise.html",
+        "fetchedAt": "2026-12-11T07:51:47.902Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "taiwan7tea",
+      "name": "七盞茶",
+      "industry": "drink",
+      "company": {
+        "name": "七盞茶股份有限公司",
+        "taxId": "50840541"
+      },
+      "franchiseUrl": "https://www.taiwan7tea.com.tw/eforms.php?lang=tw&tb=1",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市三重區光復路1段85號8樓",
+          "city": "新北市",
+          "lat": 25.050478,
+          "lng": 121.472466
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-8511-2008",
+        "line": "https://page.line.me/seo6929j?openQrModal=true",
+        "email": "taiwan.seventea@gmail.com",
+        "formUrl": "https://www.taiwan7tea.com.tw/eforms.php?lang=tw&tb=1"
+      },
+      "source": {
+        "url": "https://www.taiwan7tea.com.tw/eforms.php?lang=tw&tb=1",
+        "fetchedAt": "2026-12-11T07:52:12.832Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "ikiwi-tea",
+      "name": "ikiwi趣味果飲",
+      "industry": "drink",
+      "company": {
+        "name": "凱禾騰國際股份有限公司",
+        "taxId": "53841919"
+      },
+      "franchiseUrl": "https://www.ikiwi-tea.com/join.php",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "桃園市桃園區陽明二街31號",
+          "city": "桃園市",
+          "lat": 24.978488,
+          "lng": 121.3085702
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": "https://www.ikiwi-tea.com/contact2.php"
+      },
+      "source": {
+        "url": "https://www.ikiwi-tea.com/join.php",
+        "fetchedAt": "2026-12-11T07:52:37.304Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "all-red",
+      "name": "全紅古早味紅茶",
+      "industry": "drink",
+      "company": {
+        "name": "全紅餐飲有限公司",
+        "taxId": "53256917"
+      },
+      "franchiseUrl": "https://www.all-red.com.tw/%E5%8A%A0%E7%9B%9F%E5%B0%88%E5%8D%80/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "高雄市岡山區柳橋西路一段23號1樓",
+          "city": "高雄市",
+          "lat": 22.7898609,
+          "lng": 120.2828286
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.all-red.com.tw/%E5%8A%A0%E7%9B%9F%E5%B0%88%E5%8D%80/",
+        "fetchedAt": "2026-12-11T07:53:02.450Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "georgpeck",
+      "name": "喬治派克",
+      "industry": "drink",
+      "company": {
+        "name": "墨力國際股份有限公司",
+        "taxId": "54591495"
+      },
+      "franchiseUrl": "https://www.georgpeck.com/Info/201.html?k=2&l1=1207",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市西屯區市政北二路282號9樓之7",
+          "city": "臺中市",
+          "lat": 24.1640512,
+          "lng": 120.6367611
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-006-118",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.georgpeck.com/Info/201.html?k=2&l1=1207",
+        "fetchedAt": "2026-12-11T07:53:15.287Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "truewin2018",
+      "name": "TrueWin初韻",
+      "industry": "drink",
+      "company": {
+        "name": "昱恩國際餐飲股份有限公司",
+        "taxId": "42946675"
+      },
+      "franchiseUrl": "https://truewin2018.com.tw/join",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "基隆市仁愛區愛四路80號",
+          "city": "基隆市",
+          "lat": 25.1296518,
+          "lng": 121.7446164
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-24270662",
+        "line": "https://liff.line.me/1645278921-kWRPP32q/?accountId=truewin",
+        "email": "truewin1983@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://truewin2018.com.tw/join",
+        "fetchedAt": "2026-12-11T07:53:29.485Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "redorange-fire",
+      "name": "火岩堂炙燒雞排",
+      "industry": "fried",
+      "company": {
+        "name": "酷橘子有限公司",
+        "taxId": "52551270"
+      },
+      "franchiseUrl": "https://www.redorange.com.tw/fire/join/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市松山區塔悠路303號",
+          "city": "臺北市",
+          "lat": 25.0608607,
+          "lng": 121.5690347
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "0加盟金",
+          "min": 0,
+          "max": 0,
+          "period": "once"
+        },
+        "royalty": {
+          "raw": "0權利金",
+          "min": 0,
+          "max": 0,
+          "period": "monthly"
+        },
+        "fitout": {
+          "raw": "36萬開店全設備",
+          "min": 360000,
+          "max": 360000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-383-868",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.redorange.com.tw/fire/join/",
+        "fetchedAt": "2026-12-11T07:54:17.129Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "cpfc2001",
+      "name": "昌平炸雞",
+      "industry": "fried",
+      "company": {
+        "name": "昌平炸雞有限公司",
+        "taxId": "60263646"
+      },
+      "franchiseUrl": "https://cpfc2001.com/join-franchise.html",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市北屯區一新一街30巷15號",
+          "city": "臺中市",
+          "lat": 24.1748368,
+          "lng": 120.7134886
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "權利金與加盟金18萬9千(含稅)",
+          "min": 189000,
+          "max": 189000,
+          "period": "once"
+        },
+        "deposit": {
+          "raw": "10萬",
+          "min": 100000,
+          "max": 100000,
+          "period": "once"
+        },
+        "fitout": {
+          "raw": "30萬",
+          "min": 300000,
+          "max": 300000,
+          "period": "once"
+        },
+        "totalInvestment": {
+          "raw": "約為83~88萬",
+          "min": 830000,
+          "max": 880000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://cpfc2001.com/join-franchise.html",
+        "fetchedAt": "2026-12-11T07:54:41.061Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "redorange-brunch",
+      "name": "紅橘子精緻早午餐",
+      "industry": "breakfast",
+      "company": {
+        "name": "酷橘子有限公司",
+        "taxId": "52551270"
+      },
+      "franchiseUrl": "https://www.redorange.com.tw/redorange/join/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市松山區塔悠路303號",
+          "city": "臺北市",
+          "lat": 25.0608607,
+          "lng": 121.5690347
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-383-868",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.redorange.com.tw/redorange/join/",
+        "fetchedAt": "2026-12-11T07:54:43.317Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "onenjoy",
+      "name": "萬佳鄉",
+      "industry": "breakfast",
+      "company": {
+        "name": "板田實業有限公司",
+        "taxId": "80396757"
+      },
+      "franchiseUrl": "https://onenjoy.com.tw/franchisee-join-us-enquiry",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市樹林區備內街52之2號",
+          "city": "新北市",
+          "lat": 24.9893249,
+          "lng": 121.4076311
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-025-998",
+        "line": null,
+        "email": "onenjoywjs@gmail.com",
+        "formUrl": "https://onenjoy.com.tw/franchisee-join-us-enquiry/apply"
+      },
+      "source": {
+        "url": "https://onenjoy.com.tw/franchisee-join-us-enquiry",
+        "fetchedAt": "2026-12-11T07:55:08.192Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "tomato-co",
+      "name": "蕃茄村",
+      "industry": "breakfast",
+      "company": {
+        "name": "蕃茄村企業股份有限公司",
+        "taxId": "28757667"
+      },
+      "franchiseUrl": "https://tomato-co.com.tw/be-allies/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市潭子區東寶里雅潭路二段282號1樓",
+          "city": "臺中市",
+          "lat": 24.216097,
+          "lng": 120.6907231
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": "https://lin.ee/wUkp6ye",
+        "email": null,
+        "formUrl": "https://tomato-co.com.tw/%E5%9C%8B%E5%85%A7%E5%8A%A0%E7%9B%9F%E7%94%B3%E8%AB%8B"
+      },
+      "source": {
+        "url": "https://tomato-co.com.tw/be-allies/",
+        "fetchedAt": "2026-12-11T07:55:21.748Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "oopsfoody",
+      "name": "歐浮找餐",
+      "industry": "breakfast",
+      "company": {
+        "name": "歐浮餐飲事業有限公司",
+        "taxId": "83606095"
+      },
+      "franchiseUrl": "https://www.oopsfoody.com/paper/other_page.php?id=5509",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新竹市東區振興里振興路83號2樓",
+          "city": "新竹市",
+          "lat": 24.7949237,
+          "lng": 120.9612993
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "03-561-5678",
+        "line": "https://page.line.me/491rkjco",
+        "email": "Oopsfoody2022@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.oopsfoody.com/paper/other_page.php?id=5509",
+        "fetchedAt": "2026-12-11T07:55:35.498Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "cometrue-coffee",
+      "name": "成真咖啡",
+      "industry": "coffee",
+      "company": {
+        "name": "成真社會企業有限公司",
+        "taxId": "54898538"
+      },
+      "franchiseUrl": "https://www.cometrue-coffee.com/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市西區公益路161號14樓之4",
+          "city": "臺中市",
+          "lat": 24.150704,
+          "lng": 120.6626333
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.cometrue-coffee.com/franchise",
+        "fetchedAt": "2026-12-11T07:56:10.810Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "mk-coffee",
+      "name": "馬克老爹",
+      "industry": "coffee",
+      "company": {
+        "name": "馬克老爹有限公司",
+        "taxId": "24378068"
+      },
+      "franchiseUrl": "https://www.mk-coffee.tw/franchisestore",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市汐止區大同路1段302巷22號",
+          "city": "新北市",
+          "lat": 25.0547636,
+          "lng": 121.6218695
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-26437188",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.mk-coffee.tw/franchisestore",
+        "fetchedAt": "2026-12-11T07:56:35.918Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "donutes",
+      "name": "多那之",
+      "industry": "dessert",
+      "company": {
+        "name": "多那之國際股份有限公司",
+        "taxId": "59248513"
+      },
+      "franchiseUrl": "https://www.donutes.com.tw/donutes/tw/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "高雄市三民區康平街268號",
+          "city": "高雄市",
+          "lat": 22.6474888,
+          "lng": 120.2946708
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "07-3120799",
+        "line": "https://page.line.me/418zlgly",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.donutes.com.tw/donutes/tw/franchise",
+        "fetchedAt": "2026-12-11T07:56:49.576Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "libaispicy",
+      "name": "木子白麻辣燙",
+      "industry": "braised",
+      "company": {
+        "name": "天地國際股份有限公司",
+        "taxId": "90570516"
+      },
+      "franchiseUrl": "https://libaispicy.com/%e5%8a%a0%e7%9b%9f%e5%89%b5%e6%a5%ad/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市中和區中正路963號10樓",
+          "city": "新北市",
+          "lat": 25.0072077,
+          "lng": 121.4831389
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://libaispicy.com/%e5%8a%a0%e7%9b%9f%e5%89%b5%e6%a5%ad/",
+        "fetchedAt": "2026-12-11T07:57:00.245Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "chuanzueisiang",
+      "name": "川醉湘麻辣燙",
+      "industry": "braised",
+      "company": {
+        "name": "川霸子食品企業有限公司",
+        "taxId": "52874139"
+      },
+      "franchiseUrl": "https://www.chuanzueisiang.com/paper/Spicy01.php",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市新莊區瓊林南路125號",
+          "city": "新北市",
+          "lat": 25.0123726,
+          "lng": 121.4347083
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "店面式加盟金$388,000",
+          "min": 388000,
+          "max": 388000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2251-5522",
+        "line": "https://line.me/ti/p/~@442qncuv",
+        "email": "mark88168@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.chuanzueisiang.com/paper/Spicy01.php",
+        "fetchedAt": "2026-12-11T07:57:14.254Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "jhujian",
+      "name": "築間幸福鍋物",
+      "industry": "hotpot",
+      "company": {
+        "name": "築間餐飲事業股份有限公司",
+        "taxId": "83293333"
+      },
+      "franchiseUrl": "https://www.jhujian.com.tw/tw/partner",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市西屯區臺灣大道三段789號14樓之2",
+          "city": "臺中市",
+          "lat": 24.1637279,
+          "lng": 120.6480208
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": {
+        "min": 40,
+        "max": 50
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.jhujian.com.tw/tw/partner",
+        "fetchedAt": "2026-12-11T07:58:09.993Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "spicyqueen",
+      "name": "麻辣天后炒香鍋",
+      "industry": "hotpot",
+      "company": {
+        "name": "鷹展餐飲管理顧問有限公司",
+        "taxId": "54558860"
+      },
+      "franchiseUrl": "https://www.spicyqueen.com.tw/define.php?new_sn=24660",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺南市永康區鹽行里中正路542巷4號",
+          "city": "臺南市",
+          "lat": 23.0391484,
+          "lng": 120.2401202
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "062437229",
+        "line": "https://lin.ee/WYPgaz3",
+        "email": "spicyqueen.pm@ecgroup.tw",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.spicyqueen.com.tw/define.php?new_sn=24660",
+        "fetchedAt": "2026-12-11T07:58:25.011Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "u-wash",
+      "name": "速喜樂 U-Wash",
+      "industry": "laundry",
+      "company": {
+        "name": "速喜樂洗衣科技開發股份有限公司",
+        "taxId": "50812290"
+      },
+      "franchiseUrl": "https://www.u-wash.com.tw/affiliate",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市北區育德里大德街93號2樓",
+          "city": "臺中市",
+          "lat": 24.1588792,
+          "lng": 120.6786133
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "免加盟金",
+          "min": 0,
+          "max": 0,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": "youwash2014@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.u-wash.com.tw/affiliate",
+        "fetchedAt": "2026-12-11T07:59:01.570Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "speedy-laundry",
+      "name": "快洗可得自助洗衣",
+      "industry": "laundry",
+      "company": {
+        "name": "宏閩洗衣設備有限公司",
+        "taxId": "16485796"
+      },
+      "franchiseUrl": "https://www.speedy-laundry.com/custom.html",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市林口區東明一街101號(1樓)",
+          "city": "新北市",
+          "lat": 25.0708211,
+          "lng": 121.390719
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": {
+        "min": 20,
+        "max": null
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.speedy-laundry.com/custom.html",
+        "fetchedAt": "2026-12-11T07:59:12.391Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "chuanci",
+      "name": "衣必洗自助洗衣",
+      "industry": "laundry",
+      "company": {
+        "name": "傳啟有限公司",
+        "taxId": "80449425"
+      },
+      "franchiseUrl": "https://chuanci.com.tw/index.jsp?exec=infopage/view&changId=5",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "彰化縣彰化市平和里林森路300巷24號",
+          "city": "彰化縣",
+          "lat": 24.0718423,
+          "lng": 120.5254955
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "04-7637101",
+        "line": "https://line.me/ti/p/eGFhhy4Y52",
+        "email": "ai@life.url.tw",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://chuanci.com.tw/index.jsp?exec=infopage/view&changId=5",
+        "fetchedAt": "2026-12-11T07:59:29.855Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "austinenglish",
+      "name": "奧斯汀美語",
+      "industry": "education",
+      "company": {
+        "name": "奧斯汀文化事業有限公司",
+        "taxId": "45115359"
+      },
+      "franchiseUrl": "https://austinenglish.com.tw/franchise/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "桃園市桃園區大業路2段159號1樓",
+          "city": "桃園市",
+          "lat": 25.0198269,
+          "lng": 121.3103402
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "03-357-0230",
+        "line": "https://lin.ee/FXz24Fa",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://austinenglish.com.tw/franchise/",
+        "fetchedAt": "2026-12-11T07:59:43.554Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "sesamevillage",
+      "name": "芝麻街美語",
+      "industry": "education",
+      "company": {
+        "name": "芝蔴村文教股份有限公司",
+        "taxId": "80524303"
+      },
+      "franchiseUrl": "https://www.sesamevillage.tw/join.html",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市中山區長春路328號8樓之1",
+          "city": "臺北市",
+          "lat": 25.0544837,
+          "lng": 121.5408153
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2545-3588",
+        "line": null,
+        "email": "service@sesamevillage.tw",
+        "formUrl": "https://www.sesamevillage.tw/join/202306140001.html"
+      },
+      "source": {
+        "url": "https://www.sesamevillage.tw/join.html",
+        "fetchedAt": "2026-12-11T08:00:07.105Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "tact",
+      "name": "台灣拓人個別指導",
+      "industry": "education",
+      "company": {
+        "name": "台灣拓人教育事業股份有限公司",
+        "taxId": "29031501"
+      },
+      "franchiseUrl": "https://www.tact.com.tw/franchise/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市松山區南京東路4段126號9樓",
+          "city": "臺北市",
+          "lat": 25.0513628,
+          "lng": 121.5554714
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "600,000",
+          "min": 600000,
+          "max": 600000,
+          "period": "once"
+        },
+        "deposit": {
+          "raw": "250,000",
+          "min": 250000,
+          "max": 250000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2577-1522",
+        "line": "https://page.line.me/746ttwur?openQrModal=true",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.tact.com.tw/franchise/",
+        "fetchedAt": "2026-12-11T08:00:31.756Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "eagletw",
+      "name": "弋果兒童美語",
+      "industry": "education",
+      "company": {
+        "name": "弋果文化事業股份有限公司",
+        "taxId": "16981768"
+      },
+      "franchiseUrl": "https://www.eagletw.com/tw/franchising/philosophy",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新竹市東區金山里金山六街3號",
+          "city": "新竹市",
+          "lat": 24.7781842,
+          "lng": 121.0196664
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": {
+        "min": 60,
+        "max": 100
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "03-563-5733",
+        "line": "https://lin.ee/FtzNxi2",
+        "email": null,
+        "formUrl": "https://www.eagletw.com/tw/franchising/tw/franchising/contact"
+      },
+      "source": {
+        "url": "https://www.eagletw.com/tw/franchising/philosophy",
+        "fetchedAt": "2026-12-11T08:00:47.253Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "jaouyang",
+      "name": "朝揚補習班",
+      "industry": "education",
+      "company": {
+        "name": "朝陽富元教育股份有限公司",
+        "taxId": "25066767"
+      },
+      "franchiseUrl": "https://www.jaouyang.com/article.php?lang=tw&tb=12&ot=all",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "桃園市桃園區同德二街1號5樓",
+          "city": "桃園市",
+          "lat": 25.0107551,
+          "lng": 121.3022844
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "03-355-6099",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.jaouyang.com/article.php?lang=tw&tb=12&ot=all",
+        "fetchedAt": "2026-12-11T08:01:02.055Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "hellomosaandnasa",
+      "name": "愛美語",
+      "industry": "education",
+      "company": {
+        "name": "美樂蒂文教科技興業股份有限公司",
+        "taxId": "86921096"
+      },
+      "franchiseUrl": "https://www.hellomosaandnasa.com/website/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "高雄市三民區北平二街16號6樓及6樓之1",
+          "city": "高雄市",
+          "lat": 22.6503844,
+          "lng": 120.3026747
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "07-3227568",
+        "line": "https://liff.line.me/1645278921-kWRPP32q/?accountId=828gsiqf",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.hellomosaandnasa.com/website/franchise",
+        "fetchedAt": "2026-12-11T08:01:25.852Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "daruton",
+      "name": "大滷桶",
+      "industry": "braised",
+      "company": {
+        "name": "大滷桶國際有限公司",
+        "taxId": null
+      },
+      "franchiseUrl": "https://www.daruton.com.tw/join.html",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "台中市豐原區水源路427巷8號",
+          "city": "臺中市",
+          "lat": 24.255429,
+          "lng": 120.7346429
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "免加盟金",
+          "min": 0,
+          "max": 0,
+          "period": "once"
+        },
+        "fitout": {
+          "raw": "268,000元",
+          "min": 268000,
+          "max": 268000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "04-25132888",
+        "line": "https://lin.ee/52rCd5i",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.daruton.com.tw/join.html",
+        "fetchedAt": "2026-12-11T08:02:00.499Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "yilexilaundry",
+      "name": "衣樂洗",
+      "industry": "laundry",
+      "company": {
+        "name": "衣樂洗國際有限公司",
+        "taxId": "54609474"
+      },
+      "franchiseUrl": "https://www.yilexilaundry.com.tw/join/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "高雄市前鎮區新衙路144號2樓",
+          "city": "高雄市",
+          "lat": 22.5830847,
+          "lng": 120.3192918
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "07-8123003",
+        "line": null,
+        "email": "yilexi168@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.yilexilaundry.com.tw/join/",
+        "fetchedAt": "2026-12-11T08:02:26.497Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "alliance-laundry",
+      "name": "洗衣美學(宏宇洗衣設備)",
+      "industry": "laundry",
+      "company": {
+        "name": "宏宇洗衣設備有限公司",
+        "taxId": "93380791"
+      },
+      "franchiseUrl": "https://alliance-laundry.com.tw/support-%e8%87%aa%e5%8a%a9%e6%b4%97%e8%a1%a3%e8%a8%ad%e5%82%99%e5%8a%a0%e7%9b%9f/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市三重區三和路3段170巷8弄3號",
+          "city": "新北市",
+          "lat": 25.0698142,
+          "lng": 121.4971342
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "不需要加盟金",
+          "min": 0,
+          "max": 0,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2987-7171",
+        "line": "https://lin.ee/zNmQwut",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://alliance-laundry.com.tw/support-%e8%87%aa%e5%8a%a9%e6%b4%97%e8%a1%a3%e8%a8%ad%e5%82%99%e5%8a%a0%e7%9b%9f/",
+        "fetchedAt": "2026-12-11T08:03:05.044Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "ruby",
+      "name": "徐薇英文",
+      "industry": "education",
+      "company": {
+        "name": "徐薇文化事業有限公司",
+        "taxId": "16178452"
+      },
+      "franchiseUrl": "https://www.ruby.com.tw/join_advantage.php",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市大安區安和路2段70號2樓之3",
+          "city": "臺北市",
+          "lat": 25.0302108,
+          "lng": 121.5518025
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": {
+        "min": 60,
+        "max": 70
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-631-331",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.ruby.com.tw/join_advantage.php",
+        "fetchedAt": "2026-12-11T08:03:19.825Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "peterlai",
+      "name": "常春藤英語",
+      "industry": "education",
+      "company": {
+        "name": "賴世雄智網文教股份有限公司",
+        "taxId": "80173427"
+      },
+      "franchiseUrl": "https://www.peterlai.com.tw/?FID=11",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市新店區北新路1段291號6樓",
+          "city": "新北市",
+          "lat": 24.9670733,
+          "lng": 121.5410802
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": {
+        "min": 50,
+        "max": 50
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2911-1337",
+        "line": "https://lin.ee/Y2VThXc",
+        "email": "service@peterlai.com.tw",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.peterlai.com.tw/?FID=11",
+        "fetchedAt": "2026-12-11T08:03:37.241Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "tunjiang",
+      "name": "豚將日本拉麵",
+      "industry": "noodles",
+      "company": {
+        "name": "京秉企業有限公司",
+        "taxId": "53583784"
+      },
+      "franchiseUrl": "https://www.tunjiang.com.tw/news.php?cID=4",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "高雄市鳳山區鳳仁路97之39號",
+          "city": "高雄市",
+          "lat": 22.6355198,
+          "lng": 120.3689669
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "07-799-8999",
+        "line": null,
+        "email": "jingbingqiye@gmail.com",
+        "formUrl": "https://www.tunjiang.com.tw/contact.php"
+      },
+      "source": {
+        "url": "https://www.tunjiang.com.tw/news.php?cID=4",
+        "fetchedAt": "2026-12-11T08:04:07.996Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "hochia203",
+      "name": "好呷拉麵",
+      "industry": "noodles",
+      "company": {
+        "name": "人可餐飲股份有限公司",
+        "taxId": "00089155"
+      },
+      "franchiseUrl": "https://www.hochia203.com/join_us.html",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市中和區立德街98巷91號",
+          "city": "新北市",
+          "lat": 25.0083744,
+          "lng": 121.4857936
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2222-8659",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.hochia203.com/join_us.html",
+        "fetchedAt": "2026-12-11T08:04:23.110Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "tianxinfang",
+      "name": "天心坊湯包",
+      "industry": "noodles",
+      "company": {
+        "name": "箔金食品有限公司",
+        "taxId": "59217271"
+      },
+      "franchiseUrl": "https://tianxinfang.tw/franchise/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "高雄市梓官區大舍東路300巷31號",
+          "city": "高雄市",
+          "lat": 22.7474906,
+          "lng": 120.2624143
+        }
+      ],
+      "fees": {
+        "totalInvestment": {
+          "raw": "NT$388,000",
+          "min": 388000,
+          "max": 388000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-500-002",
+        "line": "https://lin.ee/r8Wf0kY",
+        "email": "info@tianxinfang.tw",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://tianxinfang.tw/franchise/",
+        "fetchedAt": "2026-12-11T08:04:47.239Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "baoximantou",
+      "name": "包囍饅頭",
+      "industry": "noodles",
+      "company": {
+        "name": "穀旺股份有限公司",
+        "taxId": "60487261"
+      },
+      "franchiseUrl": "https://baoximantou.club/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺南市安南區新順里安和路二段318巷125弄15號",
+          "city": "臺南市",
+          "lat": 23.0382092,
+          "lng": 120.2145274
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://baoximantou.club/franchise",
+        "fetchedAt": "2026-12-11T08:05:12.329Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "longhoramen",
+      "name": "滝禾製麵所",
+      "industry": "noodles",
+      "company": {
+        "name": "滝禾國際餐飲有限公司",
+        "taxId": "50820117"
+      },
+      "franchiseUrl": "https://longhoramen.com/%e5%8a%a0%e7%9b%9f%e8%b3%87%e8%a8%8a/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市大里區西湖里西湖路187巷17弄61之8號",
+          "city": "臺中市",
+          "lat": 24.0774146,
+          "lng": 120.6853618
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "04-2496-0836",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://longhoramen.com/%e5%8a%a0%e7%9b%9f%e8%b3%87%e8%a8%8a/",
+        "fetchedAt": "2026-12-11T08:05:25.732Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "taijaiochin",
+      "name": "泰愛餡",
+      "industry": "noodles",
+      "company": {
+        "name": "王凱食品有限公司",
+        "taxId": "90438334"
+      },
+      "franchiseUrl": "https://www.taijaiochin.com/paper/other_select_index.php?title_id=8028&group_id=635",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "高雄市仁武區鳳仁路77之4號",
+          "city": "高雄市",
+          "lat": 22.6886754,
+          "lng": 120.3515942
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "3萬",
+          "min": 30000,
+          "max": 30000,
+          "period": "once"
+        },
+        "fitout": {
+          "raw": "16.8萬",
+          "min": 168000,
+          "max": 168000,
+          "period": "once"
+        },
+        "totalInvestment": {
+          "raw": "19.8 萬",
+          "min": 198000,
+          "max": 198000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-662-302",
+        "line": "https://line.me/ti/p/~@wwb3472w",
+        "email": "haokaifood@gmail.com",
+        "formUrl": "https://www.taijaiochin.com/paper/contact_index.php?title_id=8031"
+      },
+      "source": {
+        "url": "https://www.taijaiochin.com/paper/other_select_index.php?title_id=8028&group_id=635",
+        "fetchedAt": "2026-12-11T08:05:49.330Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "maodaxian",
+      "name": "冒大仙冒菜麻辣燙",
+      "industry": "noodles",
+      "company": {
+        "name": "鴻錦餐飲股份有限公司",
+        "taxId": "90268210"
+      },
+      "franchiseUrl": "https://maodaxian.com.tw/%e5%8a%a0%e7%9b%9f%e5%86%92%e5%a4%a7%e4%bb%99/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "苗栗縣頭份市東庄里7鄰八德一路６８巷６８號",
+          "city": "苗栗縣",
+          "lat": 24.696428,
+          "lng": 120.8930901
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": "https://lin.ee/mDJp5EH",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://maodaxian.com.tw/%e5%8a%a0%e7%9b%9f%e5%86%92%e5%a4%a7%e4%bb%99/",
+        "fetchedAt": "2026-12-11T08:06:02.491Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "hung-chu",
+      "name": "二春外鍋燒意麵",
+      "industry": "noodles",
+      "company": {
+        "name": "洪渠餐飲股份有限公司",
+        "taxId": "90026240"
+      },
+      "franchiseUrl": "https://www.hung-chu.com/paper/other_page.php?id=5522",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "屏東縣屏東市民族路120-1號2樓",
+          "city": "屏東縣",
+          "lat": 22.6704358,
+          "lng": 120.4855683
+        }
+      ],
+      "fees": {
+        "royalty": {
+          "raw": "免權利金",
+          "min": 0,
+          "max": 0,
+          "period": "monthly"
+        },
+        "fitout": {
+          "raw": "138萬",
+          "min": 1380000,
+          "max": 1380000,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": "https://line.me/ti/p/@139ddgzh",
+        "email": "hungchu.food@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.hung-chu.com/paper/other_page.php?id=5522",
+        "fetchedAt": "2026-12-11T08:06:16.806Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "blackball",
+      "name": "黑丸嫩仙草",
+      "industry": "dessert",
+      "company": {
+        "name": "黑堂有限公司",
+        "taxId": "28869972"
+      },
+      "franchiseUrl": "https://www.blackball.com.tw/pages/加盟黑丸",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市新莊區新樹路387巷11號(1樓)",
+          "city": "新北市",
+          "lat": 25.029608,
+          "lng": 121.4393365
+        }
+      ],
+      "fees": {
+        "franchiseFee": {
+          "raw": "$200,000元",
+          "min": 200000,
+          "max": 200000,
+          "period": "once"
+        },
+        "fitout": {
+          "raw": "設備金額$800,000元;裝修金額$700,000元",
+          "min": null,
+          "max": null,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": {
+        "min": 25,
+        "max": 35
+      },
+      "briefings": [],
+      "contacts": {
+        "phone": "02-2208-2299",
+        "line": null,
+        "email": "Blackball@blackball.com.tw",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.blackball.com.tw/pages/加盟黑丸",
+        "fetchedAt": "2026-12-11T08:06:31.110Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "iceuna",
+      "name": "冰封仙果 ICE UNA",
+      "industry": "dessert",
+      "company": {
+        "name": "見康食品有限公司",
+        "taxId": "25188591"
+      },
+      "franchiseUrl": "https://www.iceuna.com/franchise_conditions.php",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺南市東區龍山里富德街7號1樓",
+          "city": "臺南市",
+          "lat": 22.9840028,
+          "lng": 120.2248497
+        }
+      ],
+      "fees": {
+        "deposit": {
+          "raw": "無須保證金",
+          "min": 0,
+          "max": 0,
+          "period": "once"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "06-3369666",
+        "line": null,
+        "email": "666@iceuna.com",
+        "formUrl": "https://www.iceuna.com/consultation.php"
+      },
+      "source": {
+        "url": "https://www.iceuna.com/franchise_conditions.php",
+        "fetchedAt": "2026-12-11T08:06:45.241Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "charmyfood",
+      "name": "冰菓蹦(翔美雪花冰)",
+      "industry": "dessert",
+      "company": {
+        "name": "翔美食品興業股份有限公司",
+        "taxId": "22700858"
+      },
+      "franchiseUrl": "https://www.charmyfood.com.tw/page.php?id=962",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "高雄市苓雅區中正一路315號10樓之2",
+          "city": "高雄市",
+          "lat": 22.6295606,
+          "lng": 120.3241728
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "07-726-2306",
+        "line": null,
+        "email": "service@charmyfood.com.tw",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.charmyfood.com.tw/page.php?id=962",
+        "fetchedAt": "2026-12-11T08:06:58.361Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "justtea",
+      "name": "茶自點",
+      "industry": "bento",
+      "company": {
+        "name": "六兄弟實業股份有限公司",
+        "taxId": "53862189"
+      },
+      "franchiseUrl": "https://www.justtea.com.tw/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "桃園市桃園區中正路743號",
+          "city": "桃園市",
+          "lat": 25.0079083,
+          "lng": 121.3025334
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "03-3570580",
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.justtea.com.tw/franchise",
+        "fetchedAt": "2026-12-11T08:08:31.493Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "nantaiwan",
+      "name": "南台灣土魠魚羹",
+      "industry": "bento",
+      "company": {
+        "name": "仲偉企業股份有限公司",
+        "taxId": "16366980"
+      },
+      "franchiseUrl": "https://nantaiwan.com.tw/join/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺南市仁德區一甲里中正路3段107號1、2樓",
+          "city": "臺南市",
+          "lat": 22.9749232,
+          "lng": 120.2519633
+        }
+      ],
+      "fees": {
+        "deposit": {
+          "raw": "免保證金",
+          "min": 0,
+          "max": 0,
+          "period": "once"
+        },
+        "royalty": {
+          "raw": "免權利金",
+          "min": 0,
+          "max": 0,
+          "period": "monthly"
+        }
+      },
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": "0800-220-168",
+        "line": "https://line.me/R/ti/p/@208zjmyo?from=page&searchId=208zjmyo",
+        "email": "nantaiwan@gmail.com",
+        "formUrl": "https://nantaiwan.com.tw/sign-up/"
+      },
+      "source": {
+        "url": "https://nantaiwan.com.tw/join/",
+        "fetchedAt": "2026-12-11T08:08:46.822Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "gloryspa",
+      "name": "葛洛莉SPA",
+      "industry": "beauty",
+      "company": {
+        "name": "葛洛莉美容國際有限公司",
+        "taxId": "27475958"
+      },
+      "franchiseUrl": "https://www.gloryspa.com.tw/pages/join",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "新北市新莊區化成路540號之1二樓之3",
+          "city": "新北市",
+          "lat": 25.053337,
+          "lng": 121.466484
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": "glory0800@gmail.com",
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.gloryspa.com.tw/pages/join",
+        "fetchedAt": "2026-12-11T08:09:00.072Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    },
+    {
+      "id": "chiu-hsiang",
+      "name": "雞大爺(久香食品)",
+      "industry": "fried",
+      "company": {
+        "name": "久香食品有限公司",
+        "taxId": "25027723"
+      },
+      "franchiseUrl": "https://www.chiu-hsiang.com.tw/",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺中市沙鹿區三鹿里保定路188號1樓",
+          "city": "臺中市",
+          "lat": 24.2110667,
+          "lng": 120.565
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": "https://line.me/R/ti/p/@rpo0040s",
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://www.chiu-hsiang.com.tw/",
+        "fetchedAt": "2026-12-11T08:10:29.734Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      }
+    }
+  ]
 }

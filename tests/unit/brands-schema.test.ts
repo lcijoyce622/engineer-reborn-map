@@ -175,7 +175,7 @@ test("ERR-10 日期不是 ISO", () => {
   }
 });
 
-test("ERR-11 產業不在 10 種裡", () => {
+test("ERR-11 產業不在 18 種裡", () => {
   expect(failMessage(parseOne({ ...makeBrand({ id: "a" }), industry: "bubbleTea" }))).toContain("industry");
 });
 
