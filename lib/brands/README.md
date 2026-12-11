@@ -8,11 +8,11 @@
 - `schema.ts`:zod 格式驗證(`brandSchema`、`brandsFileSchema`)和 `parseBrandsFile`。
 - `types.ts`:型別,由 schema 推出,另有 `Result`、`BrandFilter`。
 - `derive.ts`:`moneyTierOf` 算資金門檻、`matchesFilter` 篩選、`sortBrands` 排序。
-- `format.ts`:`formatMoney` 金額顯示、`formatCount` 數量顯示、`formatDate` 台灣時間日期(`YYYY-MM-DD`)。
+- `format.ts`:`formatMoney` 金額顯示、`formatCount` 數量顯示、`formatDate` 台灣時間日期(`YYYY-MM-DD`)、`formatStoreCount` 門市數(直營／加盟)、`formatArea` 坪數、`isMoneyDisclosed` 金額有沒有公開。
 
 ## 對外的接口
 
-`parseBrandsFile(input: unknown)`、`moneyTierOf`、`matchesFilter`、`sortBrands`、`formatMoney`、`formatCount`、`formatDate`,以及 `constants.ts` 的常數和 `types.ts` 的型別。
+`parseBrandsFile(input: unknown)`、`moneyTierOf`、`matchesFilter`、`sortBrands`、`formatMoney`、`formatCount`、`formatDate`、`formatStoreCount`、`formatArea`、`isMoneyDisclosed`,以及 `constants.ts` 的常數和 `types.ts` 的型別。
 
 ## 改的時候注意
 
@@ -20,5 +20,5 @@
 - 不能引用 `node:fs`、`fs` 和其他層(`eslint.config.mjs`)。
 - `schema.ts` 和 `types.ts` 之間只能用 `import type` 互相引用。
 - 網址欄位只收 https;所有 schema 用 `strictObject`,不認得的欄位會被擋。
-- 顯示用的文字從 `constants.ts` 的 `MONEY_TEXT`、`EMPTY_VALUE_TEXT` 取,不寫死在 `format.ts`。
+- 顯示用的文字從 `constants.ts` 的 `MONEY_TEXT`、`EMPTY_VALUE_TEXT`、`STORE_TEXT`、`AREA_TEXT`、`META_SEPARATOR`(同一行兩段資訊的「 · 」)取,不寫死在 `format.ts`。
 - 改格式或規則後跑 `npx vitest run tests/unit`。

@@ -247,7 +247,7 @@ test.describe("版面外框", () => {
     const listLink = banner.getByRole("link", { name: shell.navList, exact: true });
     await listLink.click();
     await expectPath(page, "/list/");
-    await expect(page.getByRole("heading", { level: 1, name: "清單", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: theme.copy.list.heading, exact: true })).toBeVisible();
     await expect(listLink).toHaveAttribute("aria-current", "page");
 
     await banner.getByRole("link", { name: shell.aboutLink, exact: true }).click();

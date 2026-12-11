@@ -8,7 +8,7 @@
       "industry": "drink",
       "company": {
         "name": "範例珍奶實驗室股份有限公司",
-        "taxId": null
+        "taxId": "12345678"
       },
       "franchiseUrl": "https://pearl-lab.example.com/franchise",
       "locations": [
@@ -32,6 +32,18 @@
           "min": 150000,
           "max": 150000,
           "period": "once"
+        },
+        "deposit": {
+          "raw": "保證金 10 萬(本票)",
+          "min": 100000,
+          "max": 100000,
+          "period": "once"
+        },
+        "fitout": {
+          "raw": "裝潢設備 洽詢",
+          "min": null,
+          "max": null,
+          "period": "once"
         }
       },
       "storeCount": {
@@ -51,7 +63,7 @@
       ],
       "contacts": {
         "phone": "02-0000-0000",
-        "line": null,
+        "line": "https://line.pearl-lab.example.com/",
         "email": "franchise@pearl-lab.example.com",
         "formUrl": null
       },
@@ -347,9 +359,9 @@
       "areaPing": null,
       "briefings": [],
       "contacts": {
-        "phone": "02-0000-0000",
+        "phone": null,
         "line": null,
-        "email": "franchise@donshan-duck.example.com",
+        "email": null,
         "formUrl": null
       },
       "source": {

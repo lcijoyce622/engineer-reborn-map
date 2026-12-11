@@ -1,0 +1,109 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { DEFAULT_BRAND_SORT, type BrandSort } from "@/lib/brands/constants";
+import { matchesFilter, sortBrands } from "@/lib/brands/derive";
+import type { Brand, BrandFilter } from "@/lib/brands/types";
+import { theme } from "@/theme";
+import { BrandPanel } from "../brand/BrandPanel";
+import { fillCopy } from "../fillCopy";
+import { FilterPanel } from "../filters/FilterPanel";
+import { MobileFilterDialog } from "../filters/MobileFilterDialog";
+import { EMPTY_FILTER, countActiveFilters, toggleIndustry, toggleTier } from "../filters/filterParams";
+import { BrandCards } from "./BrandCards";
+import { BrandTable } from "./BrandTable";
+import { EmptyResult } from "./EmptyResult";
+import { ListToolbar } from "./ListToolbar";
+
+const { filters, list } = theme.copy;
+
+export type ListScreenProps = {
+  brands: Brand[];
+  filter: BrandFilter;
+  brand: Brand | null;
+  onUpdateFilter: (update: (current: BrandFilter) => BrandFilter) => void;
+  onOpenBrand: (id: string) => void;
+  onCloseBrand: () => void;
+};
+
+/** 清單頁畫面:網址狀態由上層傳進來,這裡只管排序、搜尋框文字和篩選整頁的開關 */
+export function ListScreen({ brands, filter, brand, onUpdateFilter, onOpenBrand, onCloseBrand }: ListScreenProps) {
+  const [sort, setSort] = useState<BrandSort>(DEFAULT_BRAND_SORT);
+  const [queryText, setQueryText] = useState(filter.query);
+  const [isFilterDialogOpen, setIsFilterDialogOpen] = useState(false);
+  /** 最後點開的品牌;面板開著時可以再點別列,關閉時焦點要回到最後點的那列 */
+  const lastOpenedIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    // 面板共用元件只記得「第一次打開前」的焦點,這裡在它之後再把焦點放到最後點的那列
+    if (brand !== null) return;
+    const id = lastOpenedIdRef.current;
+    lastOpenedIdRef.current = null;
+    if (id === null) return;
+    const targets = document.querySelectorAll<HTMLElement>(`button[data-brand-id="${CSS.escape(id)}"]`);
+    Array.from(targets).find((el) => el.offsetParent !== null)?.focus();
+  }, [brand]);
+
+  const openBrand = (id: string) => {
+    lastOpenedIdRef.current = id;
+    onOpenBrand(id);
+  };
+
+  const effective = useMemo(() => ({ ...filter, query: queryText }), [filter, queryText]);
+  const visible = useMemo(() => sortBrands(brands.filter((b) => matchesFilter(b, effective)), sort), [brands, effective, sort]);
+  const countFor = (candidate: BrandFilter) => brands.filter((b) => matchesFilter(b, { ...candidate, query: queryText })).length;
+
+  const summary = { match: visible.length, total: brands.length };
+  const clear = () => {
+    setQueryText("");
+    onUpdateFilter(() => EMPTY_FILTER);
+  };
+  const changeQuery = (value: string) => {
+    setQueryText(value);
+    onUpdateFilter((current) => ({ ...current, query: value }));
+  };
+
+  return (
+    <main className="mx-auto flex w-full max-w-7xl gap-6 px-4 py-6 md:px-6">
+      <aside aria-label={filters.label} className="hidden w-72 shrink-0 md:block">
+        <FilterPanel
+          filter={filter}
+          onToggleIndustry={(id) => onUpdateFilter((current) => toggleIndustry(current, id))}
+          onToggleTier={(id) => onUpdateFilter((current) => toggleTier(current, id))}
+          summary={summary}
+          onClear={clear}
+        />
+      </aside>
+      <div className="flex min-w-0 flex-1 flex-col gap-4">
+        <h1 className="type-heading">{list.heading}</h1>
+        <p className="type-body-sm md:hidden" data-filter-count>
+          {fillCopy(filters.count, summary)}
+        </p>
+        <ListToolbar
+          query={queryText}
+          onQueryChange={changeQuery}
+          sort={sort}
+          onSortChange={setSort}
+          onOpenFilters={() => setIsFilterDialogOpen(true)}
+          activeFilterCount={countActiveFilters(filter)}
+        />
+        {visible.length === 0 ? (
+          <EmptyResult onClear={clear} />
+        ) : (
+          <>
+            <BrandTable brands={visible} selectedId={brand?.id ?? null} onSelect={openBrand} />
+            <BrandCards brands={visible} selectedId={brand?.id ?? null} onSelect={openBrand} />
+          </>
+        )}
+      </div>
+      <MobileFilterDialog
+        open={isFilterDialogOpen}
+        onClose={() => setIsFilterDialogOpen(false)}
+        filter={filter}
+        onApply={(next) => onUpdateFilter((current) => ({ ...current, industries: next.industries, tiers: next.tiers }))}
+        countFor={countFor}
+      />
+      <BrandPanel brand={brand} onClose={onCloseBrand} />
+    </main>
+  );
+}

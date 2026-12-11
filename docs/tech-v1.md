@@ -141,10 +141,26 @@ type BrandSort = 'totalInvestmentAsc' | 'franchiseFeeAsc' | 'storeCountDesc' | '
 function formatMoney(money: Money | undefined): string;  // 「80–120 萬」「35 萬起」「最高 120 萬」「8,000 元」「每月 3,000 元」「未公開」
 function formatCount(value: number | null): string;      // 「1,234」;null →「—」
 function formatDate(iso: string): string;  // 台灣時間「2026-12-08」;不是日期丟 RangeError
+function formatStoreCount(storeCount: Brand['storeCount']): string;  // 「直營 5／加盟 40」「加盟 18」;都沒有 →「—」
+function formatArea(area: NonNullable<Brand['areaPing']>): string;   // 「10–20 坪」「10 坪起」「最高 20 坪」
+function isMoneyDisclosed(money: Money | undefined): boolean;        // min 或 max 有值才算公開
+
+// app/_components/fillCopy.ts:把文案裡的 {名稱} 換成值,找不到的名稱原樣留著
+function fillCopy(template: string, values: Record<string, string | number>): string;
 
 // app/_components/filters:網址 ↔ 篩選條件;讀不懂的參數忽略,不報錯
 function filterFromSearchParams(params: URLSearchParams): BrandFilter;
 function filterToSearchParams(filter: BrandFilter): URLSearchParams;
+function toggleIndustry(filter: BrandFilter, id: IndustryId): BrandFilter;  // 結果依常數順序
+function toggleTier(filter: BrandFilter, id: MoneyTier): BrandFilter;
+function countActiveFilters(filter: BrandFilter): number;                    // 職業數加門檻數,搜尋字不算
+function useFilterUrl(): { filter: BrandFilter; updateFilter: (update: (current: BrandFilter) => BrandFilter) => void };
+
+// app/_components/brand:詳細面板和網址上的 ?brand=<id>
+function brandIdFrom(params: URLSearchParams, brands: Brand[]): string | null;  // 找不到就當沒開
+function useBrandUrl(brands: Brand[]): { brand: Brand | null; openBrand: (id: string) => void; closeBrand: () => void };
+function telHref(phone: string): string;       // 「tel:0200000000」,# 和「轉」後的分機不放進號碼
+function mailtoHref(email: string): string;
 
 // crawler:每個品牌一個解析規則
 type CrawlErrorCode = 'ROBOTS_DISALLOWED' | 'HTTP_BLOCKED' | 'HTTP_FAILED'
@@ -308,7 +324,7 @@ type BrandAdapter = (html: string) => Result<AdapterOutput, 'PARSE_FAILED'>;
 | T-006 爬蟲 | `crawler/`(含爬蟲防護、本機手動跑、只抓指定品牌);試做 Nominatim | 品牌資料格式、品牌名單調查 |
 | T-007 清單頁、共用篩選、詳細面板 | 篩選模組、清單模組(含手機)、品牌詳細內容和 `?brand=` 開關面板 | 版面外框 |
 | T-008 地圖頁 | 地圖模組(含手機底部面板;小卡開面板沿用上一張) | 清單頁、共用篩選、詳細面板 |
-| T-009 品牌頁(SEO) | `/brands/<id>`、標題、描述、分享預覽 | 清單頁、共用篩選、詳細面板 |
+| T-009 品牌頁(SEO) | `/brands/<id>`、標題、描述、分享預覽;面板加「在新頁開啟」連到 `/brands/<id>` | 清單頁、共用篩選、詳細面板 |
 | T-010 開場、梗文案、錯誤頁 | 開場、404、載入和錯誤文案接上 `theme/` | 版面外框 |
 
 建骨架做完後跑 `/onboard`。畫面單一律排在設計規範之後。

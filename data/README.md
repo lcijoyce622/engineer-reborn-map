@@ -14,4 +14,4 @@
 ## 改的時候注意
 
 - 改完用範例檔跑 `npx vitest run tests/unit`(ACT-09、ACT-10 會檢查範例檔)。
-- 範例檔網址一律用 `example.com` 子網域,統編、LINE 一律 `null`,不放真實個資。
+- 範例檔網址一律用 `example.com` 子網域,統編、LINE 只有 pearl-lab 有(虛構的號碼和網址),其餘 `null`,不放真實個資。pearl-lab 補了保證金、裝潢設備、說明會、坪數,donshan-duck 沒有專線和 email,給清單和面板測試用。
