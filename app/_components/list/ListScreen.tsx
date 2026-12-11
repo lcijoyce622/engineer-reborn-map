@@ -32,11 +32,12 @@ export type ListScreenProps = {
 export function ListScreen({ brands, filter, brand, urlReady, onUpdateFilter, onOpenBrand, onCloseBrand }: ListScreenProps) {
   const [sort, setSort] = useState<BrandSort>(DEFAULT_BRAND_SORT);
   const [queryText, setQueryText] = useState(filter.query);
-  // 第一次讀到網址時,搜尋框帶入網址上的搜尋字(React 文件「props 改變時調整 state」);之後搜尋框以使用者輸入為準
+  // 第一次讀到網址時,搜尋框帶入網址上的搜尋字(React 文件「props 改變時調整 state」);
+  // 讀到之前已經打了字就以打的為準(打字時網址也已經改成打的字),之後搜尋框都以使用者輸入為準
   const [queryFromUrlApplied, setQueryFromUrlApplied] = useState(urlReady);
   if (urlReady && !queryFromUrlApplied) {
     setQueryFromUrlApplied(true);
-    setQueryText(filter.query);
+    if (queryText === "") setQueryText(filter.query);
   }
   const [isFilterDialogOpen, setIsFilterDialogOpen] = useState(false);
   /** 最後點開的品牌;面板開著時可以再點別列,關閉時焦點要回到最後點的那列 */
