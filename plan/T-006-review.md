@@ -153,3 +153,63 @@
 - 🔴 全部採納,改在 plan 擴充二 F1(`MoneyValue`)、F2(舊版換算)、F3(`feeNoteText` 選填)、F8(費用頁失敗沿用上次)、F9(摘要清費用的 `fetchedAt`)、F10(沿用 `EXTERNAL`、`LINK_CLASS`,寫明文案)、費用頁對照表和測試項目細節。
 - 🟡 採納:先合 dev(F0);用 `isMoneyDisclosed`(F7);`isEmptyOutput` 看 `feeNoteText`(F8);清單頁不改。不採納:`FEE_PLATFORMS`(不收平台,不需要)。
 - 四個決定:舊版換算①、費用頁失敗①、人工標記①、有數字優先①。
+
+## 2026-12-11 改動審查(擴充二)
+審的版本:tree:49184d42217a977abc43e149b96587e921fda066(只審 `git diff b53c622` 加新檔,排除 plan 和資料檔)
+
+### diff-blind-reviewer
+結論:需求 13～16、AC-14～17 大致都有做到,但 AC-15 有一處不符:城市漢堡的費用說明是程式自己補上的「官網沒提費用」,從來沒人確認過,終端機摘要也已經不會提醒。
+
+🔴 必修
+- 不符 AC-15「沒有沒確認過的空白」:cityburger 沒有任何費用、名單沒有標記,費用說明卻是「官網沒提費用」。原因:`upgradeFromV1` 換算舊檔時先猜一個 notMentioned 但丟掉待確認記號;`crawler/fees.ts` 看到上次有說明就沿用,不算待確認。第一次跑出待確認的品牌,第二次也會因為有上次的說明而不再提醒。實跑確認:有上次資料時 `unconfirmed:false`,沒有時 `unconfirmed:true`。建議:上次是 notMentioned、名單又沒標記時回 `unconfirmed: true`(或換算時不猜);cityburger 補確認過的 `feeHint`。
+
+🟡 建議
+- tianxinfang 名單標「官網沒提費用」,但實際抓到總投資 NT$388,000,資料是「有金額」;畫面沒錯,標記過時,建議拿掉。
+
+需要你決定
+- 清心福全判成「要洽詢」,原文是「說明會…詳細講解…資金等資訊」:① 保留(建議) ② 改成官網沒提。
+- 有金額的品牌詳細面板不顯示費用說明那一塊:① 保留,用金額列表示(建議) ② 有金額時也加一行。
+
+高風險改動:資料格式版本 1 → 2(每筆金額帶來源、每個品牌有費用說明);`readPrevious` 多了舊版換算。
+
+已查證:AC-14(7-11、OK mart、美廉社三項金額、來源官網費用頁)、AC-15(113 個品牌四種狀態,要洽詢的 4 個有原文)、AC-16(來源欄位、費用頁失敗沿用上次)、AC-17(連結開新分頁);費用相關 5 個單元測試實跑通過。
+
+### diff-convention-reviewer
+結論:大致照專案慣例寫,幾處不照慣例(不會壞):小工具抄三份、名單標記的狀態值寫兩處、三份 README 沒跟上。沒有踩到已知的坑,沒有資安問題。
+
+🟡 建議
+- `cellsAfter` 和 `type Element` 在 seven-eleven、okmart、simplemartretail 各一份;建議 `crawler/html.ts` 匯出共用。
+- 名單標記的值在 `crawler/sourceSchema.ts:27`、`crawler/fees.ts:12` 各寫一次;建議 schema 從 `FEE_NOTE_STATUSES` 取,`FeeHint` 從 `BrandSource["feeHint"]` 推出。
+- `data/README.md:9` 還寫 19 個品牌(現在 20 個),沒寫三種費用說明的範例品牌。
+- `app/_components/brand/README.md` 沒提費用來源和費用說明,「改完跑」沒列 `tests/e2e/fees.spec.ts`。
+- `tests/README.md` 沒列 `fixtures/brands/v1.json`、`unit/crawler-fee-pages.test.ts`、`e2e/fees.spec.ts`。
+
+⚪ 可略:`crawler/README.md` 沒提 `OFFICIAL_FEE_SOURCE_NAME`、`parseCashOption`、費用頁片段;`crawlFeePages` 有 4 個位置參數;e2e 用 `.replace("{name}", …)` 填文案。
+
+碰到 plan 影響範圍沒列的:擴充二清單沒列 `tests/e2e/list.spec.ts`(範例資料加 `sample-image`)、`crawler/adapters/cpfc2001.ts`、`u-wash.ts`、`yellowgirl.ts`(型別改 `MoneyValue`)、`tests/unit/brands-schema.test.ts`、`tests/unit/crawler-sources.test.ts`。
+
+建議補進專案知識:改 `moneySchema`／`fees` 項目時 `crawler/store.ts` 的 `brandsFileV1Schema` 要一起看;範例資料加減品牌時 `tests/e2e/list.spec.ts` 四組排序和 `data/README.md` 品牌數要跟著改。
+
+### arch-reviewer
+結論:擴充二沒有把結構弄亂,引用方向都對,新檔放在架構文件寫好的位置。唯一要修的是技術設計文件的爬蟲接口和狀態段落沒跟著改。
+
+🔴 必修
+- `docs/tech-v1.md:172-186` 爬蟲接口段:`BrandSource` 缺 `feePages`、`feeHint`;`AdapterOutput` 缺 `feeNoteText`、費用還是舊型別;沒有 `FeeAdapter`／`FeePageOutput`;實作流程沒寫 `fees.ts`、`readPrevious` 換算舊版。
+- `docs/tech-v1.md:198-203`「狀態」段沒寫費用頁那一步、費用說明判斷順序、`feeNoteText` 算進「有東西」。
+
+⚪ 可略:`store.ts` 引用 `fees.ts`(照 plan F2,沒有繞圈);`kumon-km.ts` 自己把萬換成元(跟 `cpfc2001` 同寫法)。
+
+建議更新架構文件:技術設計「擴充點」表加一列:費用來源保留 `platform`,取得授權後才接,畫面的「來源:{name}」不用改。
+
+已查證:引用方向逐一核對都符合;改動檔都沒超過 300 行(`crawler/sources.ts` 376 行有例外);eslint 跑 `crawler`、`app/_components/brand`、`lib/brands`、`theme` 沒有報錯。
+
+### 處理
+使用者 2026-12-11「都照建議」。
+- 🔴 待確認被沿用:採納,`crawler/fees.ts` 上次是 `notMentioned` 時照樣標待確認;測試 UNIT-13 加一條。
+- 🔴 技術設計沒跟上:採納,`docs/tech-v1.md` 補 `feePages`、`feeHint`、`MoneyValue`、`feeNoteText`、`FeeAdapter`、實作流程、狀態段三條、擴充點一列。
+- 城市漢堡:照建議補解析規則,但實際查頁面後只收主品牌方案的「109 萬」當總投資;「免權利金」在另一個方案(貨櫃店)卡片,不收(回報使用者)。
+- 天心坊標記過時:採納,拿掉 `feeHint`。
+- 清心福全維持要洽詢、有金額的品牌面板不另加說明:使用者照建議①。
+- 🟡 慣例:`cellsAfter` 搬進 `crawler/html.ts`;`feeHint` 改從 `FEE_NOTE_STATUSES` 取、`FeeHint` 由 `BrandSource["feeHint"]` 推出;`data/README.md`、`app/_components/brand/README.md`、`tests/README.md`、`crawler/README.md` 補上。
+- plan 影響範圍沒列的檔:補進「修改檔案」。
+

@@ -29,3 +29,6 @@ export const GEOCODE_CACHE_PATH = "data/geocode-cache.json";
 export const GCIS_COMPANY_API = "https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6";
 /** Nominatim 地址查詢(參數 format=jsonv2&countrycodes=tw&limit=1) */
 export const NOMINATIM_SEARCH = "https://nominatim.openstreetmap.org/search";
+
+/** 官網來的費用,來源名稱固定寫這個(畫面顯示「來源:官網」) */
+export const OFFICIAL_FEE_SOURCE_NAME = "官網";

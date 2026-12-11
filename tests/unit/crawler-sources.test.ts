@@ -78,3 +78,23 @@ test("UNIT-06 解析規則不是函式會被擋;名單每筆都有解析規則",
     expect(typeof brand.adapter, `品牌 ${brand.id}`).toBe("function");
   }
 });
+
+const feeAdapter = () => ({ status: "ok", value: { fees: {}, feeNoteText: null } });
+
+test("ERR-20 費用頁要跟加盟頁同一個網站;標記只收 imageOnly、notMentioned", () => {
+  const sameSite = { ...valid, feePages: [{ url: "https://www.example.com/fees", adapter: feeAdapter }] };
+  expect(parse([sameSite]).success).toBe(true);
+  const otherSite = { ...valid, feePages: [{ url: "https://yesally.com.tw/list_in.php?ID=1", adapter: feeAdapter }] };
+  const { success, issues } = parse([otherSite]);
+  expect(success).toBe(false);
+  expect(issues.join("\n")).toContain("feePages");
+  expect(parse([{ ...valid, feePages: [{ url: "http://example.com/fees", adapter: feeAdapter }] }]).success).toBe(false);
+  expect(parse([{ ...valid, feeHint: "imageOnly" }]).success).toBe(true);
+  expect(parse([{ ...valid, feeHint: "listed" }]).success).toBe(false);
+});
+
+test("UNIT-06 沒寫費用頁和標記時,預設是沒有費用頁、沒標記", () => {
+  const result = brandSourcesSchema.safeParse([valid]);
+  expect(result.success && result.data[0].feePages).toEqual([]);
+  expect(result.success && result.data[0].feeHint).toBeNull();
+});

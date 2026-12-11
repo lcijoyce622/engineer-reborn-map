@@ -1,12 +1,14 @@
 import { expect, test } from "vitest";
 import { formatArea, formatCount, formatDate, formatMoney, formatStoreCount, isMoneyDisclosed } from "../../lib/brands/format";
 import type { Money } from "../../lib/brands/types";
+import { TEST_FEE_SOURCE } from "./brand-builder";
 
 const money = (min: number | null, max: number | null, period: Money["period"] = "once"): Money => ({
   raw: "任意",
   min,
   max,
   period,
+  source: TEST_FEE_SOURCE,
 });
 
 test("ACT-07 金額顯示格式", () => {

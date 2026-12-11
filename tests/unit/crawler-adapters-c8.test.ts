@@ -114,7 +114,11 @@ describe("UNIT-05 解析規則(第 c8 批 16 個品牌,用存下來的最小片�
   });
 
   test("UNIT-05 baoximantou 只有頁尾公司名;聯絡只有 Facebook,不收", () => {
-    expect(parse(baoximantouAdapter, baoximantouHtml)).toEqual({ ...EMPTY, companyName: "穀旺股份有限公司" });
+    expect(parse(baoximantouAdapter, baoximantouHtml)).toEqual({
+      ...EMPTY,
+      companyName: "穀旺股份有限公司",
+      feeNoteText: "加盟方案、費用與合作條件，以品牌正式回覆為準。",
+    });
   });
 
   test("UNIT-05 longhoramen 總部地址(去掉空格)、客服電話;加盟專線是手機、門市電話不收", () => {

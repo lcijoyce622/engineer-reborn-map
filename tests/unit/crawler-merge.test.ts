@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { BRANDS_SCHEMA_VERSION } from "../../lib/brands/constants";
 import { mergeWithPrevious } from "../../crawler/merge";
 import type { BrandOutcome } from "../../crawler/types";
 import type { Brand, BrandsFile, CrawlErrorCode } from "../../lib/brands/types";
@@ -8,11 +9,11 @@ const NOW = new Date("2026-12-10T08:00:00.000Z");
 const NOW_ISO = NOW.toISOString();
 const OLD = "2026-12-01T00:00:00Z";
 
-const file = (brands: Brand[]): BrandsFile => ({ schemaVersion: 1, generatedAt: OLD, brands });
+const file = (brands: Brand[]): BrandsFile => ({ schemaVersion: BRANDS_SCHEMA_VERSION, generatedAt: OLD, brands });
 const old = (id: string, overrides: Partial<Brand> = {}) =>
   makeBrand({ id, source: { url: `https://${id}.example.com`, fetchedAt: OLD }, ...overrides });
 const fresh = (id: string) => makeBrand({ id, source: { url: `https://${id}.example.com`, fetchedAt: NOW_ISO } });
-const done = (id: string): BrandOutcome => ({ id, status: "done", brand: fresh(id), droppedLinks: [] });
+const done = (id: string): BrandOutcome => ({ id, status: "done", brand: fresh(id), droppedLinks: [], feePageFailures: [], feeNoteUnconfirmed: false });
 const failed = (id: string, code: CrawlErrorCode): BrandOutcome => ({
   id,
   status: "failed",
@@ -150,6 +151,6 @@ describe("UNIT-09 合併規則", () => {
 
   test("schemaVersion 和 generatedAt", () => {
     const result = mergeWithPrevious({ sources: [], previous: file([]), outcomes: [], only: null, now: () => NOW });
-    expect(result).toEqual({ schemaVersion: 1, generatedAt: NOW_ISO, brands: [] });
+    expect(result).toEqual({ schemaVersion: BRANDS_SCHEMA_VERSION, generatedAt: NOW_ISO, brands: [] });
   });
 });

@@ -1,11 +1,11 @@
 /** 昌平炸雞(cpfc2001)的解析規則:https://cpfc2001.com/join-franchise.html */
 import { findByText, linesOf, loadHtml } from "../html";
 import { parseMoney } from "../money";
-import type { Money } from "@/lib/brands/types";
+import type { MoneyValue } from "@/lib/brands/types";
 import type { AdapterOutput, BrandAdapter } from "../types";
 
 /** 「18萬9千」這種寫法 parseMoney 看不懂,這裡換算成元 */
-function wanQian(raw: string): Money | null {
+function wanQian(raw: string): MoneyValue | null {
   const match = /(\d+)\s*萬\s*(\d+)\s*千/.exec(raw);
   if (!match) return null;
   const yuan = Number(match[1]) * 10000 + Number(match[2]) * 1000;

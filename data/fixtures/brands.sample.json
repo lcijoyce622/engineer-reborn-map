@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "generatedAt": "2026-12-10T02:00:00Z",
   "brands": [
     {
@@ -25,25 +25,49 @@
           "raw": "總投資 80–120 萬",
           "min": 800000,
           "max": 1200000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://pearl-lab.example.com/franchise",
+            "fetchedAt": "2026-12-09T00:00:00Z"
+          }
         },
         "franchiseFee": {
           "raw": "加盟金 15 萬",
           "min": 150000,
           "max": 150000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://pearl-lab.example.com/franchise",
+            "fetchedAt": "2026-12-09T00:00:00Z"
+          }
         },
         "deposit": {
           "raw": "保證金 10 萬(本票)",
           "min": 100000,
           "max": 100000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://pearl-lab.example.com/franchise",
+            "fetchedAt": "2026-12-09T00:00:00Z"
+          }
         },
         "fitout": {
           "raw": "裝潢設備 洽詢",
           "min": null,
           "max": null,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://pearl-lab.example.com/franchise",
+            "fetchedAt": "2026-12-09T00:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -73,6 +97,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://pearl-lab.example.com/franchise"
       }
     },
     {
@@ -98,7 +127,13 @@
           "raw": "總投資 49 萬起",
           "min": 490000,
           "max": null,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://teatime-pearl.example.com/franchise",
+            "fetchedAt": "2026-12-09T01:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -119,6 +154,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://teatime-pearl.example.com/franchise"
       }
     },
     {
@@ -144,13 +184,25 @@
           "raw": "總投資 50–70 萬",
           "min": 500000,
           "max": 700000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://fried-knights.example.com/franchise",
+            "fetchedAt": "2026-12-09T02:00:00Z"
+          }
         },
         "franchiseFee": {
           "raw": "加盟金 10 萬",
           "min": 100000,
           "max": 100000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://fried-knights.example.com/franchise",
+            "fetchedAt": "2026-12-09T02:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -174,6 +226,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://fried-knights.example.com/franchise"
       }
     },
     {
@@ -199,7 +256,13 @@
           "raw": "總投資 300–450 萬",
           "min": 3000000,
           "max": 4500000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://burger-temple.example.com/franchise",
+            "fetchedAt": "2026-12-09T03:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -223,6 +286,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://burger-temple.example.com/franchise"
       }
     },
     {
@@ -248,7 +316,13 @@
           "raw": "總投資 150–250 萬",
           "min": 1500000,
           "max": 2500000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://allday-mart.example.com/franchise",
+            "fetchedAt": "2026-12-09T04:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -272,6 +346,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://allday-mart.example.com/franchise"
       }
     },
     {
@@ -297,7 +376,13 @@
           "raw": "35 萬起",
           "min": 350000,
           "max": null,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://mold-eggcake.example.com/franchise",
+            "fetchedAt": "2026-12-09T05:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -318,6 +403,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://mold-eggcake.example.com/franchise"
       }
     },
     {
@@ -343,13 +433,25 @@
           "raw": "洽詢",
           "min": null,
           "max": null,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://donshan-duck.example.com/franchise",
+            "fetchedAt": "2026-12-09T06:00:00Z"
+          }
         },
         "franchiseFee": {
           "raw": "洽詢",
           "min": null,
           "max": null,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://donshan-duck.example.com/franchise",
+            "fetchedAt": "2026-12-09T06:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -370,6 +472,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "contact",
+        "text": "加盟費用請洽總部加盟專線",
+        "url": "https://donshan-duck.example.com/franchise"
       }
     },
     {
@@ -395,7 +502,13 @@
           "raw": "總投資 28–42 萬",
           "min": 280000,
           "max": 420000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://guava-lab.example.com/franchise",
+            "fetchedAt": "2026-12-09T07:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -419,6 +532,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://guava-lab.example.com/franchise"
       }
     },
     {
@@ -444,7 +562,13 @@
           "raw": "總投資 60–90 萬",
           "min": 600000,
           "max": 900000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://dawn-breakfast.example.com/franchise",
+            "fetchedAt": "2026-11-13T02:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -470,6 +594,11 @@
         "status": "stale",
         "since": "2026-11-20T02:00:00Z",
         "reason": "HTTP_BLOCKED"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://dawn-breakfast.example.com/franchise"
       }
     },
     {
@@ -495,13 +624,25 @@
           "raw": "總投資 180–220 萬",
           "min": 1800000,
           "max": 2200000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://pourover-bard.example.com/franchise",
+            "fetchedAt": "2026-12-09T00:00:00Z"
+          }
         },
         "royalty": {
           "raw": "每月 3,000 元",
           "min": 3000,
           "max": 3000,
-          "period": "monthly"
+          "period": "monthly",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://pourover-bard.example.com/franchise",
+            "fetchedAt": "2026-12-09T00:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -525,6 +666,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://pourover-bard.example.com/franchise"
       }
     },
     {
@@ -550,7 +696,13 @@
           "raw": "總投資 280–320 萬",
           "min": 2800000,
           "max": 3200000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://auto-laundry.example.com/franchise",
+            "fetchedAt": "2026-12-09T01:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -574,6 +726,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://auto-laundry.example.com/franchise"
       }
     },
     {
@@ -599,7 +756,13 @@
           "raw": "總投資 60 萬起",
           "min": 600000,
           "max": null,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://sample-braised.example.com/franchise",
+            "fetchedAt": "2026-12-09T00:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -620,6 +783,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://sample-braised.example.com/franchise"
       }
     },
     {
@@ -645,7 +813,13 @@
           "raw": "加盟金 10 萬",
           "min": 100000,
           "max": 100000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://sample-bento.example.com/franchise",
+            "fetchedAt": "2026-12-09T00:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -666,6 +840,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://sample-bento.example.com/franchise"
       }
     },
     {
@@ -686,14 +865,7 @@
           "lng": 120.6736
         }
       ],
-      "fees": {
-        "totalInvestment": {
-          "raw": "洽詢",
-          "min": null,
-          "max": null,
-          "period": "once"
-        }
-      },
+      "fees": {},
       "storeCount": {
         "direct": null,
         "franchise": null
@@ -712,6 +884,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://sample-noodles.example.com/franchise"
       }
     },
     {
@@ -737,7 +914,13 @@
           "raw": "總投資 150–200 萬",
           "min": 1500000,
           "max": 2000000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://sample-dessert.example.com/franchise",
+            "fetchedAt": "2026-12-09T00:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -758,6 +941,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://sample-dessert.example.com/franchise"
       }
     },
     {
@@ -783,7 +971,13 @@
           "raw": "總投資 300 萬起",
           "min": 3000000,
           "max": null,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://sample-hotpot.example.com/franchise",
+            "fetchedAt": "2026-12-09T00:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -804,6 +998,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://sample-hotpot.example.com/franchise"
       }
     },
     {
@@ -829,7 +1028,13 @@
           "raw": "加盟金 30 萬",
           "min": 300000,
           "max": 300000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://sample-education.example.com/franchise",
+            "fetchedAt": "2026-12-09T00:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -850,6 +1055,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://sample-education.example.com/franchise"
       }
     },
     {
@@ -875,7 +1085,13 @@
           "raw": "總投資 100 萬",
           "min": 1000000,
           "max": 1000000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://sample-beauty.example.com/franchise",
+            "fetchedAt": "2026-12-09T00:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -896,6 +1112,11 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://sample-beauty.example.com/franchise"
       }
     },
     {
@@ -921,7 +1142,13 @@
           "raw": "總投資 500 萬起",
           "min": 5000000,
           "max": null,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://sample-fitness.example.com/franchise",
+            "fetchedAt": "2026-12-09T00:00:00Z"
+          }
         }
       },
       "storeCount": {
@@ -942,6 +1169,55 @@
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://sample-fitness.example.com/franchise"
+      }
+    },
+    {
+      "id": "sample-image",
+      "name": "剪刀美髮(圖片價目)",
+      "industry": "beauty",
+      "company": {
+        "name": "範例剪刀美髮有限公司",
+        "taxId": null
+      },
+      "franchiseUrl": "https://sample-image.example.com/franchise",
+      "locations": [
+        {
+          "kind": "hq",
+          "address": "臺北市範例路8號",
+          "city": "臺北市",
+          "lat": 25.033,
+          "lng": 121.5654
+        }
+      ],
+      "fees": {},
+      "storeCount": {
+        "direct": null,
+        "franchise": null
+      },
+      "areaPing": null,
+      "briefings": [],
+      "contacts": {
+        "phone": null,
+        "line": null,
+        "email": null,
+        "formUrl": null
+      },
+      "source": {
+        "url": "https://sample-image.example.com/franchise",
+        "fetchedAt": "2026-12-09T00:00:00Z"
+      },
+      "freshness": {
+        "status": "fresh"
+      },
+      "feeNote": {
+        "status": "imageOnly",
+        "text": null,
+        "url": "https://sample-image.example.com/franchise"
       }
     }
   ]

@@ -89,6 +89,7 @@ type Money = {
   min: number | null;        // 單位:新台幣元;null = 未公開
   max: number | null;        // 「起」只有 min
   period: 'once' | 'monthly';
+  source: { kind: 'official' | 'platform'; name: string; url: string; fetchedAt: string };   // 這筆費用從哪一頁讀到(版本 2;目前都是官網)
 };
 
 type BrandLocation = {
@@ -113,9 +114,11 @@ type Brand = {
   contacts: { phone: string | null; line: string | null; email: string | null; formUrl: string | null };
   source: { url: string; fetchedAt: string };                       // ISO
   freshness: { status: 'fresh' } | { status: 'stale'; since: string; reason: CrawlErrorCode };
+  // 費用說明(版本 2):listed 有金額、contact 官網寫明要洽詢(text 是官網原文)、imageOnly 金額只在圖片或 PDF、notMentioned 官網沒提費用
+  feeNote: { status: 'listed' | 'contact' | 'imageOnly' | 'notMentioned'; text: string | null; url: string };
 };
 
-type BrandsFile = { schemaVersion: 1; generatedAt: string; brands: Brand[] };
+type BrandsFile = { schemaVersion: 2; generatedAt: string; brands: Brand[] };
 
 // 共用結果格式(跟 task-board 一致);爬蟲和網址解析用
 type Result<T, C extends string> =
@@ -171,13 +174,23 @@ type BrandSource = {
   taxId: string | null;                          // 有就填;用來補政府公司資料
   hqOverride: { address: string; lat: number; lng: number } | null;  // 轉座標不準或被擋時手動填
   adapter: BrandAdapter;                        // T-006 加;T-005 的 crawler/sourceSchema.ts 還沒有
+  feePages: { url: string; adapter: FeeAdapter }[];        // 同官網、寫金額或洽詢說明的另一頁(T-006 擴充二);名單可省略,預設 []
+  feeHint: 'imageOnly' | 'notMentioned' | null;          // 人工確認過的費用狀態;名單可省略,預設 null
 };
 // 實作:crawler/sourceSchema.ts 的 brandSourceSchema(欄位規則取 brandSchema 同名欄位)、brandSourcesSchema(擋 id 和加盟頁網址重複)
 // 解析規則只回官網上才有的欄位;id、名稱、產業、網址從 BrandSource 來
-type AdapterOutput = Pick<Brand, 'fees' | 'storeCount' | 'areaPing' | 'briefings' | 'contacts'> & { hqAddress: string | null; companyName: string | null };
+type MoneyValue = Omit<Money, 'source'>;     // 解析規則回不含來源的金額,爬蟲合併時統一補來源
+type AdapterOutput = Pick<Brand, 'storeCount' | 'areaPing' | 'briefings' | 'contacts'> & {
+  fees: Partial<Record<FeeKey, MoneyValue>>;
+  hqAddress: string | null;
+  companyName: string | null;
+  feeNoteText?: string | null;               // 官網寫明費用要洽詢的原文
+};
 type AdapterContext = { fetchedAt: Date };   // 官網日期沒寫年份時用抓取日判斷今年或明年
 type BrandAdapter = (html: string, context: AdapterContext) => Result<AdapterOutput, 'PARSE_FAILED'>;
-// 實作(T-006):crawler/main.ts 進入點 → run.ts runCrawl／crawlBrand(每個品牌的狀態)→ merge.ts mergeWithPrevious → store.ts writeBrandsFile(先整份驗證、寫暫存檔再改名)→ summary.ts formatSummary
+// 費用頁的解析規則:只讀官網另一頁上的費用和洽詢原文(crawler/feePages/<品牌 id>.ts)
+type FeeAdapter = (html: string, context: AdapterContext) => Result<{ fees: Partial<Record<FeeKey, MoneyValue>>; feeNoteText: string | null }, 'PARSE_FAILED'>;
+// 實作(T-006):crawler/main.ts 進入點 → store.ts readPrevious(讀到版本 1 時換算成版本 2)→ run.ts runCrawl／crawlBrand(每個品牌的狀態;費用頁在 crawlFeePages)→ fees.ts mergeFees／computeFeeNote(費用合併、補來源、判斷費用說明)→ merge.ts mergeWithPrevious → store.ts writeBrandsFile(先整份驗證、寫暫存檔再改名)→ summary.ts formatSummary
 // 抓網頁:fetchPage.ts createPoliteFetcher(robots.txt、同網站間隔、轉址限同網域、2 MB、30 秒);robots.ts、urls.ts isSameSite
 // 連結檢查統一在 run.ts 用最後的頁面網址做(urls.ts filterLinks),解析規則只回原始 href
 // 補資料:company.ts lookupCompany、createCompanyLookup(只用統編查政府資料、兩次間隔);geocode.ts normalizeAddress、createGeocoder(分欄查 Nominatim:有區名時 city=區、state=縣市;快取;連不上和查不到分開講)
@@ -195,7 +208,10 @@ type BrandAdapter = (html: string, context: AdapterContext) => Result<AdapterOut
 **爬蟲,每個品牌**:`pending → fetching → parsing → enriching → geocoding → done`;任何一步失敗 → `failed(code)`。實作:`crawlBrand` 依序執行這幾步,對外只回 `done`／`failed(code)`(`BrandOutcome.status`)。
 
 - 每個品牌抓完先單獨驗證,不合格 → `failed(INVALID_RECORD)`。
-- 解析規則跑完,官網上才有的欄位(費用、門市數、坪數、說明會、聯絡方式、總部地址、公司名)全部是空的 → 當成解析失敗 `failed(PARSE_FAILED)`,不拿空資料覆蓋上次的。
+- 解析規則跑完,官網上才有的欄位(費用、洽詢原文、門市數、坪數、說明會、聯絡方式、總部地址、公司名)全部是空的 → 當成解析失敗 `failed(PARSE_FAILED)`,不拿空資料覆蓋上次的。
+- parsing 之後依序抓名單上的 `feePages`(同一套 robots、間隔、上限、轉址限同網域);某頁失敗不算品牌失敗,那頁負責的費用沿用上次資料裡 `source.url` 是那頁的那幾筆,摘要列在「費用頁失敗」。
+- 費用合併:每個項目依頁的順序(加盟頁在前)取第一個有數字的,都沒有數字才取第一個有原文的;每筆補來源。
+- 費用說明依序判斷:有任一項有數字 → `listed`;有洽詢原文 → `contact`;名單有標 → 照標;都沒有 → 沿用上次;上次也沒有,或上次是 `notMentioned` 但名單沒標 → 記 `notMentioned` 並在摘要列為「費用說明待確認」。
 - `failed` 時:上次有這個品牌 → 用上次的資料,`freshness` 改 `stale`(已經是 `stale` 就保留原本的 `since`);上次沒有(包括第一次跑)→ 不放進資料檔。
 - 只抓指定品牌時(`npm run crawl -- --only <id>`):名單上其他品牌照上次的資料原樣留著,`freshness` 不變。
 
@@ -215,7 +231,7 @@ type BrandAdapter = (html: string, context: AdapterContext) => Result<AdapterOut
 
 新增:
 
-- `data/brands.json`:`BrandsFile`,正式資料。`schemaVersion` 從 1 開始;格式改時在同一個改動裡改 schema、爬蟲和資料檔。
+- `data/brands.json`:`BrandsFile`,正式資料。`schemaVersion` 從 1 開始,T-006 擴充二升到 2(費用來源、費用說明);格式改時在同一個改動裡改 schema、爬蟲和資料檔,爬蟲讀到舊版會自動換算(`crawler/store.ts`)。
 - `data/fixtures/brands.sample.json`:範例資料(虛構品牌,含極端值),開發和 e2e 用。
 - `data/geocode-cache.json`:`{ [地址]: { lat, lng, at } }`,地址沒變就不重查。
 - `crawler/sources.ts`:品牌名單,一個品牌一筆 `BrandSource`。
@@ -227,6 +243,7 @@ type BrandAdapter = (html: string, context: AdapterContext) => Result<AdapterOut
 | 品牌地點是清單 | W-001 門市分布地圖 | 只有一筆 `kind: 'hq'` | 加 `kind: 'store'`,地圖依 kind 顯示 |
 | 主題素材集中 | W-004 換主題風格 | `theme/default/` 一套,頁面只透過 `theme/index.ts` 拿文案和圖片 | 加 `theme/<新主題>/`,再加切換 |
 | 品牌資料只有一個讀取入口 | W-005 品牌方自己填資料、回報錯誤 | `lib/data` 打包時讀 JSON | 品牌方資料先合併進資料檔,或 `lib/data` 改從 Supabase 讀;頁面不用改 |
+| 費用來源保留「平台」 | 之後收加盟媒合平台的金額(T-006 擴充二) | 每筆費用的 `source.kind` 目前都是 `official` | 取得平台授權後,名單加平台頁和解析規則,`source.kind: 'platform'`、`name` 寫平台名;畫面的「來源:{name}」不用改 |
 
 ## 效能
 

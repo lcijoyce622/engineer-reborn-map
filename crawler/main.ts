@@ -23,7 +23,7 @@ async function main(): Promise<number> {
   }
   const { only } = args.value;
 
-  const { file: previous, warning } = readPrevious();
+  const { file: previous, warning } = readPrevious(undefined, new Map(sources.map((source) => [source.id, source.feeHint])));
   const cache = readGeocodeCache();
   const geocoder = createGeocoder({ fetchImpl: fetch, sleep, cache });
   const fetcher = createPoliteFetcher({ sleep, now: () => Date.now() });
@@ -40,6 +40,7 @@ async function main(): Promise<number> {
     sources,
     only,
     deps,
+    previous,
     onBrandDone: (outcome, index, count) => {
       const result = outcome.status === "done" ? "成功" : `失敗 ${outcome.code}:${outcome.message}`;
       console.log(`[${index + 1}/${count}] ${outcome.id} ${result}`);

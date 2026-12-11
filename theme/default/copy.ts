@@ -91,6 +91,11 @@ export const copy: ThemeCopy = {
     line: "官方 LINE ↗",
     email: "email",
     source: "資料來源:官網加盟頁 ↗",
+    feeSource: "來源:{name} ↗",
+    feeNoteContact: "官網寫明要洽詢:「{text}」",
+    feeNoteImageOnly: "官網的費用寫在圖片或 PDF 裡,請點原頁查看",
+    feeNoteNotMentioned: "官網沒有公開費用,請直接聯絡品牌",
+    feeNoteLink: "看原頁 ↗",
     fetchedAt: "抓取日期 {date}",
   },
   about: {

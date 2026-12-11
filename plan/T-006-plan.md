@@ -1,10 +1,10 @@
 ---
 ticket: T-006
-status: implementing
+status: ready
 size: 大
 mode: 陪跑
 branch: feat/T-006-crawler
-verified: 2026-12-11 未 commit 的工作區(審查修改後、第三次全量實跑後)
+verified: 2026-12-11 未 commit 的工作區(擴充二審查修改後;第四次全量實跑加重抓城市漢堡、天心坊)
 updated: 2026-12-11
 ---
 
@@ -124,22 +124,7 @@ updated: 2026-12-11
 
 範圍對照:`feeNote.url`、摘要的兩段新段落是需求 16、AC-15、AC-16 的延伸(看原頁、失敗看得到),改動小。畫面只動詳細面板的費用區。
 
-測試項目(寫進「測試項目」段):
-
-- UNIT-11 資料格式【自動,`tests/unit/brands-schema.test.ts`】:前置 範例品牌;① 費用沒有 `source` → 驗證不過 ② `source.url` 是 `http:` → 不過 ③ `feeNote.status` 不是四種之一 → 不過 ④ `contact` 且 `text` 為 null → 不過 ⑤ 四種狀態各一筆合法 → 通過(AC-15)
-- UNIT-12 費用頁解析規則【自動,`tests/unit/crawler-fee-pages.test.ts`】:13 個費用頁各一條,用片段 `toEqual` 逐欄比對(例 7-11:`franchiseFee.raw` 含「30萬元」、`min` 300000;`deposit.min` 600000;`fitout.min` 1800000);洽詢的 4 個比對原文;各規則收到 404 頁回 `PARSE_FAILED`(AC-14、AC-15)
-- UNIT-13 費用合併和說明【自動,`tests/unit/crawler-fees.test.ts`】:① 加盟頁和費用頁都有加盟金數字 → 用加盟頁的,`source.url` 是加盟頁 ② 加盟頁只有原文「洽詢」、費用頁有數字 → 用費用頁的 ③ 都只有原文 → 用加盟頁的原文 ④ 四種狀態判斷各一條 ⑤ 沒有費用、沒有原文、沒有標記、有上次 → 上次的說明 ⑥ 都沒有 → `notMentioned` 且標待確認(AC-15、AC-16)
-- UNIT-14 舊版資料換算【自動,`tests/unit/crawler-store.test.ts`】:版本 1 的檔(2 個品牌,一個有加盟金、一個沒費用)讀進來 → 版本 2;有加盟金的 `source.name` 是「官網」、`url` 是加盟頁、`fetchedAt` 是品牌的;說明分別是 `listed` 和 `notMentioned`(AC-16)
-- UNIT-10 加一條:兩次只差費用的 `source.fetchedAt` → 不算有變化
-- STATE-07 費用頁成功【自動,`tests/unit/crawler-run.test.ts`】:假抓網頁回加盟頁和費用頁 → 品牌費用來自費用頁、`source.url` 是費用頁(AC-16)
-- STATE-08 費用頁失敗【自動】:上次有加盟金(`source.url` = 費用頁)、這次費用頁回 `HTTP_FAILED` → 加盟金沿用上次的、說明沿用上次、品牌 `done`、`feePageFailures` 有那頁(AC-16)
-- ERR-19 費用頁失敗且上次沒資料 → 品牌照常 `done`,說明照規則算,摘要列出(AC-16)
-- ERR-20 名單上費用頁跟加盟頁不同網站 → `brandSourcesSchema` 驗證不過【自動,`tests/unit/crawler-sources.test.ts`】
-- UI-02 摘要有「費用頁失敗」「費用說明待確認」兩段【自動,`tests/unit/crawler-summary.test.ts`】
-- ACT-08 實跑【手動】:全量跑產生版本 2 資料後,`seven-eleven`、`okmart`、`simplemartretail` 的加盟金、履約擔保、裝潢都有數字,`source.name` 是「官網」、`url` 是費用頁;佐證 `node -e` 印出(AC-14)
-- EXP-04 實跑【手動】:資料檔每個品牌都有 `feeNote`;`contact` 的都有原文;摘要「費用說明待確認」是空的(AC-15)
-- UI-03 詳細面板【自動,`tests/e2e`】:範例資料的有金額品牌,每個費用列有「來源:官網」連結,`target="_blank"`、`rel` 含 `noopener`、`href` 等於 `source.url`(AC-17)
-- UI-04 詳細面板【自動,`tests/e2e`】:範例資料四種說明的品牌各打開一次,費用區看得到對應文案(`contact` 含官網原文)和「看原頁」連結(AC-15、AC-17)
+測試項目:見「測試項目」段的 UNIT-11～14、STATE-07、STATE-08、ERR-19、ERR-20、UI-02～04、ACT-08、EXP-04(UNIT-10 加一條)。
 
 ## 範圍對照
 
@@ -194,6 +179,8 @@ updated: 2026-12-11
 
 - cama café:使用條款寫「禁止使用自動化腳本…等非人工操作」,上下文是 App;使用者 2026-12-11 決定繼續收
 - 擴充實跑:地址裡有「村」「鄰」時,`normalizeAddress` 不算進路名(例「黃厝村美港路」原本整段當路名,查不到座標)｜為什麼:4 個品牌卡在這裡｜錯了的代價:改 `crawler/geocode.ts` 一行規則,UNIT-08 有測試
+- 擴充二審查:城市漢堡只收主品牌方案卡的「109 萬」當總投資;「免權利金」寫在另一個方案(20 呎智能貨櫃店)的卡片,不收｜為什麼:那是貨櫃店的條件,套到主品牌會誤導｜錯了的代價:改 `crawler/adapters/cityburger.ts` 一處
+- 擴充二:公文式教育加盟金「30 萬初始加盟金,簽約享 16 萬」記成 16～30 萬;7-11、OK mart 履約擔保「現金 60 萬或 150 萬不動產」取現金 60 萬｜為什麼:兩個數字擇一,取使用者實際要付的現金或優惠價｜錯了的代價:改對應的費用頁規則
 - 擴充實跑:「只有地址、加盟頁沒寫公司名」的品牌,先填了手動座標實跑,結果仍因沒有公司名失敗,已拿掉｜為什麼:手動座標只補地址、不補公司名｜錯了的代價:沒有(已還原)
 
 ## 修改檔案
@@ -227,6 +214,12 @@ updated: 2026-12-11
 - [修改] `tests/unit/crawler-sources.test.ts` — `valid` 補 `adapter`、每個品牌都有 `adapter`、ERR-05 拆兩案
 - [修改] `docs/architecture.md`、`docs/tech-v1.md`、`crawler/README.md`、`tests/README.md`、`data/README.md`、`scripts/README.md`
 - [修改] `plan/T-006-plan.md`、`plan/T-006-review.md`
+- [新增] 擴充二:`crawler/fees.ts`、`tests/unit/crawler-fees.test.ts`、`tests/unit/crawler-fee-pages.test.ts`、`tests/e2e/fees.spec.ts`、`tests/fixtures/brands/v1.json`
+- [新增] 費用頁解析規則 13 個:`crawler/feePages/austinenglish.ts`、`crawler/feePages/chingshin.ts`、`crawler/feePages/eje.ts`、`crawler/feePages/giraffe.ts`、`crawler/feePages/jaouyang.ts`、`crawler/feePages/kumon-km.ts`、`crawler/feePages/okmart.ts`、`crawler/feePages/seven-eleven.ts`、`crawler/feePages/simplemartretail.ts`、`crawler/feePages/teashop168.ts`、`crawler/feePages/tomato-co.ts`、`crawler/feePages/wu-tau.ts`、`crawler/feePages/yilexilaundry.ts`
+- [新增] 費用頁片段 13 個:`tests/fixtures/crawler/fee-austinenglish.html`、`tests/fixtures/crawler/fee-chingshin.html`、`tests/fixtures/crawler/fee-eje.html`、`tests/fixtures/crawler/fee-giraffe.html`、`tests/fixtures/crawler/fee-jaouyang.html`、`tests/fixtures/crawler/fee-kumon-km.html`、`tests/fixtures/crawler/fee-okmart.html`、`tests/fixtures/crawler/fee-seven-eleven.html`、`tests/fixtures/crawler/fee-simplemartretail.html`、`tests/fixtures/crawler/fee-teashop168.html`、`tests/fixtures/crawler/fee-tomato-co.html`、`tests/fixtures/crawler/fee-wu-tau.html`、`tests/fixtures/crawler/fee-yilexilaundry.html`
+- [修改] 擴充二:`lib/brands/schema.ts`、`lib/brands/types.ts`、`lib/brands/format.ts`、`lib/brands/README.md`、`crawler/types.ts`、`crawler/money.ts`、`crawler/run.ts`、`crawler/store.ts`、`crawler/summary.ts`、`crawler/main.ts`、`crawler/config.ts`、`crawler/sourceSchema.ts`、`crawler/adapters/baoximantou.ts`、`app/_components/brand/BrandDetail.tsx`、`theme/types.ts`、`theme/default/copy.ts`、`tests/unit/brand-builder.ts`、`tests/unit/brands-derive.test.ts`、`tests/unit/brands-format.test.ts`、`tests/unit/crawler-merge.test.ts`、`tests/unit/crawler-summary.test.ts`、`tests/unit/crawler-store.test.ts`、`tests/unit/crawler-run.test.ts`、`tests/unit/crawler-money.test.ts`、`tests/unit/crawler-adapters-c8.test.ts`、`tests/unit/load-brands.test.ts`、`.claude/launch.json`(多一組 3016 埠的本機網站設定)
+- [修改] 擴充二連帶:`tests/e2e/list.spec.ts`(範例資料加 `sample-image`,四種排序預期補上它)、`crawler/adapters/cpfc2001.ts`、`crawler/adapters/u-wash.ts`、`crawler/adapters/yellowgirl.ts`(金額型別改 `MoneyValue`)、`crawler/adapters/cityburger.ts`、`tests/unit/crawler-adapters-c1.test.ts`、`tests/fixtures/crawler/cityburger.html`(主品牌方案 109 萬)、`tests/unit/brands-schema.test.ts`、`tests/unit/crawler-sources.test.ts`、`crawler/html.ts`(`cellsAfter` 共用)、`data/fixtures/brands.sample.json`、`data/README.md`、`tests/README.md`、`app/_components/brand/README.md`、`docs/tech-v1.md`、`docs/architecture.md`、`docs/brand-survey.md`、`crawler/README.md`
+- [修改] 清單頁捲動(使用者 2026-12-11 要求,不在單的需求內):`app/_components/list/ListScreen.tsx`(電腦版高度扣掉頂欄和頁尾,篩選和表格各自捲動)、`app/_components/list/BrandTable.tsx`(表格自己捲、標題列固定)、`app/_components/list/README.md`、`tests/e2e/list-scroll.spec.ts`
 
 ## 測試項目
 
@@ -433,13 +426,29 @@ updated: 2026-12-11
 - [x] **EXP-03** 每個產業都有職業名、圖示、顏色(AC-13)【自動】 — ✅ 18 種產業都有職業名、圖示、顏色;佐證:`theme.test.ts` 通過、`design.spec.ts` 素材規格和對比通過
   - `tests/unit/theme.test.ts` 既有的逐一檢查,產業數改 18;e2e `design.spec.ts` 既有的素材規格和對比會涵蓋新圖示和顏色
 
+### 擴充二(費用頁、費用來源、費用說明)
+
+- [x] **UNIT-11** 資料格式【自動,`tests/unit/brands-schema.test.ts`】:前置 範例品牌;① 費用沒有 `source` → 驗證不過 ② `source.url` 是 `http:` → 不過 ③ `feeNote.status` 不是四種之一 → 不過 ④ `contact` 且 `text` 為 null → 不過 ⑤ 四種狀態各一筆合法 → 通過(AC-15) — ✅ `brands-schema.test.ts` 兩條 UNIT-11 通過(缺來源、http 來源、來源種類不對、洽詢沒原文、狀態不對、沒有費用說明都擋下;四種狀態合法);佐證:`npm run check` 521 條全過(2026-12-11)
+- [x] **UNIT-12** 費用頁解析規則【自動,`tests/unit/crawler-fee-pages.test.ts`】:13 個費用頁各一條,用片段 `toEqual` 逐欄比對(例 7-11:`franchiseFee.raw` 含「30萬元」、`min` 300000;`deposit.min` 600000;`fitout.min` 1800000);洽詢的 4 個比對原文;各規則收到 404 頁回 `PARSE_FAILED`(AC-14、AC-15) — ✅ `crawler-fee-pages.test.ts` 13 個費用頁各一條加 404 頁回 PARSE_FAILED,共 26 條通過;佐證:`npm run check` 521 條全過
+- [x] **UNIT-13** 費用合併和說明【自動,`tests/unit/crawler-fees.test.ts`】:① 加盟頁和費用頁都有加盟金數字 → 用加盟頁的,`source.url` 是加盟頁 ② 加盟頁只有原文「洽詢」、費用頁有數字 → 用費用頁的 ③ 都只有原文 → 用加盟頁的原文 ④ 四種狀態判斷各一條 ⑤ 沒有費用、沒有原文、沒有標記、有上次 → 上次的說明 ⑥ 都沒有 → `notMentioned` 且標待確認(AC-15、AC-16) — ✅ `crawler-fees.test.ts` 9 條通過(有數字優先、加盟頁在前、各項來源、四種說明、沿用上次、待確認);佐證:`npm run check` 521 條全過
+- [x] **UNIT-14** 舊版資料換算【自動,`tests/unit/crawler-store.test.ts`】:版本 1 的檔(2 個品牌,一個有加盟金、一個沒費用)讀進來 → 版本 2;有加盟金的 `source.name` 是「官網」、`url` 是加盟頁、`fetchedAt` 是品牌的;說明分別是 `listed` 和 `notMentioned`(AC-16) — ✅ `crawler-store.test.ts` 兩條 UNIT-14 通過;實跑:正式資料檔版本 1 → 2 換算,113 個品牌都在;佐證:測試輸出、`node -e` 印 schemaVersion 2、品牌數 113
+- [x] **STATE-07** 費用頁成功【自動,`tests/unit/crawler-run.test.ts`】:假抓網頁回加盟頁和費用頁 → 品牌費用來自費用頁、`source.url` 是費用頁(AC-16) — ✅ `crawler-run.test.ts` STATE-07 通過;實跑:7-11 的加盟金、保證金、裝潢來源網址是 `https://www.7-11.com.tw/fr/way.asp`;佐證:`node -e` 印出(2026-12-11)
+- [x] **STATE-08** 費用頁失敗【自動】:上次有加盟金(`source.url` = 費用頁)、這次費用頁回 `HTTP_FAILED` → 加盟金沿用上次的、說明沿用上次、品牌 `done`、`feePageFailures` 有那頁(AC-16) — ✅ `crawler-run.test.ts` STATE-08 通過(費用頁 HTTP_FAILED → 費用和說明沿用上次、品牌 done、記下失敗);佐證:`npm run check` 521 條全過
+- [x] **ERR-19** 費用頁失敗且上次沒資料 → 品牌照常 `done`,說明照規則算,摘要列出(AC-16) — ✅ `crawler-run.test.ts` ERR-19 通過;實跑:第四次全量時長頸鹿美語費用頁 HTTP_FAILED,品牌照常成功,摘要「費用頁失敗」列出網址和代碼,`--only giraffe` 重抓後加盟金 35 萬;佐證:實跑終端機輸出(2026-12-11)
+- [x] **ERR-20** 名單上費用頁跟加盟頁不同網站 → `brandSourcesSchema` 驗證不過【自動,`tests/unit/crawler-sources.test.ts`】 — ✅ `crawler-sources.test.ts` ERR-20 通過(費用頁不同網站、http、標記值不對都擋);佐證:`npm run check` 521 條全過
+- [x] **UI-02** 摘要有「費用頁失敗」「費用說明待確認」兩段【自動,`tests/unit/crawler-summary.test.ts`】 — ✅ `crawler-summary.test.ts` UI-02 通過;實跑摘要有「費用頁失敗」「費用說明待確認」兩段;佐證:實跑終端機輸出(2026-12-11)
+- [x] **ACT-08** 實跑【手動】:全量跑產生版本 2 資料後,`seven-eleven`、`okmart`、`simplemartretail` 的加盟金、履約擔保、裝潢都有數字,`source.name` 是「官網」、`url` 是費用頁;佐證 `node -e` 印出(AC-14) — ✅ 第四次全量實跑後:`seven-eleven` 加盟金 30 萬、保證金 60 萬、裝潢 180 萬起;`okmart` 30 萬、60 萬、90～120 萬;`simplemartretail` 30 萬、40 萬、150～180 萬;來源都是官網費用頁;佐證:`node -e` 印出(2026-12-11)
+- [x] **EXP-04** 實跑【手動】:資料檔每個品牌都有 `feeNote`;`contact` 的都有原文;摘要「費用說明待確認」是空的(AC-15) — ✅ 實跑後 113 個品牌都有費用說明:listed 36、contact 4(都附原文)、imageOnly 6、notMentioned 67(審查修改後重抓城市漢堡、天心坊);摘要「費用說明待確認」是(無);佐證:實跑終端機輸出和 `node -e` 統計(2026-12-11)
+- [x] **UI-03** 詳細面板【自動,`tests/e2e`】:範例資料的有金額品牌,每個費用列有「來源:官網」連結,`target="_blank"`、`rel` 含 `noopener`、`href` 等於 `source.url`(AC-17) — ✅ `tests/e2e/fees.spec.ts` UI-03 通過(每個費用列有「來源:官網 ↗」、href 等於來源網址、target _blank、rel noopener);實機截圖 7-ELEVEN;佐證:`npm run test:e2e` 63 條全過、截圖 `4-7-ELEVEN-費用和來源.jpg`
+- [x] **UI-04** 詳細面板【自動,`tests/e2e`】:範例資料四種說明的品牌各打開一次,費用區看得到對應文案(`contact` 含官網原文)和「看原頁」連結(AC-15、AC-17) — ✅ `tests/e2e/fees.spec.ts` UI-04 通過(洽詢、只在圖片、沒提三種文案和看原頁連結);實機截圖清心福全、可不可;佐證:`npm run test:e2e` 63 條全過、截圖 `5-…`、`6-…`
+
 ## 工程待問
 
 - 第一次實跑後才知道:哪些品牌官網找不到公司名或總部地址(沒有統編的 16 個,只能靠官網上寫的)。找不到的品牌會因為缺公司名或地點進不了資料檔;實跑完把清單給使用者決定:手動在名單補 `taxId` 或 `hqOverride`(改名單內容,要使用者同意),或先不上。
 
 ## 測試結果
 
-結果直接勾在上方測試項目。驗證版本:2026-12-11 未 commit 的工作區(審查修改後、第三次全量實跑後)。
+結果直接勾在上方測試項目。驗證版本:2026-12-11 未 commit 的工作區(擴充二審查修改後;第四次全量實跑加重抓城市漢堡、天心坊)。
 
 ## 驗收把關
 
@@ -466,6 +475,20 @@ updated: 2026-12-11
 - 多做的、寫死、影響範圍少列:大改動不在這裡查。
 - 超出範圍:腳本列出 `tickets.base`、`wishes.base`、`wishes/W-001.md`～`W-006.md` 被刪,來自本機 dev 上還沒推到遠端的 commit 268a04a,不是這張單做的;用 `git diff dev` 看沒有這些檔。
 - plan 要整理的地方(已改):舊數字 442、ACT-01「約 10 分鐘內」、實跑輸出沒存進備註。
+
+
+驗收把關第 2 次(2026-12-11,擴充二;派 `acceptance-reviewer`,理由:擴充二審查有 🔴、審查後改過 plan 和程式)。結論:全部達成(AC-1～13 沿用第 1 次;AC-14～17 這次新查)。
+
+| 驗收條件 | 結果 | 對應測試 | 說明 |
+|---|---|---|---|
+| AC-1～AC-13 | ✅ 達成 | 同第 1 次 | 腳本確認對照和勾選;資料檔 113 個品牌、`generatedAt` 2026-12-11 |
+| AC-14 | ✅ 達成 | UNIT-12、ACT-08 | 7-11:30 萬、60 萬、180 萬起;OK mart:30 萬、60 萬、90～120 萬;美廉社:30 萬、40 萬、150～180 萬;來源都是官網、網址是各自的費用頁 |
+| AC-15 | ✅ 達成 | UNIT-11、UNIT-12、UNIT-13、EXP-04、UI-04 | 113 個品牌都有四種之一的費用說明,要洽詢的 4 個附原文;沒金額的都有名單人工標記;上次是猜的仍列待確認 |
+| AC-16 | ✅ 達成 | UNIT-13、UNIT-14、STATE-07、STATE-08、ERR-19 | 每筆費用都有來源名稱、https 原頁網址、抓取時間;費用頁失敗沿用上次(測試和長頸鹿美語實跑) |
+| AC-17 | ✅ 達成 | UI-03、UI-04 | 每個費用列有「來源:{name}」連結開新分頁;沒有金額時顯示費用說明和看原頁 |
+
+- 超出範圍:沒有(腳本結果)。多做的、寫死、影響範圍少列:大改動不在這裡查。
+- 附帶(⚠️ 不影響判定):清心福全的洽詢原文開頭是「而本公司定期舉辦加盟說明會…」,面板上讀起來不太順。
 
 ## 審查結果
 

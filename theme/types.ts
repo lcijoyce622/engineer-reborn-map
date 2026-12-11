@@ -87,6 +87,13 @@ export type ThemeCopy = {
     email: string;
     source: string;
     fetchedAt: string;
+    /** 每個費用列的來源連結,{name} = 官網或平台名 */
+    feeSource: string;
+    /** 沒有金額時的費用說明,{text} = 官網原文 */
+    feeNoteContact: string;
+    feeNoteImageOnly: string;
+    feeNoteNotMentioned: string;
+    feeNoteLink: string;
   };
   /** 關於與免責聲明頁 */
   about: {

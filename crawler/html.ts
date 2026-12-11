@@ -5,7 +5,7 @@ import { parseDocument } from "htmlparser2";
 // 節點型別從 htmlparser2 推出,不直接引用它底下的 domhandler(沒有列在 package.json)
 type Document = ReturnType<typeof parseDocument>;
 type AnyNode = Document["children"][number];
-type Element = Extract<AnyNode, { type: "tag" | "script" | "style" }>;
+export type Element = Extract<AnyNode, { type: "tag" | "script" | "style" }>;
 type Text = Extract<AnyNode, { type: "text" }>;
 
 function isText(node: AnyNode): node is Text {
@@ -146,4 +146,11 @@ export function lineValueOf(lines: string[], label: string): string | null {
 /** 地址整理:去掉開頭的郵遞區號和所有空白 */
 export function compactAddress(line: string): string {
   return line.replace(/^\d+\s+/, "").replace(/\s+/g, "");
+}
+
+/** 表格裡標籤格後面、同一列的其他格子,依序(多店型的費用表取某一欄用) */
+export function cellsAfter(label: Element): Element[] {
+  const cells: Element[] = [];
+  for (let node = label.next; node; node = node.next) if (node.type === "tag") cells.push(node);
+  return cells;
 }

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-11T08:10:58.421Z",
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T10:25:47.248Z",
   "brands": [
     {
       "id": "chingshin",
@@ -41,10 +41,15 @@
       },
       "source": {
         "url": "https://www.chingshin.tw/join.php",
-        "fetchedAt": "2026-12-11T07:29:41.992Z"
+        "fetchedAt": "2026-12-11T09:33:34.009Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "contact",
+        "text": "而本公司定期舉辦加盟說明會，詳細講解加盟所需的準備、時程、簽約、受訓、測驗、資金等資訊。",
+        "url": "https://www.chingshin.tw/qa.php"
       }
     },
     {
@@ -70,25 +75,49 @@
           "raw": "30萬",
           "min": 300000,
           "max": 300000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.dayungs.com/home/procedure/",
+            "fetchedAt": "2026-12-11T09:33:58.255Z"
+          }
         },
         "deposit": {
           "raw": "商業本票100萬元",
           "min": 1000000,
           "max": 1000000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.dayungs.com/home/procedure/",
+            "fetchedAt": "2026-12-11T09:33:58.255Z"
+          }
         },
         "fitout": {
           "raw": "設備器具120萬(實報實銷);裝潢工程、水電、看板100萬(施工前估價，實報實銷)",
           "min": null,
           "max": null,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.dayungs.com/home/procedure/",
+            "fetchedAt": "2026-12-11T09:33:58.255Z"
+          }
         },
         "totalInvestment": {
           "raw": "250萬",
           "min": 2500000,
           "max": 2500000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.dayungs.com/home/procedure/",
+            "fetchedAt": "2026-12-11T09:33:58.255Z"
+          }
         }
       },
       "storeCount": {
@@ -108,10 +137,15 @@
       },
       "source": {
         "url": "https://www.dayungs.com/home/procedure/",
-        "fetchedAt": "2026-12-11T07:29:57.217Z"
+        "fetchedAt": "2026-12-11T09:33:58.255Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.dayungs.com/home/procedure/"
       }
     },
     {
@@ -147,10 +181,15 @@
       },
       "source": {
         "url": "https://www.macutea.com.tw/recruit.php",
-        "fetchedAt": "2026-12-11T07:30:10.519Z"
+        "fetchedAt": "2026-12-11T09:34:08.901Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.macutea.com.tw/recruit.php"
       }
     },
     {
@@ -176,13 +215,25 @@
           "raw": "0",
           "min": 0,
           "max": 0,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://clwfoods.com.tw/join.php",
+            "fetchedAt": "2026-12-11T09:34:43.675Z"
+          }
         },
         "royalty": {
           "raw": "0",
           "min": 0,
           "max": 0,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://clwfoods.com.tw/join.php",
+            "fetchedAt": "2026-12-11T09:34:43.675Z"
+          }
         }
       },
       "storeCount": {
@@ -199,10 +250,15 @@
       },
       "source": {
         "url": "https://clwfoods.com.tw/join.php",
-        "fetchedAt": "2026-12-11T07:30:45.821Z"
+        "fetchedAt": "2026-12-11T09:34:43.675Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://clwfoods.com.tw/join.php"
       }
     },
     {
@@ -238,10 +294,15 @@
       },
       "source": {
         "url": "https://www.fatdfc.com/join",
-        "fetchedAt": "2026-12-11T07:31:12.843Z"
+        "fetchedAt": "2026-12-11T09:35:04.769Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.fatdfc.com/join"
       }
     },
     {
@@ -262,7 +323,44 @@
           "lng": 121.5385841
         }
       ],
-      "fees": {},
+      "fees": {
+        "franchiseFee": {
+          "raw": "新台幣30萬(未稅)，可享當期加盟金優惠。 (加盟契約期滿或終止不退還)",
+          "min": 300000,
+          "max": 300000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.okmart.com.tw/alliance_way",
+            "fetchedAt": "2026-12-11T09:35:15.738Z"
+          }
+        },
+        "deposit": {
+          "raw": "下列方式擇一即可(※契約期滿退還)1.現金60萬2.以價值150萬元之不動產設定",
+          "min": 600000,
+          "max": 600000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.okmart.com.tw/alliance_way",
+            "fetchedAt": "2026-12-11T09:35:15.738Z"
+          }
+        },
+        "fitout": {
+          "raw": "約90～120萬元",
+          "min": 900000,
+          "max": 1200000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.okmart.com.tw/alliance_way",
+            "fetchedAt": "2026-12-11T09:35:15.738Z"
+          }
+        }
+      },
       "storeCount": {
         "direct": null,
         "franchise": null
@@ -277,10 +375,15 @@
       },
       "source": {
         "url": "https://www.okmart.com.tw/alliance_system",
-        "fetchedAt": "2026-12-11T07:31:25.723Z"
+        "fetchedAt": "2026-12-11T09:35:15.738Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.okmart.com.tw/alliance_way"
       }
     },
     {
@@ -301,7 +404,44 @@
           "lng": 121.5651572
         }
       ],
-      "fees": {},
+      "fees": {
+        "franchiseFee": {
+          "raw": "30萬元(未稅)",
+          "min": 300000,
+          "max": 300000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.7-11.com.tw/fr/way.asp",
+            "fetchedAt": "2026-12-11T09:35:36.385Z"
+          }
+        },
+        "deposit": {
+          "raw": "現金60萬元或以價值150萬元不動產設定抵押",
+          "min": 600000,
+          "max": 600000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.7-11.com.tw/fr/way.asp",
+            "fetchedAt": "2026-12-11T09:35:36.385Z"
+          }
+        },
+        "fitout": {
+          "raw": "180萬元起 (依坪數大小而定)",
+          "min": 1800000,
+          "max": null,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.7-11.com.tw/fr/way.asp",
+            "fetchedAt": "2026-12-11T09:35:36.385Z"
+          }
+        }
+      },
       "storeCount": {
         "direct": null,
         "franchise": null
@@ -319,10 +459,15 @@
       },
       "source": {
         "url": "https://www.7-11.com.tw/fr/index.asp",
-        "fetchedAt": "2026-12-11T07:31:38.960Z"
+        "fetchedAt": "2026-12-11T09:35:36.385Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.7-11.com.tw/fr/way.asp"
       }
     },
     {
@@ -358,10 +503,15 @@
       },
       "source": {
         "url": "https://www.g100.com.tw/zh-tw/franchise",
-        "fetchedAt": "2026-12-11T07:31:52.342Z"
+        "fetchedAt": "2026-12-11T09:35:57.160Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.g100.com.tw/zh-tw/franchise"
       }
     },
     {
@@ -397,10 +547,15 @@
       },
       "source": {
         "url": "https://www.hongya88.com.tw/TW/Join/Join",
-        "fetchedAt": "2026-12-11T07:32:30.054Z"
+        "fetchedAt": "2026-12-11T09:36:29.267Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.hongya88.com.tw/TW/Join/Join"
       }
     },
     {
@@ -436,10 +591,15 @@
       },
       "source": {
         "url": "https://www.laya.com.tw/join/",
-        "fetchedAt": "2026-12-11T07:32:47.157Z"
+        "fetchedAt": "2026-12-11T09:36:40.024Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.laya.com.tw/join/"
       }
     },
     {
@@ -465,7 +625,13 @@
           "raw": "99.8萬元起",
           "min": 998000,
           "max": null,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.macc.com.tw/franchise_feature.php",
+            "fetchedAt": "2026-12-11T09:36:51.027Z"
+          }
         }
       },
       "storeCount": {
@@ -482,10 +648,15 @@
       },
       "source": {
         "url": "https://www.macc.com.tw/franchise_feature.php",
-        "fetchedAt": "2026-12-11T07:33:02.122Z"
+        "fetchedAt": "2026-12-11T09:36:51.027Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.macc.com.tw/franchise_feature.php"
       }
     },
     {
@@ -521,10 +692,15 @@
       },
       "source": {
         "url": "https://www.qburger.com.tw/page/franchise-info",
-        "fetchedAt": "2026-12-11T07:33:16.489Z"
+        "fetchedAt": "2026-12-11T09:37:02.826Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.qburger.com.tw/page/franchise-info"
       }
     },
     {
@@ -560,10 +736,15 @@
       },
       "source": {
         "url": "https://www.camacafe.com/Franchise/6",
-        "fetchedAt": "2026-12-11T07:33:32.303Z"
+        "fetchedAt": "2026-12-11T09:37:13.482Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.camacafe.com/Franchise/6"
       }
     },
     {
@@ -599,10 +780,15 @@
       },
       "source": {
         "url": "https://www.louisacoffee.co/franchise",
-        "fetchedAt": "2026-12-11T07:33:45.341Z"
+        "fetchedAt": "2026-12-11T09:37:24.141Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.louisacoffee.co/franchise"
       }
     },
     {
@@ -628,7 +814,13 @@
           "raw": "免加盟金",
           "min": 0,
           "max": 0,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.city-wash.com/",
+            "fetchedAt": "2026-12-11T09:37:34.954Z"
+          }
         }
       },
       "storeCount": {
@@ -645,10 +837,15 @@
       },
       "source": {
         "url": "https://www.city-wash.com/",
-        "fetchedAt": "2026-12-11T07:33:59.611Z"
+        "fetchedAt": "2026-12-11T09:37:34.954Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.city-wash.com/"
       }
     },
     {
@@ -674,19 +871,37 @@
           "raw": "免加盟金",
           "min": 0,
           "max": 0,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://mej.com.tw/",
+            "fetchedAt": "2026-12-11T09:37:46.749Z"
+          }
         },
         "royalty": {
           "raw": "免權利金",
           "min": 0,
           "max": 0,
-          "period": "monthly"
+          "period": "monthly",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://mej.com.tw/",
+            "fetchedAt": "2026-12-11T09:37:46.749Z"
+          }
         },
         "fitout": {
           "raw": "300 萬元",
           "min": 3000000,
           "max": 3000000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://mej.com.tw/",
+            "fetchedAt": "2026-12-11T09:37:46.749Z"
+          }
         }
       },
       "storeCount": {
@@ -703,10 +918,15 @@
       },
       "source": {
         "url": "https://mej.com.tw/",
-        "fetchedAt": "2026-12-11T07:34:13.259Z"
+        "fetchedAt": "2026-12-11T09:37:46.749Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://mej.com.tw/"
       }
     },
     {
@@ -742,10 +962,15 @@
       },
       "source": {
         "url": "https://kebuke.com/franchise/domestic/",
-        "fetchedAt": "2026-12-11T07:34:36.931Z"
+        "fetchedAt": "2026-12-11T09:38:08.387Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://kebuke.com/franchise/domestic/"
       }
     },
     {
@@ -781,10 +1006,15 @@
       },
       "source": {
         "url": "https://www.teatop.com.tw/franchise/",
-        "fetchedAt": "2026-12-11T07:35:04.732Z"
+        "fetchedAt": "2026-12-11T09:38:35.002Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.teatop.com.tw/franchise/"
       }
     },
     {
@@ -823,10 +1053,15 @@
       },
       "source": {
         "url": "https://8yotea.com/affiliate-area/",
-        "fetchedAt": "2026-12-11T07:35:25.489Z"
+        "fetchedAt": "2026-12-11T09:38:47.414Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "imageOnly",
+        "text": null,
+        "url": "https://8yotea.com/affiliate-area/"
       }
     },
     {
@@ -862,10 +1097,15 @@
       },
       "source": {
         "url": "https://www.presotea.com/franchise",
-        "fetchedAt": "2026-12-11T07:35:39.884Z"
+        "fetchedAt": "2026-12-11T09:38:58.648Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.presotea.com/franchise"
       }
     },
     {
@@ -904,10 +1144,15 @@
       },
       "source": {
         "url": "https://tw.tp-tea.com/join/",
-        "fetchedAt": "2026-12-11T07:35:53.324Z"
+        "fetchedAt": "2026-12-11T09:39:09.985Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://tw.tp-tea.com/join/"
       }
     },
     {
@@ -943,10 +1188,15 @@
       },
       "source": {
         "url": "https://www.t4.com.tw/franchising1.php",
-        "fetchedAt": "2026-12-11T07:36:06.482Z"
+        "fetchedAt": "2026-12-11T09:39:20.859Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.t4.com.tw/franchising1.php"
       }
     },
     {
@@ -982,10 +1232,15 @@
       },
       "source": {
         "url": "https://www.twopac.com.tw/franchise",
-        "fetchedAt": "2026-12-11T07:36:30.170Z"
+        "fetchedAt": "2026-12-11T09:39:41.778Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.twopac.com.tw/franchise"
       }
     },
     {
@@ -1011,19 +1266,37 @@
           "raw": "免保證金",
           "min": 0,
           "max": 0,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://tengzhi.tw/",
+            "fetchedAt": "2026-12-11T09:40:03.065Z"
+          }
         },
         "royalty": {
           "raw": "免權利金",
           "min": 0,
           "max": 0,
-          "period": "monthly"
+          "period": "monthly",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://tengzhi.tw/",
+            "fetchedAt": "2026-12-11T09:40:03.065Z"
+          }
         },
         "totalInvestment": {
           "raw": "NT$ 1,150,000起",
           "min": 1150000,
           "max": null,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://tengzhi.tw/",
+            "fetchedAt": "2026-12-11T09:40:03.065Z"
+          }
         }
       },
       "storeCount": {
@@ -1040,10 +1313,15 @@
       },
       "source": {
         "url": "https://tengzhi.tw/",
-        "fetchedAt": "2026-12-11T07:37:00.985Z"
+        "fetchedAt": "2026-12-11T09:40:03.065Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://tengzhi.tw/"
       }
     },
     {
@@ -1079,10 +1357,15 @@
       },
       "source": {
         "url": "https://www.sinlisiang.com.tw/franchise.htm",
-        "fetchedAt": "2026-12-11T07:37:13.530Z"
+        "fetchedAt": "2026-12-11T09:40:21.417Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.sinlisiang.com.tw/franchise.htm"
       }
     },
     {
@@ -1118,10 +1401,15 @@
       },
       "source": {
         "url": "https://www.cheogajip.com.tw/franchisee/",
-        "fetchedAt": "2026-12-11T07:37:26.616Z"
+        "fetchedAt": "2026-12-11T09:40:32.239Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.cheogajip.com.tw/franchisee/"
       }
     },
     {
@@ -1157,10 +1445,15 @@
       },
       "source": {
         "url": "https://www.dicos.com.tw/autopage/3/apply-dicos-franchise",
-        "fetchedAt": "2026-12-11T07:37:52.755Z"
+        "fetchedAt": "2026-12-11T09:40:53.821Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.dicos.com.tw/autopage/3/apply-dicos-franchise"
       }
     },
     {
@@ -1196,10 +1489,15 @@
       },
       "source": {
         "url": "https://www.tkkinc.com.tw/QA.html",
-        "fetchedAt": "2026-12-11T07:38:07.489Z"
+        "fetchedAt": "2026-12-11T09:41:04.734Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.tkkinc.com.tw/QA.html"
       }
     },
     {
@@ -1225,25 +1523,49 @@
           "raw": "新台幣 0 元",
           "min": 0,
           "max": 0,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.hambdas.com/%E6%97%A9%E9%A4%90%E5%BA%97%E5%8A%A0%E7%9B%9F/",
+            "fetchedAt": "2026-12-11T09:41:15.737Z"
+          }
         },
         "deposit": {
           "raw": "新台幣 0 元",
           "min": 0,
           "max": 0,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.hambdas.com/%E6%97%A9%E9%A4%90%E5%BA%97%E5%8A%A0%E7%9B%9F/",
+            "fetchedAt": "2026-12-11T09:41:15.737Z"
+          }
         },
         "royalty": {
           "raw": "免權利金",
           "min": 0,
           "max": 0,
-          "period": "monthly"
+          "period": "monthly",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.hambdas.com/%E6%97%A9%E9%A4%90%E5%BA%97%E5%8A%A0%E7%9B%9F/",
+            "fetchedAt": "2026-12-11T09:41:15.737Z"
+          }
         },
         "totalInvestment": {
           "raw": "39.9 萬元",
           "min": 399000,
           "max": 399000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.hambdas.com/%E6%97%A9%E9%A4%90%E5%BA%97%E5%8A%A0%E7%9B%9F/",
+            "fetchedAt": "2026-12-11T09:41:15.737Z"
+          }
         }
       },
       "storeCount": {
@@ -1260,10 +1582,15 @@
       },
       "source": {
         "url": "https://www.hambdas.com/%E6%97%A9%E9%A4%90%E5%BA%97%E5%8A%A0%E7%9B%9F/",
-        "fetchedAt": "2026-12-11T07:38:21.821Z"
+        "fetchedAt": "2026-12-11T09:41:15.737Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.hambdas.com/%E6%97%A9%E9%A4%90%E5%BA%97%E5%8A%A0%E7%9B%9F/"
       }
     },
     {
@@ -1284,7 +1611,44 @@
           "lng": 121.5385841
         }
       ],
-      "fees": {},
+      "fees": {
+        "franchiseFee": {
+          "raw": "30萬元",
+          "min": 300000,
+          "max": 300000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.simplemartretail.com/%E9%80%A3%E9%8E%96%E5%8A%A0%E7%9B%9F/%E5%8A%A0%E7%9B%9F%E4%BB%8B%E7%B4%B9/",
+            "fetchedAt": "2026-12-11T09:41:26.403Z"
+          }
+        },
+        "deposit": {
+          "raw": "新台幣40萬元整(營業期間給付利息)",
+          "min": 400000,
+          "max": 400000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.simplemartretail.com/%E9%80%A3%E9%8E%96%E5%8A%A0%E7%9B%9F/%E5%8A%A0%E7%9B%9F%E4%BB%8B%E7%B4%B9/",
+            "fetchedAt": "2026-12-11T09:41:26.403Z"
+          }
+        },
+        "fitout": {
+          "raw": "150萬元~180萬元(依實際施工情況而定)",
+          "min": 1500000,
+          "max": 1800000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.simplemartretail.com/%E9%80%A3%E9%8E%96%E5%8A%A0%E7%9B%9F/%E5%8A%A0%E7%9B%9F%E4%BB%8B%E7%B4%B9/",
+            "fetchedAt": "2026-12-11T09:41:26.403Z"
+          }
+        }
+      },
       "storeCount": {
         "direct": null,
         "franchise": null
@@ -1299,10 +1663,15 @@
       },
       "source": {
         "url": "https://www.simplemartretail.com/%e9%80%a3%e9%8e%96%e5%8a%a0%e7%9b%9f/%e5%8a%a0%e7%9b%9f%e5%84%aa%e5%8b%a2/",
-        "fetchedAt": "2026-12-11T07:38:37.875Z"
+        "fetchedAt": "2026-12-11T09:41:26.403Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.simplemartretail.com/%E9%80%A3%E9%8E%96%E5%8A%A0%E7%9B%9F/%E5%8A%A0%E7%9B%9F%E4%BB%8B%E7%B4%B9/"
       }
     },
     {
@@ -1323,7 +1692,20 @@
           "lng": 121.2835376
         }
       ],
-      "fees": {},
+      "fees": {
+        "totalInvestment": {
+          "raw": "109萬 翻轉人生",
+          "min": 1090000,
+          "max": 1090000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://cityburger.com.tw/join",
+            "fetchedAt": "2026-12-11T10:25:46.940Z"
+          }
+        }
+      },
       "storeCount": {
         "direct": null,
         "franchise": null
@@ -1338,10 +1720,15 @@
       },
       "source": {
         "url": "https://cityburger.com.tw/join",
-        "fetchedAt": "2026-12-11T07:39:11.817Z"
+        "fetchedAt": "2026-12-11T10:25:46.940Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://cityburger.com.tw/join"
       }
     },
     {
@@ -1367,7 +1754,13 @@
           "raw": "新台幣 100 萬元以上",
           "min": 1000000,
           "max": null,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.morningchicken.com.tw/franchise/",
+            "fetchedAt": "2026-12-11T09:42:31.574Z"
+          }
         }
       },
       "storeCount": {
@@ -1387,10 +1780,15 @@
       },
       "source": {
         "url": "https://www.morningchicken.com.tw/franchise/",
-        "fetchedAt": "2026-12-11T07:39:24.573Z"
+        "fetchedAt": "2026-12-11T09:42:31.574Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.morningchicken.com.tw/franchise/"
       }
     },
     {
@@ -1426,10 +1824,15 @@
       },
       "source": {
         "url": "https://apple203.com.tw/store",
-        "fetchedAt": "2026-12-11T07:39:50.355Z"
+        "fetchedAt": "2026-12-11T09:42:53.236Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://apple203.com.tw/store"
       }
     },
     {
@@ -1465,10 +1868,15 @@
       },
       "source": {
         "url": "https://laoo-coffee.com.tw/franchise/",
-        "fetchedAt": "2026-12-11T07:40:03.593Z"
+        "fetchedAt": "2026-12-11T09:43:04.095Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://laoo-coffee.com.tw/franchise/"
       }
     },
     {
@@ -1504,10 +1912,15 @@
       },
       "source": {
         "url": "https://komeda.com.tw/join_us",
-        "fetchedAt": "2026-12-11T07:40:15.973Z"
+        "fetchedAt": "2026-12-11T09:43:15.019Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://komeda.com.tw/join_us"
       }
     },
     {
@@ -1533,13 +1946,25 @@
           "raw": "新台幣30~100萬",
           "min": 300000,
           "max": 1000000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.barista.com.tw/Home/Join",
+            "fetchedAt": "2026-12-11T09:43:25.777Z"
+          }
         },
         "deposit": {
           "raw": "新台幣30~100萬",
           "min": 300000,
           "max": 1000000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.barista.com.tw/Home/Join",
+            "fetchedAt": "2026-12-11T09:43:25.777Z"
+          }
         }
       },
       "storeCount": {
@@ -1556,10 +1981,15 @@
       },
       "source": {
         "url": "https://www.barista.com.tw/Home/Join",
-        "fetchedAt": "2026-12-11T07:40:29.087Z"
+        "fetchedAt": "2026-12-11T09:43:25.777Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.barista.com.tw/Home/Join"
       }
     },
     {
@@ -1598,10 +2028,15 @@
       },
       "source": {
         "url": "https://yglohas.com.tw/affiliate/",
-        "fetchedAt": "2026-12-11T07:41:03.427Z"
+        "fetchedAt": "2026-12-11T09:43:58.090Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://yglohas.com.tw/affiliate/"
       }
     },
     {
@@ -1637,10 +2072,15 @@
       },
       "source": {
         "url": "https://www.eje.com.tw/join.html",
-        "fetchedAt": "2026-12-11T07:41:19.673Z"
+        "fetchedAt": "2026-12-11T09:44:08.780Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "contact",
+        "text": "歡迎來電或來信洽詢。",
+        "url": "https://www.eje.com.tw/entrepreneurship.html"
       }
     },
     {
@@ -1676,10 +2116,15 @@
       },
       "source": {
         "url": "https://www.3good.org.tw/franchise",
-        "fetchedAt": "2026-12-11T07:41:43.123Z"
+        "fetchedAt": "2026-12-11T09:44:39.967Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "imageOnly",
+        "text": null,
+        "url": "https://www.3good.org.tw/franchise"
       }
     },
     {
@@ -1715,10 +2160,15 @@
       },
       "source": {
         "url": "https://www.ciaowin.com/about2/17",
-        "fetchedAt": "2026-12-11T07:41:55.525Z"
+        "fetchedAt": "2026-12-11T09:44:50.739Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.ciaowin.com/about2/17"
       }
     },
     {
@@ -1754,10 +2204,15 @@
       },
       "source": {
         "url": "https://www.shihshennew.com.tw/join.php",
-        "fetchedAt": "2026-12-11T07:42:51.524Z"
+        "fetchedAt": "2026-12-11T09:45:44.005Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "imageOnly",
+        "text": null,
+        "url": "https://www.shihshennew.com.tw/join.php"
       }
     },
     {
@@ -1793,10 +2248,15 @@
       },
       "source": {
         "url": "https://www.yangguo.com.tw/franchise",
-        "fetchedAt": "2026-12-11T07:43:25.462Z"
+        "fetchedAt": "2026-12-11T09:46:05.898Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.yangguo.com.tw/franchise"
       }
     },
     {
@@ -1832,10 +2292,15 @@
       },
       "source": {
         "url": "https://www.myhotpot.com.tw/%e5%8a%a0%e7%9b%9f%e5%89%b5%e6%a5%ad/",
-        "fetchedAt": "2026-12-11T07:43:49.101Z"
+        "fetchedAt": "2026-12-11T09:46:27.498Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "imageOnly",
+        "text": null,
+        "url": "https://www.myhotpot.com.tw/%e5%8a%a0%e7%9b%9f%e5%89%b5%e6%a5%ad/"
       }
     },
     {
@@ -1871,10 +2336,15 @@
       },
       "source": {
         "url": "https://8funyay.com/join-us/",
-        "fetchedAt": "2026-12-11T07:44:11.807Z"
+        "fetchedAt": "2026-12-11T10:12:50.578Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://8funyay.com/join-us/"
       }
     },
     {
@@ -1895,7 +2365,20 @@
           "lng": 121.5236574
         }
       ],
-      "fees": {},
+      "fees": {
+        "franchiseFee": {
+          "raw": "35 萬元",
+          "min": 350000,
+          "max": 350000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://giraffe.com.tw/%E3%80%8C%E8%87%AA%E5%B7%B1%E5%89%B5%E6%A5%AD%E3%80%8Dvs%E3%80%8C%E5%8A%A0%E7%9B%9F%E3%80%8D%E5%B7%AE%E5%9C%A8%E5%93%AA%EF%BC%9F5-%E5%A4%A7%E9%9D%A2%E5%90%91%E5%AE%8C%E6%95%B4%E6%AF%94%E8%BC%83/",
+            "fetchedAt": "2026-12-11T10:12:02.864Z"
+          }
+        }
+      },
       "storeCount": {
         "direct": null,
         "franchise": null
@@ -1934,10 +2417,15 @@
       },
       "source": {
         "url": "https://giraffe.com.tw/franchise/",
-        "fetchedAt": "2026-12-11T07:44:45.396Z"
+        "fetchedAt": "2026-12-11T10:12:02.864Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://giraffe.com.tw/%E3%80%8C%E8%87%AA%E5%B7%B1%E5%89%B5%E6%A5%AD%E3%80%8Dvs%E3%80%8C%E5%8A%A0%E7%9B%9F%E3%80%8D%E5%B7%AE%E5%9C%A8%E5%93%AA%EF%BC%9F5-%E5%A4%A7%E9%9D%A2%E5%90%91%E5%AE%8C%E6%95%B4%E6%AF%94%E8%BC%83/"
       }
     },
     {
@@ -1973,10 +2461,15 @@
       },
       "source": {
         "url": "https://www.curves.com.tw/join",
-        "fetchedAt": "2026-12-11T07:45:09.564Z"
+        "fetchedAt": "2026-12-11T09:48:28.162Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.curves.com.tw/join"
       }
     },
     {
@@ -2012,10 +2505,15 @@
       },
       "source": {
         "url": "https://www.morewarm.com.tw/service/4",
-        "fetchedAt": "2026-12-11T07:45:34.548Z"
+        "fetchedAt": "2026-12-11T09:49:18.045Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.morewarm.com.tw/service/4"
       }
     },
     {
@@ -2041,19 +2539,37 @@
           "raw": "10萬",
           "min": 100000,
           "max": 100000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.fishcroissant.com/paper/other_page.php?id=2038",
+            "fetchedAt": "2026-12-11T09:49:29.025Z"
+          }
         },
         "deposit": {
           "raw": "5萬",
           "min": 50000,
           "max": 50000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.fishcroissant.com/paper/other_page.php?id=2038",
+            "fetchedAt": "2026-12-11T09:49:29.025Z"
+          }
         },
         "totalInvestment": {
           "raw": "39～79 萬元",
           "min": 390000,
           "max": 790000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.fishcroissant.com/paper/other_page.php?id=2038",
+            "fetchedAt": "2026-12-11T09:49:29.025Z"
+          }
         }
       },
       "storeCount": {
@@ -2070,10 +2586,15 @@
       },
       "source": {
         "url": "https://www.fishcroissant.com/paper/other_page.php?id=2038",
-        "fetchedAt": "2026-12-11T07:45:48.004Z"
+        "fetchedAt": "2026-12-11T09:49:29.025Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.fishcroissant.com/paper/other_page.php?id=2038"
       }
     },
     {
@@ -2109,10 +2630,15 @@
       },
       "source": {
         "url": "https://www.canthelp.com.tw/franchise/",
-        "fetchedAt": "2026-12-11T08:10:58.420Z"
+        "fetchedAt": "2026-12-11T09:49:50.920Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "imageOnly",
+        "text": null,
+        "url": "https://www.canthelp.com.tw/franchise/"
       }
     },
     {
@@ -2138,13 +2664,25 @@
           "raw": "免加盟金",
           "min": 0,
           "max": 0,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.chaorui.com.tw/join.html",
+            "fetchedAt": "2026-12-11T09:50:01.553Z"
+          }
         },
         "royalty": {
           "raw": "免權利金",
           "min": 0,
           "max": 0,
-          "period": "monthly"
+          "period": "monthly",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.chaorui.com.tw/join.html",
+            "fetchedAt": "2026-12-11T09:50:01.553Z"
+          }
         }
       },
       "storeCount": {
@@ -2161,10 +2699,15 @@
       },
       "source": {
         "url": "https://www.chaorui.com.tw/join.html",
-        "fetchedAt": "2026-12-11T07:46:54.504Z"
+        "fetchedAt": "2026-12-11T09:50:01.553Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.chaorui.com.tw/join.html"
       }
     },
     {
@@ -2200,10 +2743,15 @@
       },
       "source": {
         "url": "https://www.wu-tau.com/join_features.php",
-        "fetchedAt": "2026-12-11T07:47:09.793Z"
+        "fetchedAt": "2026-12-11T09:50:12.108Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "contact",
+        "text": "投資金額 / 請洽各區服務人員",
+        "url": "https://www.wu-tau.com/join_type.php"
       }
     },
     {
@@ -2229,7 +2777,13 @@
           "raw": "180萬",
           "min": 1800000,
           "max": 1800000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.ohoh-yes.com.tw/zh-tw/join",
+            "fetchedAt": "2026-12-11T09:50:33.210Z"
+          }
         }
       },
       "storeCount": {
@@ -2246,10 +2800,15 @@
       },
       "source": {
         "url": "https://www.ohoh-yes.com.tw/zh-tw/join",
-        "fetchedAt": "2026-12-11T07:47:23.710Z"
+        "fetchedAt": "2026-12-11T09:50:33.210Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.ohoh-yes.com.tw/zh-tw/join"
       }
     },
     {
@@ -2285,10 +2844,15 @@
       },
       "source": {
         "url": "https://www.oldgod.com.tw/about2/4",
-        "fetchedAt": "2026-12-11T07:47:35.221Z"
+        "fetchedAt": "2026-12-11T09:50:43.997Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.oldgod.com.tw/about2/4"
       }
     },
     {
@@ -2327,10 +2891,15 @@
       },
       "source": {
         "url": "https://je.joy.com.tw/franchise",
-        "fetchedAt": "2026-12-11T07:48:13.066Z"
+        "fetchedAt": "2026-12-11T09:50:54.963Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://je.joy.com.tw/franchise"
       }
     },
     {
@@ -2351,7 +2920,56 @@
           "lng": 121.5207075
         }
       ],
-      "fees": {},
+      "fees": {
+        "franchiseFee": {
+          "raw": "30萬初始加盟金，凡是完成簽約者享有加盟金16萬",
+          "min": 160000,
+          "max": 300000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.kumon-km.com.tw/franchise/investment/investment.jsp",
+            "fetchedAt": "2026-12-11T09:51:06.358Z"
+          }
+        },
+        "deposit": {
+          "raw": "10萬",
+          "min": 100000,
+          "max": 100000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.kumon-km.com.tw/franchise/investment/investment.jsp",
+            "fetchedAt": "2026-12-11T09:51:06.358Z"
+          }
+        },
+        "royalty": {
+          "raw": "5萬",
+          "min": 50000,
+          "max": 50000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.kumon-km.com.tw/franchise/investment/investment.jsp",
+            "fetchedAt": "2026-12-11T09:51:06.358Z"
+          }
+        },
+        "totalInvestment": {
+          "raw": "約150萬元",
+          "min": 1500000,
+          "max": 1500000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.kumon-km.com.tw/franchise/investment/investment.jsp",
+            "fetchedAt": "2026-12-11T09:51:06.358Z"
+          }
+        }
+      },
       "storeCount": {
         "direct": null,
         "franchise": null
@@ -2366,10 +2984,15 @@
       },
       "source": {
         "url": "https://www.kumon-km.com.tw/franchise/join/join.jsp",
-        "fetchedAt": "2026-12-11T07:48:25.353Z"
+        "fetchedAt": "2026-12-11T09:51:06.358Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.kumon-km.com.tw/franchise/investment/investment.jsp"
       }
     },
     {
@@ -2408,10 +3031,15 @@
       },
       "source": {
         "url": "https://www.yamahamusic.tw/yms/music-lesson/franchise",
-        "fetchedAt": "2026-12-11T07:48:38.258Z"
+        "fetchedAt": "2026-12-11T09:51:27.148Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.yamahamusic.tw/yms/music-lesson/franchise"
       }
     },
     {
@@ -2447,10 +3075,15 @@
       },
       "source": {
         "url": "https://www.jourdeness.com.tw/tw/news/content/join-jourdeness",
-        "fetchedAt": "2026-12-11T07:48:51.661Z"
+        "fetchedAt": "2026-12-11T09:51:38.292Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.jourdeness.com.tw/tw/news/content/join-jourdeness"
       }
     },
     {
@@ -2486,10 +3119,15 @@
       },
       "source": {
         "url": "https://www.comebuy2002.com.tw/join/Franchising_Now/",
-        "fetchedAt": "2026-12-11T07:49:14.895Z"
+        "fetchedAt": "2026-12-11T09:51:59.306Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.comebuy2002.com.tw/join/Franchising_Now/"
       }
     },
     {
@@ -2525,10 +3163,15 @@
       },
       "source": {
         "url": "https://www.shangyulin.com.tw/franchise",
-        "fetchedAt": "2026-12-11T07:49:27.093Z"
+        "fetchedAt": "2026-12-11T09:52:09.993Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.shangyulin.com.tw/franchise"
       }
     },
     {
@@ -2564,10 +3207,15 @@
       },
       "source": {
         "url": "https://www.kungfutea.com.tw/franchise/franchise-flow__1/",
-        "fetchedAt": "2026-12-11T07:49:39.899Z"
+        "fetchedAt": "2026-12-11T09:52:20.907Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.kungfutea.com.tw/franchise/franchise-flow__1/"
       }
     },
     {
@@ -2588,7 +3236,20 @@
           "lng": 120.6499044
         }
       ],
-      "fees": {},
+      "fees": {
+        "totalInvestment": {
+          "raw": "250萬起",
+          "min": 2500000,
+          "max": null,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.teashop168.com.tw/affiliate/index.php?index_id=35",
+            "fetchedAt": "2026-12-11T09:52:31.555Z"
+          }
+        }
+      },
       "storeCount": {
         "direct": null,
         "franchise": null
@@ -2603,10 +3264,15 @@
       },
       "source": {
         "url": "https://www.teashop168.com.tw/affiliate/",
-        "fetchedAt": "2026-12-11T07:49:53.010Z"
+        "fetchedAt": "2026-12-11T09:52:31.555Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.teashop168.com.tw/affiliate/index.php?index_id=35"
       }
     },
     {
@@ -2642,10 +3308,15 @@
       },
       "source": {
         "url": "https://hechaloutea.com.tw/franchisee/",
-        "fetchedAt": "2026-12-11T07:50:20.237Z"
+        "fetchedAt": "2026-12-11T09:53:02.916Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://hechaloutea.com.tw/franchisee/"
       }
     },
     {
@@ -2681,10 +3352,15 @@
       },
       "source": {
         "url": "https://www.brianblacktea.com.tw/profile4-tchinese.html",
-        "fetchedAt": "2026-12-11T07:50:53.631Z"
+        "fetchedAt": "2026-12-11T09:53:23.877Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.brianblacktea.com.tw/profile4-tchinese.html"
       }
     },
     {
@@ -2720,10 +3396,15 @@
       },
       "source": {
         "url": "https://www.liketeashop.com/tw/join-us",
-        "fetchedAt": "2026-12-11T07:51:17.081Z"
+        "fetchedAt": "2026-12-11T09:53:44.954Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.liketeashop.com/tw/join-us"
       }
     },
     {
@@ -2759,10 +3440,15 @@
       },
       "source": {
         "url": "https://www.chanung.com.tw/service",
-        "fetchedAt": "2026-12-11T07:51:30.596Z"
+        "fetchedAt": "2026-12-11T09:53:55.844Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.chanung.com.tw/service"
       }
     },
     {
@@ -2798,10 +3484,15 @@
       },
       "source": {
         "url": "https://www.onezotea.com/franchise.html",
-        "fetchedAt": "2026-12-11T07:51:47.902Z"
+        "fetchedAt": "2026-12-11T09:54:09.838Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.onezotea.com/franchise.html"
       }
     },
     {
@@ -2837,10 +3528,15 @@
       },
       "source": {
         "url": "https://www.taiwan7tea.com.tw/eforms.php?lang=tw&tb=1",
-        "fetchedAt": "2026-12-11T07:52:12.832Z"
+        "fetchedAt": "2026-12-11T09:54:31.387Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.taiwan7tea.com.tw/eforms.php?lang=tw&tb=1"
       }
     },
     {
@@ -2876,10 +3572,15 @@
       },
       "source": {
         "url": "https://www.ikiwi-tea.com/join.php",
-        "fetchedAt": "2026-12-11T07:52:37.304Z"
+        "fetchedAt": "2026-12-11T09:54:56.569Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.ikiwi-tea.com/join.php"
       }
     },
     {
@@ -2915,10 +3616,15 @@
       },
       "source": {
         "url": "https://www.all-red.com.tw/%E5%8A%A0%E7%9B%9F%E5%B0%88%E5%8D%80/",
-        "fetchedAt": "2026-12-11T07:53:02.450Z"
+        "fetchedAt": "2026-12-11T09:55:18.745Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.all-red.com.tw/%E5%8A%A0%E7%9B%9F%E5%B0%88%E5%8D%80/"
       }
     },
     {
@@ -2954,10 +3660,15 @@
       },
       "source": {
         "url": "https://www.georgpeck.com/Info/201.html?k=2&l1=1207",
-        "fetchedAt": "2026-12-11T07:53:15.287Z"
+        "fetchedAt": "2026-12-11T09:55:29.630Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.georgpeck.com/Info/201.html?k=2&l1=1207"
       }
     },
     {
@@ -2993,10 +3704,15 @@
       },
       "source": {
         "url": "https://truewin2018.com.tw/join",
-        "fetchedAt": "2026-12-11T07:53:29.485Z"
+        "fetchedAt": "2026-12-11T09:55:41.571Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://truewin2018.com.tw/join"
       }
     },
     {
@@ -3022,19 +3738,37 @@
           "raw": "0加盟金",
           "min": 0,
           "max": 0,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.redorange.com.tw/fire/join/",
+            "fetchedAt": "2026-12-11T09:56:27.221Z"
+          }
         },
         "royalty": {
           "raw": "0權利金",
           "min": 0,
           "max": 0,
-          "period": "monthly"
+          "period": "monthly",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.redorange.com.tw/fire/join/",
+            "fetchedAt": "2026-12-11T09:56:27.221Z"
+          }
         },
         "fitout": {
           "raw": "36萬開店全設備",
           "min": 360000,
           "max": 360000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.redorange.com.tw/fire/join/",
+            "fetchedAt": "2026-12-11T09:56:27.221Z"
+          }
         }
       },
       "storeCount": {
@@ -3051,10 +3785,15 @@
       },
       "source": {
         "url": "https://www.redorange.com.tw/fire/join/",
-        "fetchedAt": "2026-12-11T07:54:17.129Z"
+        "fetchedAt": "2026-12-11T09:56:27.221Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.redorange.com.tw/fire/join/"
       }
     },
     {
@@ -3080,25 +3819,49 @@
           "raw": "權利金與加盟金18萬9千(含稅)",
           "min": 189000,
           "max": 189000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://cpfc2001.com/join-franchise.html",
+            "fetchedAt": "2026-12-11T09:56:49.749Z"
+          }
         },
         "deposit": {
           "raw": "10萬",
           "min": 100000,
           "max": 100000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://cpfc2001.com/join-franchise.html",
+            "fetchedAt": "2026-12-11T09:56:49.749Z"
+          }
         },
         "fitout": {
           "raw": "30萬",
           "min": 300000,
           "max": 300000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://cpfc2001.com/join-franchise.html",
+            "fetchedAt": "2026-12-11T09:56:49.749Z"
+          }
         },
         "totalInvestment": {
           "raw": "約為83~88萬",
           "min": 830000,
           "max": 880000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://cpfc2001.com/join-franchise.html",
+            "fetchedAt": "2026-12-11T09:56:49.749Z"
+          }
         }
       },
       "storeCount": {
@@ -3115,10 +3878,15 @@
       },
       "source": {
         "url": "https://cpfc2001.com/join-franchise.html",
-        "fetchedAt": "2026-12-11T07:54:41.061Z"
+        "fetchedAt": "2026-12-11T09:56:49.749Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://cpfc2001.com/join-franchise.html"
       }
     },
     {
@@ -3154,10 +3922,15 @@
       },
       "source": {
         "url": "https://www.redorange.com.tw/redorange/join/",
-        "fetchedAt": "2026-12-11T07:54:43.317Z"
+        "fetchedAt": "2026-12-11T09:56:51.987Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.redorange.com.tw/redorange/join/"
       }
     },
     {
@@ -3193,10 +3966,15 @@
       },
       "source": {
         "url": "https://onenjoy.com.tw/franchisee-join-us-enquiry",
-        "fetchedAt": "2026-12-11T07:55:08.192Z"
+        "fetchedAt": "2026-12-11T09:57:13.912Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://onenjoy.com.tw/franchisee-join-us-enquiry"
       }
     },
     {
@@ -3217,7 +3995,20 @@
           "lng": 120.6907231
         }
       ],
-      "fees": {},
+      "fees": {
+        "totalInvestment": {
+          "raw": "建議總投資額含「營運周轉金」達150萬元以上",
+          "min": 1500000,
+          "max": null,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://tomato-co.com.tw/國內加盟申請/",
+            "fetchedAt": "2026-12-11T09:57:24.572Z"
+          }
+        }
+      },
       "storeCount": {
         "direct": null,
         "franchise": null
@@ -3232,10 +4023,15 @@
       },
       "source": {
         "url": "https://tomato-co.com.tw/be-allies/",
-        "fetchedAt": "2026-12-11T07:55:21.748Z"
+        "fetchedAt": "2026-12-11T09:57:24.572Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://tomato-co.com.tw/國內加盟申請/"
       }
     },
     {
@@ -3271,10 +4067,15 @@
       },
       "source": {
         "url": "https://www.oopsfoody.com/paper/other_page.php?id=5509",
-        "fetchedAt": "2026-12-11T07:55:35.498Z"
+        "fetchedAt": "2026-12-11T09:57:46.459Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.oopsfoody.com/paper/other_page.php?id=5509"
       }
     },
     {
@@ -3310,10 +4111,15 @@
       },
       "source": {
         "url": "https://www.cometrue-coffee.com/franchise",
-        "fetchedAt": "2026-12-11T07:56:10.810Z"
+        "fetchedAt": "2026-12-11T09:58:18.766Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.cometrue-coffee.com/franchise"
       }
     },
     {
@@ -3349,10 +4155,15 @@
       },
       "source": {
         "url": "https://www.mk-coffee.tw/franchisestore",
-        "fetchedAt": "2026-12-11T07:56:35.918Z"
+        "fetchedAt": "2026-12-11T09:58:41.191Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.mk-coffee.tw/franchisestore"
       }
     },
     {
@@ -3388,10 +4199,15 @@
       },
       "source": {
         "url": "https://www.donutes.com.tw/donutes/tw/franchise",
-        "fetchedAt": "2026-12-11T07:56:49.576Z"
+        "fetchedAt": "2026-12-11T09:58:52.960Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.donutes.com.tw/donutes/tw/franchise"
       }
     },
     {
@@ -3427,10 +4243,15 @@
       },
       "source": {
         "url": "https://libaispicy.com/%e5%8a%a0%e7%9b%9f%e5%89%b5%e6%a5%ad/",
-        "fetchedAt": "2026-12-11T07:57:00.245Z"
+        "fetchedAt": "2026-12-11T09:59:03.924Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "imageOnly",
+        "text": null,
+        "url": "https://libaispicy.com/%e5%8a%a0%e7%9b%9f%e5%89%b5%e6%a5%ad/"
       }
     },
     {
@@ -3456,7 +4277,13 @@
           "raw": "店面式加盟金$388,000",
           "min": 388000,
           "max": 388000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.chuanzueisiang.com/paper/Spicy01.php",
+            "fetchedAt": "2026-12-11T09:59:14.843Z"
+          }
         }
       },
       "storeCount": {
@@ -3473,10 +4300,15 @@
       },
       "source": {
         "url": "https://www.chuanzueisiang.com/paper/Spicy01.php",
-        "fetchedAt": "2026-12-11T07:57:14.254Z"
+        "fetchedAt": "2026-12-11T09:59:14.843Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.chuanzueisiang.com/paper/Spicy01.php"
       }
     },
     {
@@ -3515,10 +4347,15 @@
       },
       "source": {
         "url": "https://www.jhujian.com.tw/tw/partner",
-        "fetchedAt": "2026-12-11T07:58:09.993Z"
+        "fetchedAt": "2026-12-11T10:00:10.865Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.jhujian.com.tw/tw/partner"
       }
     },
     {
@@ -3554,10 +4391,15 @@
       },
       "source": {
         "url": "https://www.spicyqueen.com.tw/define.php?new_sn=24660",
-        "fetchedAt": "2026-12-11T07:58:25.011Z"
+        "fetchedAt": "2026-12-11T10:00:22.014Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.spicyqueen.com.tw/define.php?new_sn=24660"
       }
     },
     {
@@ -3583,7 +4425,13 @@
           "raw": "免加盟金",
           "min": 0,
           "max": 0,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.u-wash.com.tw/affiliate",
+            "fetchedAt": "2026-12-11T10:00:53.678Z"
+          }
         }
       },
       "storeCount": {
@@ -3600,10 +4448,15 @@
       },
       "source": {
         "url": "https://www.u-wash.com.tw/affiliate",
-        "fetchedAt": "2026-12-11T07:59:01.570Z"
+        "fetchedAt": "2026-12-11T10:00:53.678Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.u-wash.com.tw/affiliate"
       }
     },
     {
@@ -3642,10 +4495,15 @@
       },
       "source": {
         "url": "https://www.speedy-laundry.com/custom.html",
-        "fetchedAt": "2026-12-11T07:59:12.391Z"
+        "fetchedAt": "2026-12-11T10:01:04.920Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.speedy-laundry.com/custom.html"
       }
     },
     {
@@ -3681,10 +4539,15 @@
       },
       "source": {
         "url": "https://chuanci.com.tw/index.jsp?exec=infopage/view&changId=5",
-        "fetchedAt": "2026-12-11T07:59:29.855Z"
+        "fetchedAt": "2026-12-11T10:01:15.716Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://chuanci.com.tw/index.jsp?exec=infopage/view&changId=5"
       }
     },
     {
@@ -3705,7 +4568,32 @@
           "lng": 121.3103402
         }
       ],
-      "fees": {},
+      "fees": {
+        "royalty": {
+          "raw": "營收 0 抽成",
+          "min": 0,
+          "max": 0,
+          "period": "monthly",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://austinenglish.com.tw/奧斯汀美語加盟/",
+            "fetchedAt": "2026-12-11T10:01:26.601Z"
+          }
+        },
+        "totalInvestment": {
+          "raw": "新台幣 300 萬元",
+          "min": 3000000,
+          "max": 3000000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://austinenglish.com.tw/奧斯汀美語加盟/",
+            "fetchedAt": "2026-12-11T10:01:26.601Z"
+          }
+        }
+      },
       "storeCount": {
         "direct": null,
         "franchise": null
@@ -3720,10 +4608,15 @@
       },
       "source": {
         "url": "https://austinenglish.com.tw/franchise/",
-        "fetchedAt": "2026-12-11T07:59:43.554Z"
+        "fetchedAt": "2026-12-11T10:01:26.601Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://austinenglish.com.tw/奧斯汀美語加盟/"
       }
     },
     {
@@ -3759,10 +4652,15 @@
       },
       "source": {
         "url": "https://www.sesamevillage.tw/join.html",
-        "fetchedAt": "2026-12-11T08:00:07.105Z"
+        "fetchedAt": "2026-12-11T10:01:58.310Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.sesamevillage.tw/join.html"
       }
     },
     {
@@ -3788,13 +4686,25 @@
           "raw": "600,000",
           "min": 600000,
           "max": 600000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.tact.com.tw/franchise/",
+            "fetchedAt": "2026-12-11T10:02:09.363Z"
+          }
         },
         "deposit": {
           "raw": "250,000",
           "min": 250000,
           "max": 250000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.tact.com.tw/franchise/",
+            "fetchedAt": "2026-12-11T10:02:09.363Z"
+          }
         }
       },
       "storeCount": {
@@ -3811,10 +4721,15 @@
       },
       "source": {
         "url": "https://www.tact.com.tw/franchise/",
-        "fetchedAt": "2026-12-11T08:00:31.756Z"
+        "fetchedAt": "2026-12-11T10:02:09.363Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.tact.com.tw/franchise/"
       }
     },
     {
@@ -3853,10 +4768,15 @@
       },
       "source": {
         "url": "https://www.eagletw.com/tw/franchising/philosophy",
-        "fetchedAt": "2026-12-11T08:00:47.253Z"
+        "fetchedAt": "2026-12-11T10:02:20.784Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.eagletw.com/tw/franchising/philosophy"
       }
     },
     {
@@ -3877,7 +4797,56 @@
           "lng": 121.3022844
         }
       ],
-      "fees": {},
+      "fees": {
+        "franchiseFee": {
+          "raw": "30萬",
+          "min": 300000,
+          "max": 300000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.jaouyang.com/article_d.php?lang=tw&tb=12&id=330&ot=all",
+            "fetchedAt": "2026-12-11T10:02:31.741Z"
+          }
+        },
+        "deposit": {
+          "raw": "5萬",
+          "min": 50000,
+          "max": 50000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.jaouyang.com/article_d.php?lang=tw&tb=12&id=330&ot=all",
+            "fetchedAt": "2026-12-11T10:02:31.741Z"
+          }
+        },
+        "fitout": {
+          "raw": "20-30 萬",
+          "min": 200000,
+          "max": 300000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.jaouyang.com/article_d.php?lang=tw&tb=12&id=330&ot=all",
+            "fetchedAt": "2026-12-11T10:02:31.741Z"
+          }
+        },
+        "totalInvestment": {
+          "raw": "50-60 萬",
+          "min": 500000,
+          "max": 600000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.jaouyang.com/article_d.php?lang=tw&tb=12&id=330&ot=all",
+            "fetchedAt": "2026-12-11T10:02:31.741Z"
+          }
+        }
+      },
       "storeCount": {
         "direct": null,
         "franchise": null
@@ -3892,10 +4861,15 @@
       },
       "source": {
         "url": "https://www.jaouyang.com/article.php?lang=tw&tb=12&ot=all",
-        "fetchedAt": "2026-12-11T08:01:02.055Z"
+        "fetchedAt": "2026-12-11T10:02:31.741Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.jaouyang.com/article_d.php?lang=tw&tb=12&id=330&ot=all"
       }
     },
     {
@@ -3931,10 +4905,15 @@
       },
       "source": {
         "url": "https://www.hellomosaandnasa.com/website/franchise",
-        "fetchedAt": "2026-12-11T08:01:25.852Z"
+        "fetchedAt": "2026-12-11T10:03:03.206Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.hellomosaandnasa.com/website/franchise"
       }
     },
     {
@@ -3960,13 +4939,25 @@
           "raw": "免加盟金",
           "min": 0,
           "max": 0,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.daruton.com.tw/join.html",
+            "fetchedAt": "2026-12-11T10:03:34.557Z"
+          }
         },
         "fitout": {
           "raw": "268,000元",
           "min": 268000,
           "max": 268000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.daruton.com.tw/join.html",
+            "fetchedAt": "2026-12-11T10:03:34.557Z"
+          }
         }
       },
       "storeCount": {
@@ -3983,10 +4974,15 @@
       },
       "source": {
         "url": "https://www.daruton.com.tw/join.html",
-        "fetchedAt": "2026-12-11T08:02:00.499Z"
+        "fetchedAt": "2026-12-11T10:03:34.557Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.daruton.com.tw/join.html"
       }
     },
     {
@@ -4007,7 +5003,32 @@
           "lng": 120.3192918
         }
       ],
-      "fees": {},
+      "fees": {
+        "franchiseFee": {
+          "raw": "完全不用額外再收加盟費用",
+          "min": 0,
+          "max": 0,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.yilexilaundry.com.tw/faq/",
+            "fetchedAt": "2026-12-11T10:03:57.384Z"
+          }
+        },
+        "totalInvestment": {
+          "raw": "150萬~200萬",
+          "min": 1500000,
+          "max": 2000000,
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.yilexilaundry.com.tw/faq/",
+            "fetchedAt": "2026-12-11T10:03:57.384Z"
+          }
+        }
+      },
       "storeCount": {
         "direct": null,
         "franchise": null
@@ -4022,10 +5043,15 @@
       },
       "source": {
         "url": "https://www.yilexilaundry.com.tw/join/",
-        "fetchedAt": "2026-12-11T08:02:26.497Z"
+        "fetchedAt": "2026-12-11T10:03:57.384Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.yilexilaundry.com.tw/faq/"
       }
     },
     {
@@ -4051,7 +5077,13 @@
           "raw": "不需要加盟金",
           "min": 0,
           "max": 0,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://alliance-laundry.com.tw/support-%e8%87%aa%e5%8a%a9%e6%b4%97%e8%a1%a3%e8%a8%ad%e5%82%99%e5%8a%a0%e7%9b%9f/",
+            "fetchedAt": "2026-12-11T10:04:43.082Z"
+          }
         }
       },
       "storeCount": {
@@ -4068,10 +5100,15 @@
       },
       "source": {
         "url": "https://alliance-laundry.com.tw/support-%e8%87%aa%e5%8a%a9%e6%b4%97%e8%a1%a3%e8%a8%ad%e5%82%99%e5%8a%a0%e7%9b%9f/",
-        "fetchedAt": "2026-12-11T08:03:05.044Z"
+        "fetchedAt": "2026-12-11T10:04:43.082Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://alliance-laundry.com.tw/support-%e8%87%aa%e5%8a%a9%e6%b4%97%e8%a1%a3%e8%a8%ad%e5%82%99%e5%8a%a0%e7%9b%9f/"
       }
     },
     {
@@ -4110,10 +5147,15 @@
       },
       "source": {
         "url": "https://www.ruby.com.tw/join_advantage.php",
-        "fetchedAt": "2026-12-11T08:03:19.825Z"
+        "fetchedAt": "2026-12-11T10:04:54.150Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.ruby.com.tw/join_advantage.php"
       }
     },
     {
@@ -4152,10 +5194,15 @@
       },
       "source": {
         "url": "https://www.peterlai.com.tw/?FID=11",
-        "fetchedAt": "2026-12-11T08:03:37.241Z"
+        "fetchedAt": "2026-12-11T10:05:05.284Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.peterlai.com.tw/?FID=11"
       }
     },
     {
@@ -4191,10 +5238,15 @@
       },
       "source": {
         "url": "https://www.tunjiang.com.tw/news.php?cID=4",
-        "fetchedAt": "2026-12-11T08:04:07.996Z"
+        "fetchedAt": "2026-12-11T10:05:34.330Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.tunjiang.com.tw/news.php?cID=4"
       }
     },
     {
@@ -4230,10 +5282,15 @@
       },
       "source": {
         "url": "https://www.hochia203.com/join_us.html",
-        "fetchedAt": "2026-12-11T08:04:23.110Z"
+        "fetchedAt": "2026-12-11T10:05:47.830Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.hochia203.com/join_us.html"
       }
     },
     {
@@ -4259,7 +5316,13 @@
           "raw": "NT$388,000",
           "min": 388000,
           "max": 388000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://tianxinfang.tw/franchise/",
+            "fetchedAt": "2026-12-11T10:25:27.763Z"
+          }
         }
       },
       "storeCount": {
@@ -4276,10 +5339,15 @@
       },
       "source": {
         "url": "https://tianxinfang.tw/franchise/",
-        "fetchedAt": "2026-12-11T08:04:47.239Z"
+        "fetchedAt": "2026-12-11T10:25:27.763Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://tianxinfang.tw/franchise/"
       }
     },
     {
@@ -4315,10 +5383,15 @@
       },
       "source": {
         "url": "https://baoximantou.club/franchise",
-        "fetchedAt": "2026-12-11T08:05:12.329Z"
+        "fetchedAt": "2026-12-11T10:06:43.027Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "contact",
+        "text": "加盟方案、費用與合作條件，以品牌正式回覆為準。",
+        "url": "https://baoximantou.club/franchise"
       }
     },
     {
@@ -4354,10 +5427,15 @@
       },
       "source": {
         "url": "https://longhoramen.com/%e5%8a%a0%e7%9b%9f%e8%b3%87%e8%a8%8a/",
-        "fetchedAt": "2026-12-11T08:05:25.732Z"
+        "fetchedAt": "2026-12-11T10:06:53.854Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://longhoramen.com/%e5%8a%a0%e7%9b%9f%e8%b3%87%e8%a8%8a/"
       }
     },
     {
@@ -4383,19 +5461,37 @@
           "raw": "3萬",
           "min": 30000,
           "max": 30000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.taijaiochin.com/paper/other_select_index.php?title_id=8028&group_id=635",
+            "fetchedAt": "2026-12-11T10:07:15.364Z"
+          }
         },
         "fitout": {
           "raw": "16.8萬",
           "min": 168000,
           "max": 168000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.taijaiochin.com/paper/other_select_index.php?title_id=8028&group_id=635",
+            "fetchedAt": "2026-12-11T10:07:15.364Z"
+          }
         },
         "totalInvestment": {
           "raw": "19.8 萬",
           "min": 198000,
           "max": 198000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.taijaiochin.com/paper/other_select_index.php?title_id=8028&group_id=635",
+            "fetchedAt": "2026-12-11T10:07:15.364Z"
+          }
         }
       },
       "storeCount": {
@@ -4412,10 +5508,15 @@
       },
       "source": {
         "url": "https://www.taijaiochin.com/paper/other_select_index.php?title_id=8028&group_id=635",
-        "fetchedAt": "2026-12-11T08:05:49.330Z"
+        "fetchedAt": "2026-12-11T10:07:15.364Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.taijaiochin.com/paper/other_select_index.php?title_id=8028&group_id=635"
       }
     },
     {
@@ -4451,10 +5552,15 @@
       },
       "source": {
         "url": "https://maodaxian.com.tw/%e5%8a%a0%e7%9b%9f%e5%86%92%e5%a4%a7%e4%bb%99/",
-        "fetchedAt": "2026-12-11T08:06:02.491Z"
+        "fetchedAt": "2026-12-11T10:07:25.921Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://maodaxian.com.tw/%e5%8a%a0%e7%9b%9f%e5%86%92%e5%a4%a7%e4%bb%99/"
       }
     },
     {
@@ -4480,13 +5586,25 @@
           "raw": "免權利金",
           "min": 0,
           "max": 0,
-          "period": "monthly"
+          "period": "monthly",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.hung-chu.com/paper/other_page.php?id=5522",
+            "fetchedAt": "2026-12-11T10:07:37.525Z"
+          }
         },
         "fitout": {
           "raw": "138萬",
           "min": 1380000,
           "max": 1380000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.hung-chu.com/paper/other_page.php?id=5522",
+            "fetchedAt": "2026-12-11T10:07:37.525Z"
+          }
         }
       },
       "storeCount": {
@@ -4503,10 +5621,15 @@
       },
       "source": {
         "url": "https://www.hung-chu.com/paper/other_page.php?id=5522",
-        "fetchedAt": "2026-12-11T08:06:16.806Z"
+        "fetchedAt": "2026-12-11T10:07:37.525Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.hung-chu.com/paper/other_page.php?id=5522"
       }
     },
     {
@@ -4532,13 +5655,25 @@
           "raw": "$200,000元",
           "min": 200000,
           "max": 200000,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.blackball.com.tw/pages/加盟黑丸",
+            "fetchedAt": "2026-12-11T10:07:52.087Z"
+          }
         },
         "fitout": {
           "raw": "設備金額$800,000元;裝修金額$700,000元",
           "min": null,
           "max": null,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.blackball.com.tw/pages/加盟黑丸",
+            "fetchedAt": "2026-12-11T10:07:52.087Z"
+          }
         }
       },
       "storeCount": {
@@ -4558,10 +5693,15 @@
       },
       "source": {
         "url": "https://www.blackball.com.tw/pages/加盟黑丸",
-        "fetchedAt": "2026-12-11T08:06:31.110Z"
+        "fetchedAt": "2026-12-11T10:07:52.087Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.blackball.com.tw/pages/加盟黑丸"
       }
     },
     {
@@ -4587,7 +5727,13 @@
           "raw": "無須保證金",
           "min": 0,
           "max": 0,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://www.iceuna.com/franchise_conditions.php",
+            "fetchedAt": "2026-12-11T10:08:03.469Z"
+          }
         }
       },
       "storeCount": {
@@ -4604,10 +5750,15 @@
       },
       "source": {
         "url": "https://www.iceuna.com/franchise_conditions.php",
-        "fetchedAt": "2026-12-11T08:06:45.241Z"
+        "fetchedAt": "2026-12-11T10:08:03.469Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://www.iceuna.com/franchise_conditions.php"
       }
     },
     {
@@ -4643,10 +5794,15 @@
       },
       "source": {
         "url": "https://www.charmyfood.com.tw/page.php?id=962",
-        "fetchedAt": "2026-12-11T08:06:58.361Z"
+        "fetchedAt": "2026-12-11T10:08:21.207Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.charmyfood.com.tw/page.php?id=962"
       }
     },
     {
@@ -4682,10 +5838,15 @@
       },
       "source": {
         "url": "https://www.justtea.com.tw/franchise",
-        "fetchedAt": "2026-12-11T08:08:31.493Z"
+        "fetchedAt": "2026-12-11T10:09:40.133Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.justtea.com.tw/franchise"
       }
     },
     {
@@ -4711,13 +5872,25 @@
           "raw": "免保證金",
           "min": 0,
           "max": 0,
-          "period": "once"
+          "period": "once",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://nantaiwan.com.tw/join/",
+            "fetchedAt": "2026-12-11T10:09:53.367Z"
+          }
         },
         "royalty": {
           "raw": "免權利金",
           "min": 0,
           "max": 0,
-          "period": "monthly"
+          "period": "monthly",
+          "source": {
+            "kind": "official",
+            "name": "官網",
+            "url": "https://nantaiwan.com.tw/join/",
+            "fetchedAt": "2026-12-11T10:09:53.367Z"
+          }
         }
       },
       "storeCount": {
@@ -4734,10 +5907,15 @@
       },
       "source": {
         "url": "https://nantaiwan.com.tw/join/",
-        "fetchedAt": "2026-12-11T08:08:46.822Z"
+        "fetchedAt": "2026-12-11T10:09:53.367Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "listed",
+        "text": null,
+        "url": "https://nantaiwan.com.tw/join/"
       }
     },
     {
@@ -4773,10 +5951,15 @@
       },
       "source": {
         "url": "https://www.gloryspa.com.tw/pages/join",
-        "fetchedAt": "2026-12-11T08:09:00.072Z"
+        "fetchedAt": "2026-12-11T10:10:04.384Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.gloryspa.com.tw/pages/join"
       }
     },
     {
@@ -4812,10 +5995,15 @@
       },
       "source": {
         "url": "https://www.chiu-hsiang.com.tw/",
-        "fetchedAt": "2026-12-11T08:10:29.734Z"
+        "fetchedAt": "2026-12-11T10:11:19.083Z"
       },
       "freshness": {
         "status": "fresh"
+      },
+      "feeNote": {
+        "status": "notMentioned",
+        "text": null,
+        "url": "https://www.chiu-hsiang.com.tw/"
       }
     }
   ]

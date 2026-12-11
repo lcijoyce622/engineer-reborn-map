@@ -17,6 +17,8 @@ export const baoximantouAdapter: BrandAdapter = (html) => {
       contacts: { phone: null, line: null, email: null, formUrl: null },
       hqAddress: null,
       companyName: findCompanyName(linesOf(doc).find((l) => l.endsWith("有限公司")) ?? ""),
+      // 官網寫明費用以品牌回覆為準:記成要洽詢的原文
+      feeNoteText: linesOf(doc).find((l) => /費用.*(回覆|洽詢|聯絡)/.test(l)) ?? null,
     },
   };
 };

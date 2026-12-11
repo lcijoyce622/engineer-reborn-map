@@ -1,13 +1,14 @@
 import { describe, expect, test } from "vitest";
+import { BRANDS_SCHEMA_VERSION } from "../../lib/brands/constants";
 import { buildSummary, formatSummary } from "../../crawler/summary";
 import type { BrandOutcome } from "../../crawler/types";
 import type { Brand, BrandsFile } from "../../lib/brands/types";
-import { makeBrand } from "./brand-builder";
+import { makeBrand, makeMoney } from "./brand-builder";
 
 const OLD = "2026-12-01T00:00:00Z";
 const NEW = "2026-12-10T08:00:00.000Z";
 
-const file = (brands: Brand[]): BrandsFile => ({ schemaVersion: 1, generatedAt: OLD, brands });
+const file = (brands: Brand[]): BrandsFile => ({ schemaVersion: BRANDS_SCHEMA_VERSION, generatedAt: OLD, brands });
 const brand = (id: string, overrides: Partial<Brand> = {}, fetchedAt = OLD) =>
   makeBrand({ id, source: { url: `https://${id}.example.com`, fetchedAt }, ...overrides });
 const withContacts = (formUrl: string | null) => ({ phone: null, line: null, email: null, formUrl });
@@ -31,10 +32,10 @@ describe("UI-01 摘要(自動)", () => {
   const bStale = brand("b", { freshness: { status: "stale", since: NEW, reason: "PARSE_FAILED" } });
   const next = file([aNew, bStale, cNew, dNew]);
   const outcomes: BrandOutcome[] = [
-    { id: "a", status: "done", brand: aNew, droppedLinks: [] },
+    { id: "a", status: "done", brand: aNew, droppedLinks: [], feePageFailures: [], feeNoteUnconfirmed: false },
     { id: "b", status: "failed", code: "PARSE_FAILED", message: "x", droppedLinks: [] },
-    { id: "c", status: "done", brand: cNew, droppedLinks: [EVIL] },
-    { id: "d", status: "done", brand: dNew, droppedLinks: [] },
+    { id: "c", status: "done", brand: cNew, droppedLinks: [EVIL], feePageFailures: [], feeNoteUnconfirmed: false },
+    { id: "d", status: "done", brand: dNew, droppedLinks: [], feePageFailures: [], feeNoteUnconfirmed: false },
   ];
   const text = formatSummary(buildSummary({ previous, next, outcomes }), EXTRA);
 
@@ -88,7 +89,7 @@ describe("UNIT-10 摘要比對", () => {
     const summary = buildSummary({
       previous,
       next,
-      outcomes: [{ id: "a", status: "done", brand: next.brands[0], droppedLinks: [] }],
+      outcomes: [{ id: "a", status: "done", brand: next.brands[0], droppedLinks: [], feePageFailures: [], feeNoteUnconfirmed: false }],
     });
     expect(summary.changed).toEqual([]);
     expect(summary.newUrls).toEqual([]);
@@ -100,9 +101,45 @@ describe("UNIT-10 摘要比對", () => {
     const summary = buildSummary({
       previous,
       next: file([changedA]),
-      outcomes: [{ id: "a", status: "done", brand: changedA, droppedLinks: [] }],
+      outcomes: [{ id: "a", status: "done", brand: changedA, droppedLinks: [], feePageFailures: [], feeNoteUnconfirmed: false }],
     });
     expect(summary.changed).toEqual(["a"]);
     expect(formatSummary(summary, EXTRA)).toContain("a franchiseUrl https://a.example.com/new-join");
   });
+
+  test("只有費用的 source.fetchedAt 不同不算有變化", () => {
+    const fee = (fetchedAt: string) => ({ franchiseFee: { ...makeMoney(300000), source: { ...makeMoney(300000).source, fetchedAt } } });
+    const previous = file([brand("a", { fees: fee(OLD) })]);
+    const next = file([brand("a", { fees: fee(NEW) }, NEW)]);
+    const outcomes = [{ id: "a", status: "done" as const, brand: next.brands[0], droppedLinks: [], feePageFailures: [], feeNoteUnconfirmed: false }];
+    expect(buildSummary({ previous, next, outcomes }).changed).toEqual([]);
+  });
 });
+
+describe("UI-02 摘要的費用段落", () => {
+  test("列出費用頁失敗(品牌、網址、錯誤代碼)和費用說明待確認的品牌", () => {
+    const a = brand("a", {}, NEW);
+    const b = brand("b", {}, NEW);
+    const summary = buildSummary({
+      previous: file([]),
+      next: file([a, b]),
+      outcomes: [
+        {
+          id: "a",
+          status: "done",
+          brand: a,
+          droppedLinks: [],
+          feePageFailures: [{ url: "https://a.example.com/fees", code: "HTTP_FAILED", message: "500" }],
+          feeNoteUnconfirmed: false,
+        },
+        { id: "b", status: "done", brand: b, droppedLinks: [], feePageFailures: [], feeNoteUnconfirmed: true },
+      ],
+    });
+    const text = formatSummary(summary, EXTRA);
+    expect(text).toContain("費用頁失敗");
+    expect(text).toContain("a https://a.example.com/fees HTTP_FAILED");
+    expect(text).toContain("費用說明待確認");
+    expect(text).toMatch(/費用說明待確認\n {2}b\n/);
+  });
+});
+

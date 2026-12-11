@@ -35,7 +35,8 @@
 | 給人看的文字(梗文案、畫面上的錯誤文字) | `theme/default/copy.ts` | — |
 | 職業圖示、角色圖 | `public/theme/default/`,對照表在 `theme/default/` | 用職業 id 命名 |
 | 品牌名單的格式驗證和 `BrandSource` 型別 | `crawler/sourceSchema.ts`;欄位規則直接取 `lib/brands/schema.ts` 的同名欄位 | — |
-| 新品牌 | `crawler/sources.ts` 加一筆,`crawler/adapters/<品牌 id>.ts` 加解析規則 | 品牌 id 英文小寫加 `-` |
+| 新品牌 | `crawler/sources.ts` 加一筆,`crawler/adapters/<品牌 id>.ts` 加解析規則;金額寫在官網另一頁的,`crawler/feePages/<品牌 id>.ts` 加費用頁解析規則,名單的 `feePages` 列那一頁 | 品牌 id 英文小寫加 `-` |
+| 費用合併(多頁的費用挑哪一筆、補來源)和費用說明判斷 | `crawler/fees.ts` | — |
 | 爬蟲的間隔、上限 | `crawler/config.ts` | 單位寫進名稱 |
 | 呼叫外部服務時的等待間隔(抓網頁、查座標、查政府資料) | 該服務自己的模組(`fetchPage.ts`、`geocode.ts`、`company.ts`),進入點 `main.ts` 只負責組裝 | `create…` |
 | 解析規則共用的找法(按行取文字、電話、email、地址、公司名、沒寫年份的日期) | `crawler/html.ts`;金額相關(含「免」記成 0 元)放 `crawler/money.ts` | `find…`、`…Of` |

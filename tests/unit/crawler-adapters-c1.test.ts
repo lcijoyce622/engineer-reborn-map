@@ -109,9 +109,10 @@ describe("UNIT-05 解析規則(第三批 c1,16 個品牌,用存下來的最小�
     expect(JSON.stringify(value)).not.toContain(FAKE_MOBILE);
   });
 
-  test("UNIT-05 cityburger 加盟專線、加盟諮詢表單(相對網址照原樣)、頁尾地址(空格去掉)、公司名;信箱被擋掉不收", () => {
+  test("UNIT-05 cityburger 主品牌方案 109 萬(總投資)、加盟專線、加盟諮詢表單(相對網址照原樣)、頁尾地址(空格去掉)、公司名;信箱被擋掉不收;貨櫃店方案的免權利金不收", () => {
     expect(parse(cityburgerAdapter, cityburgerHtml)).toEqual({
       ...EMPTY,
+      fees: { totalInvestment: { raw: "109萬 翻轉人生", min: 1090000, max: 1090000, period: "once" } },
       contacts: { ...NO_CONTACTS, phone: "0800-872-642", formUrl: "join_form.html" },
       hqAddress: "桃園市蘆竹區油管路一段696號",
       companyName: "屹澧股份有限公司",

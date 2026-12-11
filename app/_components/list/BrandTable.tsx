@@ -14,7 +14,7 @@ const { jobs, tiers } = theme.assets;
 const CELL = "border-t border-default px-2 py-2 align-middle type-body-sm tabular-nums";
 /** 金額、縣市、標籤不折行:七欄擠在電腦寬度時,「未公開」「150–250 萬」被拆成兩行很難讀 */
 const NOWRAP_CELL = cx(CELL, "whitespace-nowrap");
-const HEAD = "bg-tab px-2 py-2 text-left type-caption font-extrabold whitespace-nowrap text-[var(--sky-600)]";
+const HEAD = "sticky top-0 z-[1] bg-tab px-2 py-2 text-left type-caption font-extrabold whitespace-nowrap text-[var(--sky-600)]";
 
 export type BrandListProps = {
   brands: Brand[];
@@ -29,7 +29,7 @@ function MoneyCell({ money }: { money: Money | undefined }) {
 /** 電腦版表格(768px 以上才顯示) */
 export function BrandTable({ brands, selectedId, onSelect }: BrandListProps) {
   return (
-    <div className="hidden overflow-x-auto rounded-card bg-surface shadow-[inset_0_0_0_2px_var(--cream-300),var(--shadow-raised)] md:block">
+    <div className="hidden min-h-0 flex-1 overflow-auto rounded-card bg-surface shadow-[inset_0_0_0_2px_var(--cream-300),var(--shadow-raised)] md:block">
       <table className="w-full border-separate border-spacing-0">
         <thead>
           <tr>

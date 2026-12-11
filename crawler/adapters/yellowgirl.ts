@@ -1,7 +1,7 @@
 /** 黃毛丫頭(yellowgirl)的解析規則:https://yellowgirl.tw/zh/franchise */
 import { findByText, findPhone, linksOf, loadHtml, textOf } from "../html";
 import { parseMoney } from "../money";
-import type { Money } from "@/lib/brands/types";
+import type { MoneyValue } from "@/lib/brands/types";
 import type { BrandAdapter } from "../types";
 
 const LINE_HREF = /^https:\/\/(?:lin\.ee|line\.me)\//;
@@ -9,7 +9,7 @@ const AREA = /(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*坪/g;
 const INVESTMENT = /NT\$\s*\d[\d,]*\s*[–-]\s*\d[\d,]*\s*萬/g;
 
 /** 兩種店型各寫一個資金範圍:合併成一個,原文照順序串起來 */
-function mergeInvestments(raws: string[]): Money | null {
+function mergeInvestments(raws: string[]): MoneyValue | null {
   if (raws.length === 0) return null;
   const parts = raws.map((raw) => parseMoney(raw, "once"));
   const mins = parts.map((p) => p.min).filter((v): v is number => v !== null);

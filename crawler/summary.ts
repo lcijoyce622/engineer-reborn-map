@@ -1,4 +1,4 @@
-/** 跑完的終端機摘要:每個品牌的結果、過時的品牌、有變化的品牌、新出現或改變的網址、被丟掉的連結。 */
+/** 跑完的終端機摘要:每個品牌的結果、過時的品牌、有變化的品牌、新出現或改變的網址、被丟掉的連結、費用頁失敗、費用說明待確認。 */
 import { BRANDS_FILE_PATH } from "./config";
 import type { BrandOutcome } from "./types";
 import type { Brand, BrandsFile, CrawlErrorCode } from "@/lib/brands/types";
@@ -9,6 +9,8 @@ export type Summary = {
   changed: string[];
   newUrls: { id: string; field: string; url: string }[];
   dropped: { id: string; url: string }[];
+  feePageFailures: { id: string; url: string; code: CrawlErrorCode }[];
+  feeNoteUnconfirmed: string[];
 };
 
 /** 摘要最後兩行要的資訊:有沒有寫檔、轉座標筆數,和前面要提醒的事 */
@@ -19,9 +21,12 @@ export type SummaryExtra = {
   warnings: string[];
 };
 
-/** 比對有沒有變化時不看抓取時間(每次都會變) */
+/** 比對有沒有變化時不看抓取時間(品牌和每筆費用的,每次都會變) */
 function withoutFetchedAt(brand: Brand): string {
-  return JSON.stringify({ ...brand, source: { ...brand.source, fetchedAt: "" } });
+  const fees = Object.fromEntries(
+    Object.entries(brand.fees).map(([key, money]) => [key, money && { ...money, source: { ...money.source, fetchedAt: "" } }]),
+  );
+  return JSON.stringify({ ...brand, fees, source: { ...brand.source, fetchedAt: "" } });
 }
 
 /** 品牌上所有對外連結:欄位名和網址 */
@@ -65,6 +70,10 @@ export function buildSummary({
     changed,
     newUrls,
     dropped: outcomes.flatMap((o) => o.droppedLinks.map((url) => ({ id: o.id, url }))),
+    feePageFailures: outcomes.flatMap((o) =>
+      o.status === "done" ? o.feePageFailures.map((f) => ({ id: o.id, url: f.url, code: f.code })) : [],
+    ),
+    feeNoteUnconfirmed: outcomes.flatMap((o) => (o.status === "done" && o.feeNoteUnconfirmed ? [o.id] : [])),
   };
 }
 
@@ -92,6 +101,11 @@ export function formatSummary(summary: Summary, extra: SummaryExtra): string {
       "被丟掉的連結",
       summary.dropped.map((d) => `${d.id} ${d.url}`),
     ),
+    ...section(
+      "費用頁失敗",
+      summary.feePageFailures.map((f) => `${f.id} ${f.url} ${f.code}`),
+    ),
+    ...section("費用說明待確認", summary.feeNoteUnconfirmed),
     `轉座標:查 ${extra.geocode.queried} 筆、快取 ${extra.geocode.cached} 筆`,
     extra.written ? `已寫入 ${BRANDS_FILE_PATH}` : `失敗:沒有寫檔${extra.reason ? `(${extra.reason})` : ""}`,
   ];

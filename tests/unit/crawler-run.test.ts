@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 import { mergeWithPrevious } from "@/crawler/merge";
 import { crawlBrand, runCrawl } from "@/crawler/run";
 import type { BrandSource } from "@/crawler/sourceSchema";
-import type { AdapterOutput, BrandAdapter } from "@/crawler/types";
-import type { BrandsFile } from "@/lib/brands/types";
-import { makeBrand, makeFile } from "./brand-builder";
+import type { AdapterOutput, BrandAdapter, FeeAdapter } from "@/crawler/types";
+import type { Brand, BrandsFile } from "@/lib/brands/types";
+import { makeBrand, makeFile, makeMoney } from "./brand-builder";
 import { FAKE_NOW, fakeDeps } from "./crawler-helpers";
 
 const EMPTY: AdapterOutput = {
@@ -39,6 +39,8 @@ function source(id: string, adapter: BrandAdapter, extra: Partial<BrandSource> =
     taxId: null,
     hqOverride: null,
     adapter,
+    feePages: [],
+    feeHint: null,
     ...extra,
   };
 }
@@ -173,5 +175,90 @@ describe("runCrawl + mergeWithPrevious", () => {
     expect(next.brands[0]).toEqual(previous.brands[0]);
     expect(next.brands[2]).toEqual(previous.brands[2]);
     expect(next.brands[1].source.fetchedAt).toBe(FAKE_NOW.toISOString());
+  });
+});
+
+describe("費用頁(擴充二)", () => {
+  const FEE_URL = "https://www.a.com.tw/fees";
+  const feeOk: FeeAdapter = () => ({
+    status: "ok",
+    value: { fees: { deposit: { raw: "履約擔保 60 萬", min: 600_000, max: 600_000, period: "once" } }, feeNoteText: null },
+  });
+  const feeContact: FeeAdapter = () => ({ status: "ok", value: { fees: {}, feeNoteText: "資金等資訊於加盟說明會講解" } });
+  const noFees: AdapterOutput = { ...GOOD, fees: {} };
+
+  it("STATE-07 費用頁成功 → 費用來自費用頁,來源是官網和那一頁;加盟頁的費用照留", async () => {
+    const { deps, calls } = fakeDeps();
+    const outcome = await crawlBrand(source("a", ok(GOOD), { feePages: [{ url: FEE_URL, adapter: feeOk }] }), deps);
+    expect(calls.fetchPage).toEqual(["https://www.a.com.tw/join", FEE_URL]);
+    expect(outcome.status).toBe("done");
+    if (outcome.status !== "done") return;
+    const at = FAKE_NOW.toISOString();
+    expect(outcome.brand.fees.deposit?.source).toEqual({ kind: "official", name: "官網", url: FEE_URL, fetchedAt: at });
+    expect(outcome.brand.fees.franchiseFee?.source.url).toBe("https://www.a.com.tw/join");
+    expect(outcome.brand.feeNote).toEqual({ status: "listed", text: null, url: "https://www.a.com.tw/join" });
+    expect(outcome.feePageFailures).toEqual([]);
+  });
+
+  it("費用頁寫明要洽詢 → contact,附原文和那一頁", async () => {
+    const { deps } = fakeDeps();
+    const outcome = await crawlBrand(source("a", ok(noFees), { feePages: [{ url: FEE_URL, adapter: feeContact }] }), deps);
+    expect(outcome.status === "done" && outcome.brand.feeNote).toEqual({
+      status: "contact",
+      text: "資金等資訊於加盟說明會講解",
+      url: FEE_URL,
+    });
+  });
+
+  it("加盟頁只有洽詢原文、沒有其他欄位 → 不算全空", async () => {
+    const { deps } = fakeDeps();
+    const onlyNote: AdapterOutput = { ...EMPTY, feeNoteText: "加盟方案、費用以品牌正式回覆為準", hqAddress: GOOD.hqAddress, companyName: GOOD.companyName };
+    const outcome = await crawlBrand(source("a", ok(onlyNote)), deps);
+    expect(outcome.status === "done" && outcome.brand.feeNote.status).toBe("contact");
+  });
+
+  it("STATE-08 費用頁抓失敗 → 那頁負責的費用和說明沿用上次,品牌照常 done,記下失敗", async () => {
+    const previous: Brand = makeBrand({
+      id: "a",
+      fees: { deposit: { ...makeMoney(600_000), raw: "履約擔保 60 萬", source: { kind: "official", name: "官網", url: FEE_URL, fetchedAt: "2026-12-01T00:00:00Z" } } },
+      feeNote: { status: "listed", text: null, url: FEE_URL },
+    });
+    const { deps } = fakeDeps({
+      fetchPage: async (url) =>
+        url === FEE_URL
+          ? { status: "error", error: { code: "HTTP_FAILED", message: "500" } }
+          : { status: "ok", value: { html: "", finalUrl: url } },
+    });
+    const outcome = await crawlBrand(source("a", ok(noFees), { feePages: [{ url: FEE_URL, adapter: feeOk }] }), deps, previous);
+    expect(outcome.status).toBe("done");
+    if (outcome.status !== "done") return;
+    expect(outcome.brand.fees.deposit).toEqual(previous.fees.deposit);
+    expect(outcome.brand.feeNote).toEqual(previous.feeNote);
+    expect(outcome.feePageFailures).toEqual([{ url: FEE_URL, code: "HTTP_FAILED", message: "500" }]);
+  });
+
+  it("ERR-19 費用頁解析失敗、上次也沒有資料 → 品牌照常 done,說明照規則算(沒標記 → 待確認)", async () => {
+    const broke: FeeAdapter = () => ({ status: "error", error: { code: "PARSE_FAILED", message: "找不到加盟金" } });
+    const { deps } = fakeDeps();
+    const outcome = await crawlBrand(source("a", ok(noFees), { feePages: [{ url: FEE_URL, adapter: broke }] }), deps);
+    expect(outcome.status).toBe("done");
+    if (outcome.status !== "done") return;
+    expect(outcome.brand.feeNote.status).toBe("notMentioned");
+    expect(outcome.feeNoteUnconfirmed).toBe(true);
+    expect(outcome.feePageFailures).toEqual([{ url: FEE_URL, code: "PARSE_FAILED", message: "找不到加盟金" }]);
+  });
+
+  it("名單標 imageOnly、沒抓到費用 → imageOnly,不算待確認", async () => {
+    const { deps } = fakeDeps();
+    const outcome = await crawlBrand(source("a", ok(noFees), { feeHint: "imageOnly" }), deps);
+    expect(outcome.status === "done" && outcome.brand.feeNote.status).toBe("imageOnly");
+    expect(outcome.status === "done" && outcome.feeNoteUnconfirmed).toBe(false);
+  });
+
+  it("runCrawl 把上次的品牌交給 crawlBrand", async () => {
+    const previous = makeBrand({ id: "a", feeNote: { status: "contact", text: "請洽加盟專線", url: "https://www.a.com.tw/join" } });
+    const { deps } = fakeDeps();
+    const [outcome] = await runCrawl({ sources: [source("a", ok(noFees))], only: null, deps, previous: makeFile([previous]) as BrandsFile });
+    expect(outcome.status === "done" && outcome.brand.feeNote).toEqual(previous.feeNote);
   });
 });

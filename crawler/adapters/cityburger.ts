@@ -1,6 +1,7 @@
 /** 城市漢堡(cityburger)的解析規則:https://cityburger.com.tw/join */
 import { compactAddress, findAddress, findByText, findCompanyName, findPhone, linesOf, linksOf, loadHtml } from "../html";
-import type { BrandAdapter } from "../types";
+import { parseMoney } from "../money";
+import type { AdapterFees, BrandAdapter } from "../types";
 
 export const cityburgerAdapter: BrandAdapter = (html) => {
   const doc = loadHtml(html);
@@ -12,12 +13,16 @@ export const cityburgerAdapter: BrandAdapter = (html) => {
   const addressLine = lines.find((line) => findAddress(compactAddress(line)) !== null);
   const companyLine = lines.find((line) => line.includes("有限公司"));
   const form = linksOf(doc).find((l) => /加盟諮詢表單/.test(l.text));
+  // 主品牌方案卡:標題「城市漢堡 City Burger」下一行是價格(「109萬 翻轉人生」);其他方案卡(貨櫃店的免權利金)不收
+  const mainPlan = lines.indexOf("城市漢堡 City Burger");
+  const price = mainPlan >= 0 ? lines[mainPlan + 1] : undefined;
+  const fees: AdapterFees = price && /^\d+(?:\.\d+)?\s*萬/.test(price) ? { totalInvestment: parseMoney(price, "once") } : {};
 
   // 頁尾信箱被網站加密成「[email protected]」,看不到信箱,不收
   return {
     status: "ok",
     value: {
-      fees: {},
+      fees,
       storeCount: { direct: null, franchise: null },
       areaPing: null,
       briefings: [],

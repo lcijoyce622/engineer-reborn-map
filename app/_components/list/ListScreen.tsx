@@ -64,8 +64,9 @@ export function ListScreen({ brands, filter, brand, onUpdateFilter, onOpenBrand,
   };
 
   return (
-    <main className="mx-auto flex w-full max-w-7xl gap-6 px-4 py-6 md:px-6">
-      <aside aria-label={filters.label} className="hidden w-72 shrink-0 md:block">
+    // 電腦版高度固定成一個畫面(扣掉頂欄 4rem 和頁尾約 5.125rem),篩選和表格各自捲動,捲表格時篩選和頂欄一直看得到
+    <main className="mx-auto flex w-full max-w-7xl gap-6 px-4 py-6 md:h-[calc(100dvh-9.125rem)] md:min-h-96 md:overflow-hidden md:px-6">
+      <aside aria-label={filters.label} className="hidden w-72 shrink-0 md:block md:overflow-y-auto">
         <FilterPanel
           filter={filter}
           onToggleIndustry={(id) => onUpdateFilter((current) => toggleIndustry(current, id))}
@@ -74,7 +75,7 @@ export function ListScreen({ brands, filter, brand, onUpdateFilter, onOpenBrand,
           onClear={clear}
         />
       </aside>
-      <div className="flex min-w-0 flex-1 flex-col gap-4">
+      <div className="flex min-w-0 flex-1 flex-col gap-4 md:min-h-0">
         <h1 className="type-heading">{list.heading}</h1>
         <p className="type-body-sm md:hidden" data-filter-count>
           {fillCopy(filters.count, summary)}

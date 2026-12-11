@@ -27,6 +27,7 @@ const BY_TOTAL_INVESTMENT = [
   "donshan-duck",
   "sample-bento",
   "sample-education",
+  "sample-image",
   "sample-noodles",
 ];
 const BY_FRANCHISE_FEE = [
@@ -47,6 +48,7 @@ const BY_FRANCHISE_FEE = [
   "sample-dessert",
   "sample-fitness",
   "sample-hotpot",
+  "sample-image",
   "sample-noodles",
   "teatime-pearl",
 ];
@@ -69,6 +71,7 @@ const BY_STORE_COUNT = [
   "sample-education",
   "sample-fitness",
   "sample-hotpot",
+  "sample-image",
   "sample-noodles",
 ];
 const BY_FETCHED_AT = [
@@ -89,6 +92,7 @@ const BY_FETCHED_AT = [
   "sample-education",
   "sample-fitness",
   "sample-hotpot",
+  "sample-image",
   "sample-noodles",
   "dawn-breakfast",
 ];

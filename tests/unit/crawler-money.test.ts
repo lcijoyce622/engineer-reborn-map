@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { free, parseMoney, toHalfWidthDigits } from "../../crawler/money";
+import { free, parseCashOption, parseMoney, toHalfWidthDigits } from "../../crawler/money";
 
 describe("UNIT-01 金額整理", () => {
   test.each([
@@ -38,5 +38,16 @@ describe("UNIT-01 金額整理", () => {
 
   test("toHalfWidthDigits:全形數字換半形,其他字不動", () => {
     expect(toHalfWidthDigits("八德一路６８巷６８號")).toBe("八德一路68巷68號");
+  });
+
+  test("parseCashOption:「現金 X 萬或不動產」取現金的金額,原文照留;看得懂的照 parseMoney", () => {
+    expect(parseCashOption("現金60萬元或以價值150萬元不動產設定抵押", "once")).toEqual({
+      raw: "現金60萬元或以價值150萬元不動產設定抵押",
+      min: 600000,
+      max: 600000,
+      period: "once",
+    });
+    expect(parseCashOption("新台幣40萬元整", "once")).toEqual(parseMoney("新台幣40萬元整", "once"));
+    expect(parseCashOption("洽詢", "once")).toEqual({ raw: "洽詢", min: null, max: null, period: "once" });
   });
 });

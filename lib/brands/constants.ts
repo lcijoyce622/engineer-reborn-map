@@ -72,6 +72,14 @@ export type FeeKey = (typeof FEE_KEYS)[number];
 
 export const MONEY_PERIODS = ["once", "monthly"] as const;
 
+/** 費用從哪裡來:official 官網(加盟頁或同官網的費用頁)、platform 加盟媒合平台(保留,目前沒收) */
+export const FEE_SOURCE_KINDS = ["official", "platform"] as const;
+export type FeeSourceKind = (typeof FEE_SOURCE_KINDS)[number];
+
+/** 費用說明:listed 有金額、contact 官網寫明要洽詢、imageOnly 金額只在圖片或 PDF、notMentioned 官網沒提費用 */
+export const FEE_NOTE_STATUSES = ["listed", "contact", "imageOnly", "notMentioned"] as const;
+export type FeeNoteStatus = (typeof FEE_NOTE_STATUSES)[number];
+
 /** 爬蟲的錯誤代碼;品牌的 stale 原因會用到,所以定義在品牌領域 */
 export const CRAWL_ERROR_CODES = [
   "ROBOTS_DISALLOWED",
@@ -90,7 +98,7 @@ export type CrawlErrorCode = (typeof CRAWL_ERROR_CODES)[number];
 export const BRAND_SORTS = ["totalInvestmentAsc", "franchiseFeeAsc", "storeCountDesc", "fetchedAtDesc"] as const;
 export type BrandSort = (typeof BRAND_SORTS)[number];
 
-export const BRANDS_SCHEMA_VERSION = 1;
+export const BRANDS_SCHEMA_VERSION = 2;
 export const YUAN_PER_WAN = 10_000;
 
 /** 品牌 id 會變成網址 /brands/<id>,只能用英文小寫、數字、- */

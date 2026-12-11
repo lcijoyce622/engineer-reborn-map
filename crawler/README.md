@@ -14,16 +14,18 @@
 ## 檔案
 
 - `main.ts`:進入點;讀名單和上次資料 → 跑 → 合併 → 寫檔 → 印摘要。沒寫檔時結束碼 1。
-- `run.ts`:每個品牌照狀態 `fetching → parsing → enriching → geocoding → done`,任一步失敗回 `failed(錯誤代碼)`;解析出來全空也算失敗。
+- `run.ts`:每個品牌照狀態 `fetching → parsing → enriching → geocoding → done`,任一步失敗回 `failed(錯誤代碼)`;解析出來全空也算失敗。加盟頁解析完會抓名單上的費用頁,費用頁失敗不算品牌失敗,那頁的費用沿用上次。
 - `merge.ts`:成功用新資料;失敗保留上次並標過時;名單上沒有的拿掉;`--only` 沒跑的品牌原樣留著。
-- `store.ts`:讀上次資料(壞掉當第一次跑)、寫資料檔(先整份驗證,寫暫存檔再改名)、座標快取。
-- `summary.ts`:終端機摘要。
+- `store.ts`:讀上次資料(版本 1 自動換算成版本 2;壞掉當第一次跑)、寫資料檔(先整份驗證,寫暫存檔再改名)、座標快取。
+- `summary.ts`:終端機摘要(含費用頁失敗、費用說明待確認)。
 - `fetchPage.ts`:抓網頁(robots.txt、間隔、轉址限同網域、2 MB、30 秒、只收網頁、big5 解碼)。`robots.ts`:robots.txt 解析。`urls.ts`:同網域判斷、連結檢查。
-- `html.ts`:解析規則共用的找法(含沒寫年份的日期:依抓取日判斷今年或明年)。`money.ts`:金額原文整理成最小值、最大值,「免」記成 0 元。
+- `html.ts`:解析規則共用的找法(含沒寫年份的日期:依抓取日判斷今年或明年)。`money.ts`:金額原文整理成最小值、最大值,「免」記成 0 元(`free`),「現金 X 萬或不動產」取現金金額(`parseCashOption`)。
 - `company.ts`:用統編查政府公司登記資料(只讀公司名和地址),兩次查詢之間等一下。`geocode.ts`:地址拆欄位、查 Nominatim(有區名就帶區名)、快取。
-- `args.ts`:命令列參數(`--only` 只收一個品牌)。`config.ts`:間隔、上限、外部服務網址。`types.ts`:爬蟲內部型別。
+- `args.ts`:命令列參數(`--only` 只收一個品牌)。`config.ts`:間隔、上限、外部服務網址、官網費用的來源名稱 `OFFICIAL_FEE_SOURCE_NAME`。`types.ts`:爬蟲內部型別。
 - `adapters/<品牌 id>.ts`:每個品牌一個解析規則。
-- `sourceSchema.ts`:品牌名單的格式驗證和型別 `BrandSource`(欄位規則取 `lib/brands/schema.ts` 的同名欄位;`adapter` 必須是函式)。
+- `feePages/<品牌 id>.ts`:費用頁解析規則(金額寫在官網另一頁的品牌,只讀費用和洽詢原文)。
+- `fees.ts`:費用合併(有數字的優先,加盟頁在前,每筆補來源)和費用說明判斷(有金額／要洽詢／只在圖片／沒提;都沒依據時沿用上次,再沒有就列成待確認)。
+- `sourceSchema.ts`:品牌名單的格式驗證和型別 `BrandSource`(欄位規則取 `lib/brands/schema.ts` 的同名欄位;`adapter` 必須是函式;`feePages` 要跟加盟頁同網站;`feeHint` 是人工確認的費用狀態)。
 - `sources.ts`:品牌名單 `BRAND_SOURCES`;調查結果見 `docs/brand-survey.md`。
 
 ## 對外的接口
