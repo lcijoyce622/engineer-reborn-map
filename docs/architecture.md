@@ -44,11 +44,12 @@
 | 試做頁、暫時頁 | `app/<路徑>/_components/`,正式功能做好後整個資料夾刪掉 | — |
 | 設計範例頁 `/design` 的區塊 | `app/design/_components/`(上線後保留) | 大寫開頭 |
 | 設計 token(顏色、字、圓角、陰影、動態) | `app/globals.css`;元件只用 token,不寫色碼 | 照 `docs/design.md` |
+| 只在地圖用的樣式(地圖點、合併點、小卡外殼) | `app/_components/map/map.css`,由 `BrandMap.tsx` 引入,跟著地圖程式一起載入;色碼一樣只用 token | — |
 | 特效樣式(亮面、提示框外框、進場動畫) | `app/styles/effects.css`,由 `app/globals.css` 匯入 | `@utility` 小寫加 `-` |
 | 瀏覽器設定(開場看過沒) | `app/_components/intro/introSeen.ts` 集中讀寫,包錯誤處理;其他模組只呼叫它的函式 | 前綴 `reborn-map:` |
 | 站內網址、外部連結網址、文字連結樣式 | `app/_components/links.ts`;頁面和外框都從這裡拿,不手拼網址 | `ROUTES`、`EXTERNAL_LINKS` |
 | 好幾個模組共用的畫面小工具(文案填值這類) | `app/_components/` 最上層(例:`fillCopy.ts`、`links.ts`) | 小寫開頭 |
-| 畫面用的 hook 被第二個模組用到時 | 從原本的模組資料夾搬到 `app/_components/` 最上層(例:`brand/useIsMobile.ts` 地圖頁也要用時搬出來) | `use` 開頭 |
+| 畫面用的 hook 被第二個模組用到時 | 從原本的模組資料夾搬到 `app/_components/` 最上層(例:`useIsMobile.ts` 在地圖頁也要用時從 `brand/` 搬到 `app/_components/useIsMobile.ts`) | `use` 開頭 |
 
 ## 共用的寫法
 

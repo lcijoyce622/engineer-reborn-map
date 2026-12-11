@@ -228,7 +228,7 @@ type FeeAdapter = (html: string, context: AdapterContext) => Result<{ fees: Part
 
 **網站,篩選**:打包出來的頁面是「沒篩選」的完整清單;進到瀏覽器後讀網址參數再套用。
 
-**網站,地圖**:`loading → ready`,或 `failed`(顯示「先用清單看看?」)。
+**網站,地圖**:`loading → ready`,或 `failed`(顯示「先用清單看看?」)。實作:「載入中」只看地圖程式載好沒(`next/dynamic` 的 `loading`),不等圖磚,網路慢時點先出來;圖磚狀態 `app/_components/map/mapStatus.ts` `nextMapStatus` 只決定要不要顯示失敗——第一張圖磚載入成功就算 `ready`;畫面上這一輪圖磚全部結束、一張都沒成功才算 `failed`;之後不再變(T-008)。
 
 ## 資料結構
 
@@ -383,3 +383,6 @@ type FeeAdapter = (html: string, context: AdapterContext) => Result<{ fees: Part
 - 2026-12-10:解析網頁改用 `htmlparser2` + `domutils`,不裝 cheerio(T-006 查:cheerio 最新版 1.2.0 底下仍是有漏洞的 css-what 6.2.2,`npm audit` 會失敗;`htmlparser2`、`domutils` 0 個漏洞,也是 cheerio 底層用的解析器)。不採用:裝 cheerio 再強制換 css-what 8.1.0(中間那層 css-select 沒跟新版一起測過)、不用套件只用文字比對(官網排版一變就抓錯,連結也難準確取出)。代價:找標籤、取文字的小工具要自己寫在 `crawler/`。重新考慮的時機:cheerio 出了不帶漏洞的版本時。
 - 2026-12-11:品牌擴充到網站上至少 100 個、產業增加到 18 種、每類最多 10 個(使用者決定,在 T-006 一起做;同日再放寬成 80 個);沒有統編的品牌查政府公司登記補統編,官網或登記對得上、使用者核對過才寫進名單。不採用:另開一張單做擴充(使用者要一起做)。代價:T-006 變大,新產業要同時改 `lib/brands/constants.ts`、主題素材和設計 token。
 - 2026-12-11:網址參數改由 `SearchParamsReader` 讀了交給上層,`useFilterUrl`、`useBrandUrl` 改吃 `search` 參數;`Suspense` 只包這個讀網址的小元件,不包清單畫面(T-006 查 CI 失敗時發現:原本讀到網址時整塊清單被拆掉重建,慢的機器在那幾十毫秒內量尺寸會量到 0,使用者已經開始捲也會被重設)。不採用:維持整塊重建只讓測試等重建完(重建還在)、讀到網址前不顯示清單(關掉 JavaScript 看不到清單)。代價:多一個讀網址的小元件,用網址狀態的頁面要照 `ListView.tsx` 的寫法接。重新考慮的時機:Next 提供不用 `Suspense` 就能讀網址的方式時。
+- 2026-12-11:地圖頁手機點地圖上的點直接拉起詳細面板,一打開就是 85% 高(跟清單頁一樣),面板底邊停在底部分頁上方(`BottomSheet` 的 `bottomInset`、`BrandPanel` 的 `sheetBottomInset`,只有地圖頁傳);電腦版先開小卡再按「查看職業詳情」(T-008,使用者決定)。不採用:手機也先開小卡(窄畫面蓋住大半地圖、多按一次)、先拉起四成(要多按把手才看得到全部)。重新考慮的時機:清單頁也要讓分頁一直看得到時,清單頁一起傳。
+- 2026-12-11:合併點用自己的圖示(`app/_components/map/mapIcons.ts`、`map.css`),不引入點合併套件的 `MarkerCluster.Default.css`(只引入 `MarkerCluster.css` 的動畫);數字 ≥ 10 戴皇冠(T-008)。不採用:只有畫面上最大的那一個戴皇冠(要在每次縮放後比較全部合併點再重畫)。重新考慮的時機:兩個大群組並排、皇冠太多時。
+- 2026-12-11:「手機 4G 打開地圖頁 4 秒內看到點」用接近 DevTools「Slow 4G」的條件量(下載 1.6 Mbps、延遲 150 毫秒、圖磚攔截),本機靜態伺服器 `scripts/serve-static.mjs` 跟正式站一樣用 gzip 回傳文字檔(T-008:實測約 2 秒)。不採用:「Fast 4G」條件(量不出差的網路)、不壓縮(下載量是正式站的三倍多,量到的不是實際情況)、去抓真的圖磚(結果跟著 OpenStreetMap 當下的速度變)。
