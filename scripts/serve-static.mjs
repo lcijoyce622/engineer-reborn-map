@@ -1,10 +1,14 @@
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
+import { createGzip } from "node:zlib";
 
 const DEFAULT_PORT = 3100;
 const root = path.resolve("out");
 const port = Number(process.argv[2]) || DEFAULT_PORT;
+
+// 文字檔跟正式站(Cloudflare)一樣壓縮回傳,本機量到的下載量才接近實際情況
+const COMPRESSIBLE = new Set([".html", ".js", ".css", ".json", ".txt", ".svg"]);
 
 const CONTENT_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -64,7 +68,13 @@ const server = createServer((req, res) => {
     sendNotFound(res);
     return;
   }
-  const contentType = CONTENT_TYPES[path.extname(filePath)] ?? FALLBACK_CONTENT_TYPE;
+  const extension = path.extname(filePath);
+  const contentType = CONTENT_TYPES[extension] ?? FALLBACK_CONTENT_TYPE;
+  if (COMPRESSIBLE.has(extension) && /\bgzip\b/.test(req.headers["accept-encoding"] ?? "")) {
+    res.writeHead(200, { "Content-Type": contentType, "Content-Encoding": "gzip", Vary: "Accept-Encoding" });
+    createReadStream(filePath).pipe(createGzip()).pipe(res);
+    return;
+  }
   res.writeHead(200, { "Content-Type": contentType });
   createReadStream(filePath).pipe(res);
 });

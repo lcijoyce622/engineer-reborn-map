@@ -8,8 +8,10 @@
 - `ui/Tag.tsx`:標籤(職業、資金門檻)。`solid` 實心亮面、`soft` 白底彩框;`accentStyle()` 把顏色變數傳進去。
 - `ui/FilterChip.tsx`:篩選按鈕,真的 `<button aria-pressed>`;選了變實心、右上角放 `badge`、彈一下。
 - `ui/Card.tsx`:粉框卡片,可加左上緞帶;`interactive` 時變成按鈕,有滑過、按下、選取、停用。
-- `ui/SidePanel.tsx`:右側滑出的面板;關閉按鈕的名稱由 `closeLabel` 傳進來。
-- `ui/BottomSheet.tsx`:手機底部拉起面板,`peek`／`full` 兩段,把手按鈕切換;按鈕名稱由 `labels` 傳進來。
+- `ui/SidePanel.tsx`:右側滑出的面板;關閉按鈕的名稱由 `closeLabel` 傳進來;`backdrop` 給了時面板外蓋遮罩、點遮罩關閉、Tab 留在面板裡。
+- `ui/PanelBackdrop.tsx`:面板後面的半透明遮罩(`bg-overlay`),點了關閉,關閉時淡出;`SidePanel`、`BottomSheet` 的 `backdrop` 用它。
+- `ui/usePresence.ts`:彈出層關閉時先留在畫面上跑退場動畫,動畫結束(最晚 1 秒)才拿掉;`SidePanel`(往右滑出)、`BottomSheet`(往下滑出)用它。關閉中帶 `data-closing`。
+- `ui/BottomSheet.tsx`:手機底部拉起面板,`peek`／`full` 兩段,把手按鈕切換;按鈕名稱由 `labels` 傳進來;`bottomInset` 讓面板和遮罩底邊離底部那麼高;`backdrop` 同 `SidePanel`。
 - `ui/SystemDialog.tsx`:遊戲系統提示框(深藍底、斜面外框、緞帶、四角徽章),焦點困在框內。
 - `ui/Icon.tsx`:主題圖片;載不到時改顯示文字。
 - `ui/CloseIcon.tsx`:關閉按鈕用的叉叉圖示。

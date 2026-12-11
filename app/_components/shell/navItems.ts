@@ -19,3 +19,6 @@ export function navIdOf(pathname: string): NavId | null {
   const path = trimSlash(pathname);
   return (Object.keys(ROUTES) as NavId[]).find((id) => trimSlash(ROUTES[id]) === path) ?? null;
 }
+
+/** 手機底部分頁的高度(`BottomTabs` 的 `h-16`);手機詳細面板的底邊停在它上方 */
+export const BOTTOM_TABS_HEIGHT = "4rem";

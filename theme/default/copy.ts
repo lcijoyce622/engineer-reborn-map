@@ -19,6 +19,7 @@ export const copy: ThemeCopy = {
     toList: "改看清單",
     retry: "重新載入",
   },
+  map: { regionLabel: "品牌地圖", viewDetail: "查看職業詳情", toList: "改看清單", errorTitle: "地圖載入失敗" },
   notFound: { body: "此頁面已被 AI 優化掉了。", action: "回到地圖" },
   offline: { body: "連 AI 也沒網路,你們暫時平等了。" },
   ui: { close: "關閉", expand: "展開", collapse: "收起" },

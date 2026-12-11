@@ -12,6 +12,7 @@ import { MobileFilterDialog } from "../filters/MobileFilterDialog";
 import { EMPTY_FILTER, countActiveFilters, toggleIndustry, toggleTier } from "../filters/filterParams";
 import { BrandCards } from "./BrandCards";
 import { BrandTable } from "./BrandTable";
+import { BOTTOM_TABS_HEIGHT } from "../shell/navItems";
 import { EmptyResult } from "./EmptyResult";
 import { ListToolbar } from "./ListToolbar";
 
@@ -113,7 +114,7 @@ export function ListScreen({ brands, filter, brand, urlReady, onUpdateFilter, on
         onApply={(next) => onUpdateFilter((current) => ({ ...current, industries: next.industries, tiers: next.tiers }))}
         countFor={countFor}
       />
-      <BrandPanel brand={brand} onClose={onCloseBrand} />
+      <BrandPanel brand={brand} onClose={onCloseBrand} sheetBottomInset={BOTTOM_TABS_HEIGHT} />
     </main>
   );
 }

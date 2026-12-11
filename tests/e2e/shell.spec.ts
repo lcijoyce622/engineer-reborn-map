@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { theme } from "../../theme";
 import { AA_NORMAL, MIN_FOCUS_OUTLINE_PX, MIN_TOUCH_PX, MOBILE, contrastRatio } from "./a11y";
+import { stubTiles } from "./tiles";
 
 const DESKTOP = { width: 1280, height: 800 };
 const DATE_TEXT = "資料更新:2026-12-10";
@@ -57,6 +58,11 @@ async function tabThrough(page: Page, stopAt?: string): Promise<Focused[]> {
   }
   return seen;
 }
+
+// 首頁是地圖頁:圖磚一律攔截,不打外網
+test.beforeEach(async ({ page }) => {
+  await stubTiles(page);
+});
 
 test.describe("版面外框", () => {
   test("UI-01 PC 頂欄看得到切換、日期、關於", async ({ page }) => {
@@ -291,7 +297,8 @@ test.describe("版面外框", () => {
 
   test("ACT-05 PC 只用鍵盤操作頂欄和頁尾", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/");
+    // 用內容只有文字的關於頁:首頁是地圖頁,篩選按鈕和地圖上的點會讓 Tab 超過上限才走到頁尾
+    await page.goto("/about/");
     const expected = [shell.siteName, shell.navMap, shell.navList, shell.aboutLink, shell.replayIntro, shell.osmCredit, shell.sourceCode];
     const seen = await tabThrough(page);
     let cursor = 0;

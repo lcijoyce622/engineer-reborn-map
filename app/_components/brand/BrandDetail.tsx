@@ -77,7 +77,7 @@ function FeeNote({ note }: { note: Brand["feeNote"] }) {
   );
 }
 
-const FIELDS_CLASS = "overflow-hidden rounded-control shadow-[inset_0_0_0_2px_var(--cream-300)]";
+const FIELDS_CLASS = "overflow-hidden rounded-control border-2 border-[var(--cream-300)]";
 
 /** 詳細面板的內容;爬來的文字都當純文字放進 JSX */
 export function BrandDetail({ brand }: { brand: Brand }) {
