@@ -1,6 +1,6 @@
 ---
 ticket: T-006
-status: ready
+status: done
 size: 大
 mode: 陪跑
 branch: feat/T-006-crawler
