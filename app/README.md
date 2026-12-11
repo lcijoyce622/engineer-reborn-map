@@ -10,8 +10,12 @@
 - `design/page.tsx`:設計範例頁(`/design/`),列出所有 token 和元件狀態;上線後保留。
 - `design/_components/`:範例頁的各區塊;`tokens.ts` 是要展示的 token 清單和對比檢查組合(e2e 也讀它)。
 - `about/page.tsx`:關於與免責聲明頁(`/about/`),文字取自 `theme.copy.about`。
-- `list/page.tsx`:清單佔位頁(`/list/`),T-007 換掉。
+- `list/page.tsx`:清單頁(`/list/`),打包時讀品牌資料交給 `ListView`;標題取自 `theme.copy.list`。
 - `_components/shell/`:外框的頂欄、頁籤、手機底部分頁、頁尾、重看開場按鈕。
+- `_components/filters/`:篩選(網址 ↔ 條件、篩選按鈕、手機篩選整頁),地圖頁共用。
+- `_components/list/`:清單頁的畫面(電腦表格、手機卡片、工具列、空結果)。
+- `_components/brand/`:品牌詳細面板和 `?brand=` 開關,地圖頁共用。
+- `_components/fillCopy.ts`:把文案裡的 `{名稱}` 換成值。
 - `_components/intro/`:開場的瀏覽器紀錄(目前只有清掉「看過」)。
 - `_components/links.ts`:站內網址(`ROUTES`)、外部連結(`EXTERNAL_LINKS`)、文字連結樣式(`TEXT_LINK_CLASS`)。
 - `page.tsx`:暫時首頁,只顯示網站名稱和「轉生準備中」;打包時呼叫一次 `loadBrands()`,資料檔不見或格式不對會讓打包失敗。

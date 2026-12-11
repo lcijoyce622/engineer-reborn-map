@@ -6,6 +6,8 @@
 - `unit/brand-builder.ts`:測試用品牌產生器(`makeBrand`、`makeFile`)。
 - `unit/brands-derive.test.ts`:資金門檻、篩選、排序。
 - `unit/brands-format.test.ts`:金額、數量、日期(台灣時間)顯示格式。
+- `unit/list-filters.test.ts`:網址 ↔ 篩選條件、切換、`brandIdFrom`、`fillCopy`,和面板內容不把爬來的文字當 HTML。
+- `unit/brand-contact.test.ts`:`telHref`、`mailtoHref`。
 - `unit/shell-nav.test.ts`:網址對到哪個分頁(`navIdOf`)。
 - `unit/brands-schema.test.ts`:資料格式驗證和範例檔。
 - `unit/load-brands.test.ts`:讀資料檔和三種錯誤。
@@ -17,6 +19,7 @@
 - `e2e/design.spec.ts`:設計範例頁 `/design/`:token、元件狀態、手機 44px、對比、素材規格、鍵盤操作、圖片載不到、減少動態;另含首頁吃到全域樣式。
 - `e2e/a11y.ts`:e2e 共用的無障礙門檻(手機尺寸、44px、焦點框、AA 對比)和對比計算 `contrastRatio`。
 - `e2e/shell.spec.ts`:版面外框:電腦頂欄、手機底部分頁、頁尾、關於頁、重看開場、鍵盤操作、對比、768px 斷點。
+- `e2e/list.spec.ts`:清單頁:表格與卡片、篩選、搜尋排序、詳細面板、手機篩選整頁、鍵盤操作、網址參數亂填、關掉 JavaScript。
 - `e2e/smoke.spec.ts`:Playwright,測首頁(UI-01)和試做地圖(UI-02、UI-03);地圖圖磚請求在測試裡攔截,不打外網。
 
 ## 怎麼跑

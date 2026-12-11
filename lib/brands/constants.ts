@@ -108,6 +108,15 @@ export const MONEY_TEXT = {
   rangeSeparator: "–",
 } as const;
 
+/** 搜尋字上限(單:規格檢查「輸入」) */
+export const MAX_QUERY_LENGTH = 30;
+export const DEFAULT_BRAND_SORT: BrandSort = "totalInvestmentAsc";
+export const STORE_TEXT = { direct: "直營", franchise: "加盟", separator: "／" } as const;
+/** 同一行裡兩段資訊的分隔,例如「公司名 · 統一編號」「縣市 · 加盟金」 */
+export const META_SEPARATOR = " · ";
+
+export const AREA_TEXT = { ping: "坪" } as const;
+
 /** 數量沒公開時顯示的文字 */
 export const EMPTY_VALUE_TEXT = "—";
 

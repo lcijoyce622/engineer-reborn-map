@@ -1,6 +1,6 @@
 # engineer-reborn-map 架構
 
-更新:2026-12-10(T-006 補爬蟲的 lint 邊界、載入程式和解析共用工具的位置)。這一輪的細節見技術設計 `docs/tech-v1.md`。
+更新:2026-12-11(T-006 補爬蟲的 lint 邊界、載入程式和解析共用工具的位置;T-007 補共用小工具和 hook 的位置、網址參數分工、搜尋字的例外)。這一輪的細節見技術設計 `docs/tech-v1.md`。
 
 ## 分層
 
@@ -46,13 +46,16 @@
 | 特效樣式(亮面、提示框外框、進場動畫) | `app/styles/effects.css`,由 `app/globals.css` 匯入 | `@utility` 小寫加 `-` |
 | 瀏覽器設定(開場看過沒) | `app/_components/intro/introSeen.ts` 集中讀寫,包錯誤處理;其他模組只呼叫它的函式 | 前綴 `reborn-map:` |
 | 站內網址、外部連結網址、文字連結樣式 | `app/_components/links.ts`;頁面和外框都從這裡拿,不手拼網址 | `ROUTES`、`EXTERNAL_LINKS` |
+| 好幾個模組共用的畫面小工具(文案填值這類) | `app/_components/` 最上層(例:`fillCopy.ts`、`links.ts`) | 小寫開頭 |
+| 畫面用的 hook 被第二個模組用到時 | 從原本的模組資料夾搬到 `app/_components/` 最上層(例:`brand/useIsMobile.ts` 地圖頁也要用時搬出來) | `use` 開頭 |
 
 ## 共用的寫法
 
 - 錯誤格式:`{ status: "ok"; value } | { status: "error"; error: { code; message } }`(爬蟲、網址解析);打包時讀資料出錯直接丟錯。
 - 常數和設定:上表的位置,程式裡不直接寫產業、門檻、狀態字串和數字。
 - 狀態:流程走到哪用單一個狀態值表示(爬蟲每個品牌、開場、地圖載入,見技術設計「狀態」段)。
-- 篩選條件只存在網址上;開場看過沒存在瀏覽器;品牌資料打包時放進頁面。同一份資料只有一個來源。
+- 篩選條件只存在網址上;開場看過沒存在瀏覽器;品牌資料打包時放進頁面。同一份資料只有一個來源。例外:搜尋框打字中的文字先存在畫面(網址那份會去掉前後空白,直接綁會吃掉打到一半的空白),網址的 `q` 才是正式來源,分享和重新整理都照網址。
+- 網址參數的分工:`industry`、`tier`、`q` 只由篩選模組(`app/_components/filters/useFilterUrl.ts`)改,用 `history.replaceState`(不記歷史);`brand` 只由品牌模組(`app/_components/brand/useBrandUrl.ts`)改,打開用 `pushState`(按上一頁先關面板)。改網址時第一個參數一律傳 `null`:傳 `history.state` 會帶 Next 的內部標記,`useSearchParams` 就不更新。
 
 ## 長太大的警訊
 

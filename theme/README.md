@@ -6,7 +6,7 @@
 
 - `index.ts`:唯一入口,匯出 `theme`(`copy`、`assets`)、`INDUSTRY_IDS`、`MONEY_TIER_IDS` 和型別。
 - `types.ts`:`ThemeCopy`、`ThemeAssets`;`IndustryId`、`MoneyTier`、`INDUSTRY_IDS`、`MONEY_TIER_IDS` 從 `lib/brands/constants.ts` 轉手。
-- `default/copy.ts`:開場、載入中、空結果、地圖錯誤、404、斷線的文案(原文見 `docs/humor.md`),和共用元件按鈕的無障礙名稱(關閉、展開、收起)、外框(頂欄、分頁、頁尾)和關於頁的文字。
+- `default/copy.ts`:開場、載入中、空結果、地圖錯誤、404、斷線的文案(原文見 `docs/humor.md`),和共用元件按鈕的無障礙名稱(關閉、展開、收起)、外框(頂欄、分頁、頁尾)、關於頁、篩選(`filters`)、清單頁(`list`)、品牌面板(`brand`)的文字。文案裡的 `{名稱}` 由 `app/_components/fillCopy.ts` 填值。
 - `default/assets.ts`:18 個職業、5 級資金門檻(名稱、圖示路徑、顏色變數名)、8 個介面裝飾、開場角色、logo。職業名和門檻名稱只放這裡(`docs/tech-v1.md` 決策紀錄)。
 
 ## 對外的接口

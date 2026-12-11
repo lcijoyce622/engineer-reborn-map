@@ -28,6 +28,66 @@ export type ThemeCopy = {
     osmCredit: string;
     sourceCode: string;
   };
+  /** 篩選條件(清單頁側欄、手機篩選整頁) */
+  filters: {
+    label: string;
+    jobsTitle: string;
+    tiersTitle: string;
+    count: string;
+    clear: string;
+    open: string;
+    openWithCount: string;
+    dialogTitle: string;
+    reset: string;
+    apply: string;
+  };
+  /** 清單頁 */
+  list: {
+    pageTitle: string;
+    heading: string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    sortLabel: string;
+    sortTotalInvestmentAsc: string;
+    sortFranchiseFeeAsc: string;
+    sortStoreCountDesc: string;
+    sortFetchedAtDesc: string;
+    colName: string;
+    colJob: string;
+    colTier: string;
+    colFranchiseFee: string;
+    colTotalInvestment: string;
+    colStoreCount: string;
+    colCity: string;
+    cardFranchiseFee: string;
+    stale: string;
+  };
+  /** 品牌詳細面板 */
+  brand: {
+    staleNotice: string;
+    totalInvestment: string;
+    feesTitle: string;
+    infoTitle: string;
+    contactTitle: string;
+    franchiseFee: string;
+    deposit: string;
+    royalty: string;
+    fitout: string;
+    area: string;
+    rawText: string;
+    storeCount: string;
+    address: string;
+    company: string;
+    taxId: string;
+    briefing: string;
+    briefingText: string;
+    franchiseLink: string;
+    phone: string;
+    line: string;
+    email: string;
+    source: string;
+    fetchedAt: string;
+  };
   /** 關於與免責聲明頁 */
   about: {
     pageTitle: string;
