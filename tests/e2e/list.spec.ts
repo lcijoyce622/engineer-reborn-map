@@ -286,6 +286,8 @@ test.describe("清單頁:介面", () => {
     await page.goto("/list/");
     const heightOf = async (l: Locator) => (await l.boundingBox())?.height ?? 0;
     for (const target of [openFiltersButton(page), searchBox(page), sortSelect(page), cards(page).first()]) {
+      // 頁面會先出現沒套篩選的清單、再換成讀了網址的版本;等元素出現在畫面上再量,慢的機器才不會量到 0
+      await expect(target).toBeVisible();
       expect(await heightOf(target)).toBeGreaterThanOrEqual(MIN_TOUCH_PX);
     }
     await openFiltersButton(page).click();
