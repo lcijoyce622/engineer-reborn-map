@@ -99,7 +99,7 @@ const BY_FETCHED_AT = [
 const TOTAL_BRANDS = brandsFile.brands.length;
 const COUNT_ALL = `符合 ${TOTAL_BRANDS} / 全部 ${TOTAL_BRANDS} 個品牌`;
 
-const { filters, list, empty, brand: brandCopy, ui } = theme.copy;
+const { filters, list, empty, brand: brandCopy, ui, shell } = theme.copy;
 const { jobs, tiers } = theme.assets;
 const DRINK = jobs.drink.label;
 const FRIED = jobs.fried.label;
@@ -321,19 +321,20 @@ test.describe("清單頁:介面", () => {
 });
 
 test.describe("清單頁:狀態", () => {
-  test("STATE-01 面板開著時改篩選", async ({ page }) => {
+  test("STATE-01 面板開著時點篩選的位置:點到遮罩,面板關閉、篩選不變(T-008 AC-10)", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await gotoList(page, "/list/");
+    await gotoList(page, "/list/?industry=drink");
     await page.locator('tr[data-brand-id="pearl-lab"] button[data-brand-id]').click();
-    await chip(page, FRIED).click();
     await expect(dialogOf(page)).toBeVisible();
-    await expect(dialogOf(page).getByRole("heading", { name: "珍奶實驗室" })).toBeVisible();
-    expect(paramsOf(page).get("industry")).toBe("fried");
-    expect(paramsOf(page).get("brand")).toBe("pearl-lab");
-    await expect.poll(() => rowIds(page)).toEqual(["fried-knights"]);
-    await page.keyboard.press("Escape");
+    const backdrop = page.locator("[data-panel-backdrop]");
+    await expect(backdrop).toBeVisible();
+    const target = await chip(page, FRIED).boundingBox();
+    if (!target) throw new Error("篩選按鈕不在畫面上");
+    await page.mouse.click(target.x + target.width / 2, target.y + target.height / 2);
     await expect(dialogOf(page)).toHaveCount(0);
-    expect(searchOf(page)).toBe("?industry=fried");
+    await expect(backdrop).toHaveCount(0);
+    expect(searchOf(page)).toBe("?industry=drink");
+    expect((await focusedNow(page)).brandId).toBe("pearl-lab");
   });
 
   test("STATE-02 手機篩選整頁:不套用就關、再打開", async ({ page }) => {
@@ -426,18 +427,49 @@ test.describe("清單頁:行為", () => {
     expect((await focusedNow(page)).brandId).toBe("pearl-lab");
   });
 
-  test("ACT-12 面板開著換品牌,關閉後焦點回到最後點的那一列", async ({ page }) => {
+  test("ACT-12 面板開著點另一列的位置:點到遮罩,面板關閉、焦點回到原本那列;再點才換品牌(T-008 AC-10)", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await gotoList(page, "/list/");
     await page.locator('tbody button[data-brand-id="pearl-lab"]').click();
     await expect(dialogOf(page).getByRole("heading", { name: "珍奶實驗室" })).toBeFocused();
-    await page.locator('tbody button[data-brand-id="fried-knights"]').click();
-    await expect(dialogOf(page).getByRole("heading", { name: "炸雞騎士團" })).toBeVisible();
-    expect(paramsOf(page).get("brand")).toBe("fried-knights");
-    await page.keyboard.press("Escape");
+    const other = page.locator('tbody button[data-brand-id="fried-knights"]');
+    const box = await other.boundingBox();
+    if (!box) throw new Error("那一列不在畫面上");
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     await expect(dialogOf(page)).toHaveCount(0);
     expect(paramsOf(page).has("brand")).toBe(false);
-    expect((await focusedNow(page)).brandId).toBe("fried-knights");
+    expect((await focusedNow(page)).brandId).toBe("pearl-lab");
+    await other.click();
+    await expect(dialogOf(page).getByRole("heading", { name: "炸雞騎士團" })).toBeVisible();
+    expect(paramsOf(page).get("brand")).toBe("fried-knights");
+  });
+
+  test("ACT-13 手機面板外有遮罩,點遮罩關閉(T-008 AC-10)", async ({ page }) => {
+    await page.setViewportSize(MOBILE);
+    await gotoList(page, "/list/");
+    await cards(page).first().click();
+    await expect(dialogOf(page)).toBeVisible();
+    const backdrop = page.locator("[data-panel-backdrop]");
+    await expect(backdrop).toBeVisible();
+    // 面板停在底部分頁上方;分頁層級比面板高,面板的陰影不會蓋到分頁
+    await dialogOf(page).evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+    const tabs = page.getByRole("navigation", { name: shell.tabsLabel });
+    const tabsBox = await tabs.boundingBox();
+    const sheetBox = await dialogOf(page).boundingBox();
+    if (!tabsBox || !sheetBox) throw new Error("分頁或面板不在畫面上");
+    expect(Math.abs(sheetBox.y + sheetBox.height - tabsBox.y)).toBeLessThanOrEqual(1);
+    expect(
+      await tabs.evaluate((nav) => {
+        const r = nav.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + 4);
+        return hit !== null && nav.contains(hit);
+      }),
+    ).toBe(true);
+    const zOf = (el: Element) => Number(getComputedStyle(el).zIndex);
+    expect(await tabs.evaluate(zOf)).toBeGreaterThan(await dialogOf(page).evaluate(zOf));
+    await page.mouse.click(MOBILE.width / 2, 30);
+    await expect(dialogOf(page)).toHaveCount(0);
+    expect(paramsOf(page).has("brand")).toBe(false);
   });
 
   test("ACT-07 面板開著按上一頁", async ({ page }) => {

@@ -125,6 +125,36 @@
   to { opacity: 1; transform: none; }
 }
 
+/* ---------- 退場動畫:面板往打開的方向整個滑出;開了「減少動態」只淡出 ---------- */
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes panel-out-right {
+  from { transform: none; }
+  to { transform: translateX(100%); }
+}
+@keyframes sheet-out-down {
+  from { transform: none; }
+  to { transform: translateY(100%); }
+}
+
+@utility exit-fade {
+  animation: fade-out var(--duration-base) var(--ease-exit) forwards;
+}
+@utility exit-right {
+  animation: panel-out-right var(--duration-base) var(--ease-exit) forwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: fade-out;
+  }
+}
+@utility exit-down {
+  animation: sheet-out-down var(--duration-base) var(--ease-exit) forwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: fade-out;
+  }
+}
+
 @utility enter-fade {
   animation: fade-in var(--duration-base) var(--ease-enter);
 }

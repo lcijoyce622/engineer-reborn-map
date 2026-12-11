@@ -18,10 +18,9 @@
 - `_components/fillCopy.ts`:把文案裡的 `{名稱}` 換成值。
 - `_components/intro/`:開場的瀏覽器紀錄(目前只有清掉「看過」)。
 - `_components/links.ts`:站內網址(`ROUTES`)、外部連結(`EXTERNAL_LINKS`)、文字連結樣式(`TEXT_LINK_CLASS`)。
-- `page.tsx`:暫時首頁,只顯示網站名稱和「轉生準備中」;打包時呼叫一次 `loadBrands()`,資料檔不見或格式不對會讓打包失敗。
-- `spike-map/page.tsx`:試做地圖頁(`/spike-map/`),驗證 Leaflet 和點合併在靜態輸出可用;之後由地圖頁取代,整個資料夾刪掉。
-- `spike-map/_components/SpikeMap.tsx`:關掉伺服器端產生,地圖只在瀏覽器載入。
-- `spike-map/_components/SpikeMapClient.tsx`:Leaflet 地圖、3 個試做點和點合併;自己引入 Leaflet 和點合併套件的樣式,點的圖示用 `L.divIcon`(預設圖檔打包後路徑會跑掉)。
+- `page.tsx`:地圖頁(首頁 `/`),打包時讀品牌資料交給 `MapView`;資料檔不見或格式不對會讓打包失敗。
+- `_components/map/`:地圖頁的畫面(Leaflet 地圖、點和合併點、小卡、載入中和失敗)。
+- `_components/useIsMobile.ts`:監聽 `(max-width: 767px)`,打包時回 `false`;詳細面板和地圖頁共用。
 
 ## 對外的接口
 
@@ -32,4 +31,4 @@
 - 網站是靜態輸出(`next.config.ts` 的 `output: "export"`):不能用需要伺服器的功能(API route、動態轉址)。
 - lint 擋 `app/` 引用爬蟲(別名和相對路徑都擋)、`node:fs`、直接引用 `theme/default`(`eslint.config.mjs`、`docs/architecture.md`)。
 - 改了 token 或元件,範例頁會跟著變;跑 `npx playwright test tests/e2e/design.spec.ts`。
-- 地圖程式和 Leaflet 樣式只在地圖頁引入,不進首頁;改完跑 `npm run test:e2e`。
+- 地圖程式和 Leaflet 樣式只在地圖頁引入,不進清單頁;改完跑 `npm run test:e2e`。

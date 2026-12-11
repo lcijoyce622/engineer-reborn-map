@@ -22,12 +22,15 @@
 - `e2e/shell.spec.ts`:版面外框:電腦頂欄、手機底部分頁、頁尾、關於頁、重看開場、鍵盤操作、對比、768px 斷點。
 - `e2e/list.spec.ts`:清單頁:表格與卡片、篩選、搜尋排序、詳細面板、手機篩選整頁、鍵盤操作、網址參數亂填、關掉 JavaScript。
 - `e2e/fees.spec.ts`:詳細面板的費用來源連結和費用說明(用範例資料)。
-- `e2e/smoke.spec.ts`:Playwright,測首頁(UI-01)和試做地圖(UI-02、UI-03);地圖圖磚請求在測試裡攔截,不打外網。
+- `e2e/smoke.spec.ts`:首頁打得開、是地圖頁。
+- `e2e/map.spec.ts`:地圖頁:點和合併點、篩選、小卡和面板、清單頁不下載地圖程式、圖磚載不到、手機版、4G 網速、OSM 標示、詳細面板表格框線。
+- `e2e/tiles.ts`:`stubTiles`(圖磚回透明圖,可延遲)、`blockTiles`(圖磚失敗);打開首頁的 e2e 都要先攔截,不打外網。
+- `unit/map-status.test.ts`:地圖載入狀態 `nextMapStatus`。
 
 ## 怎麼跑
 
 - 單元測試:`npm run test:unit`(只跑 `**/*.test.ts`,排除 `tests/e2e/`)。
-- e2e:`npm run test:e2e`(先用範例檔 `data/fixtures/brands.sample.json` 打包 `npm run build`,再用 `scripts/serve-static.mjs` 開在 3100;只跑 Chromium)。第一次要 `npx playwright install chromium`。
+- e2e:`npm run test:e2e`(先用範例檔 `data/fixtures/brands.sample.json` 打包 `npm run build`,再用 `scripts/serve-static.mjs` 開在 3100;只跑 Chromium)。靜態伺服器對 html、js、css 這類文字檔用 gzip 回傳,跟正式站一樣。第一次要 `npx playwright install chromium`。
 
 ## 對外的接口
 

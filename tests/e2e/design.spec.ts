@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { CONTRAST_PAIRS, TOKEN_COUNT } from "../../app/design/_components/tokens";
 import { INDUSTRY_IDS, MONEY_TIER_IDS, theme } from "../../theme";
 import { AA_LARGE, AA_NORMAL, MIN_FOCUS_OUTLINE_PX, MIN_TOUCH_PX, MOBILE, contrastRatio } from "./a11y";
+import { stubTiles } from "./tiles";
 
 const DESIGN_URL = "/design/";
 const KB = 1024;
@@ -23,6 +24,11 @@ function sampleControl(page: Page, component: string, state: string): Locator {
 async function activeIs(locator: Locator): Promise<boolean> {
   return locator.evaluate((el) => el === document.activeElement);
 }
+
+// 首頁是地圖頁:圖磚一律攔截,不打外網
+test.beforeEach(async ({ page }) => {
+  await stubTiles(page);
+});
 
 test.describe("設計範例頁", () => {
   test("UI-01 列出全部 token", async ({ page }) => {

@@ -1,0 +1,83 @@
+/* 地圖點、合併點、小卡外殼;只由 BrandMap.tsx 引入,跟著地圖程式一起載入。色碼一律用 token。 */
+
+.map-pin-icon,
+.map-cluster-icon {
+  background: none;
+  border: 0;
+}
+.map-pin-icon:focus-visible,
+.map-cluster-icon:focus-visible {
+  border-radius: 50%;
+}
+
+/* 職業色水滴(設計圖 design/mockups/v1-visual.html .pin) */
+.map-pin {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--pin);
+  box-shadow:
+    inset 0 0 0 3px var(--white),
+    0 3px 0 var(--pin-edge),
+    var(--shadow-raised);
+}
+.map-pin-face {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transform: rotate(45deg);
+  background-color: var(--white);
+  background-size: 30px 30px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* 合併點:紅色圓加數字,多的戴皇冠 */
+.map-cluster {
+  position: relative;
+  display: flex;
+  width: 50px;
+  height: 50px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--red-400);
+  box-shadow:
+    inset 0 0 0 3px var(--white),
+    0 3px 0 var(--red-600),
+    var(--shadow-raised);
+}
+.map-cluster-count {
+  color: var(--white);
+  font-weight: 900;
+  font-size: 18px;
+}
+.map-cluster-crown {
+  position: absolute;
+  left: 10px;
+  top: -24px;
+  width: 30px;
+  height: 30px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/* 小卡:拿掉 Leaflet 預設的白色泡泡,只留粉框卡片 */
+.map-popup .leaflet-popup-content-wrapper,
+.map-popup .leaflet-popup-tip {
+  background: transparent;
+  box-shadow: none;
+}
+.map-popup .leaflet-popup-content-wrapper {
+  padding: 0;
+  border-radius: 0;
+}
+.map-popup .leaflet-popup-content {
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
+}

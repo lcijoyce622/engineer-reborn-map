@@ -9,6 +9,8 @@ export type ThemeCopy = {
   loading: readonly string[];
   empty: { body: string; action: string };
   mapError: { body: string; toList: string; retry: string };
+  /** 地圖頁 */
+  map: { regionLabel: string; viewDetail: string; toList: string; errorTitle: string };
   notFound: { body: string; action: string };
   offline: { body: string };
   /** 共用元件按鈕的無障礙名稱 */
