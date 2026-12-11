@@ -21,15 +21,23 @@ export type ListScreenProps = {
   brands: Brand[];
   filter: BrandFilter;
   brand: Brand | null;
+  /** 讀到網址了沒;還沒讀到時 filter 是沒篩選 */
+  urlReady: boolean;
   onUpdateFilter: (update: (current: BrandFilter) => BrandFilter) => void;
   onOpenBrand: (id: string) => void;
   onCloseBrand: () => void;
 };
 
 /** 清單頁畫面:網址狀態由上層傳進來,這裡只管排序、搜尋框文字和篩選整頁的開關 */
-export function ListScreen({ brands, filter, brand, onUpdateFilter, onOpenBrand, onCloseBrand }: ListScreenProps) {
+export function ListScreen({ brands, filter, brand, urlReady, onUpdateFilter, onOpenBrand, onCloseBrand }: ListScreenProps) {
   const [sort, setSort] = useState<BrandSort>(DEFAULT_BRAND_SORT);
   const [queryText, setQueryText] = useState(filter.query);
+  // 第一次讀到網址時,搜尋框帶入網址上的搜尋字(React 文件「props 改變時調整 state」);之後搜尋框以使用者輸入為準
+  const [queryFromUrlApplied, setQueryFromUrlApplied] = useState(urlReady);
+  if (urlReady && !queryFromUrlApplied) {
+    setQueryFromUrlApplied(true);
+    setQueryText(filter.query);
+  }
   const [isFilterDialogOpen, setIsFilterDialogOpen] = useState(false);
   /** 最後點開的品牌;面板開著時可以再點別列,關閉時焦點要回到最後點的那列 */
   const lastOpenedIdRef = useRef<string | null>(null);
@@ -65,7 +73,7 @@ export function ListScreen({ brands, filter, brand, onUpdateFilter, onOpenBrand,
 
   return (
     // 電腦版高度固定成一個畫面(扣掉頂欄 4rem 和頁尾約 5.125rem),篩選和表格各自捲動,捲表格時篩選和頂欄一直看得到
-    <main className="mx-auto flex w-full max-w-7xl gap-6 px-4 py-6 md:h-[calc(100dvh-9.125rem)] md:min-h-96 md:overflow-hidden md:px-6">
+    <main data-url-ready={urlReady || undefined} className="mx-auto flex w-full max-w-7xl gap-6 px-4 py-6 md:h-[calc(100dvh-9.125rem)] md:min-h-96 md:overflow-hidden md:px-6">
       <aside aria-label={filters.label} className="hidden w-72 shrink-0 md:block md:overflow-y-auto">
         <FilterPanel
           filter={filter}

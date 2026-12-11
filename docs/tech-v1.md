@@ -151,17 +151,20 @@ function isMoneyDisclosed(money: Money | undefined): boolean;        // min 或 
 // app/_components/fillCopy.ts:把文案裡的 {名稱} 換成值,找不到的名稱原樣留著
 function fillCopy(template: string, values: Record<string, string | number>): string;
 
+// app/_components/SearchParamsReader.tsx:把網址參數交給上層;外面包 <Suspense fallback={null}>,只包它不包畫面
+function SearchParamsReader(props: { onRead: (search: string) => void }): null;
+
 // app/_components/filters:網址 ↔ 篩選條件;讀不懂的參數忽略,不報錯
 function filterFromSearchParams(params: URLSearchParams): BrandFilter;
 function filterToSearchParams(filter: BrandFilter): URLSearchParams;
 function toggleIndustry(filter: BrandFilter, id: IndustryId): BrandFilter;  // 結果依常數順序
 function toggleTier(filter: BrandFilter, id: MoneyTier): BrandFilter;
 function countActiveFilters(filter: BrandFilter): number;                    // 職業數加門檻數,搜尋字不算
-function useFilterUrl(): { filter: BrandFilter; updateFilter: (update: (current: BrandFilter) => BrandFilter) => void };
+function useFilterUrl(search: string): { filter: BrandFilter; updateFilter: (update: (current: BrandFilter) => BrandFilter) => void };
 
 // app/_components/brand:詳細面板和網址上的 ?brand=<id>
 function brandIdFrom(params: URLSearchParams, brands: Brand[]): string | null;  // 找不到就當沒開
-function useBrandUrl(brands: Brand[]): { brand: Brand | null; openBrand: (id: string) => void; closeBrand: () => void };
+function useBrandUrl(brands: Brand[], search: string): { brand: Brand | null; openBrand: (id: string) => void; closeBrand: () => void };
 function telHref(phone: string): string;       // 「tel:0200000000」,# 和「轉」後的分機不放進號碼
 function mailtoHref(email: string): string;
 
@@ -379,3 +382,4 @@ type FeeAdapter = (html: string, context: AdapterContext) => Result<{ fees: Part
 - 2026-12-10:拿掉「這次抓的品牌失敗超過一半就整次不寫檔」,改成每個品牌各自判斷:抓失敗或抓回來是空的就保留上次資料、標 `stale`(使用者 T-006 決定)。原因:逐品牌保留已經能讓斷網時資料檔不變空,一半門檻只會多一種「整次沒跑」的情況。不採用:保留一半門檻(斷網那天整份不更新,跟逐品牌保留的結果一樣,但多一條規則要記)。代價:斷網那天跑完,所有品牌都會被標過時,要等下次跑成功才回到最新。重新考慮的時機:改成排程自動跑、沒人看結果時。
 - 2026-12-10:解析網頁改用 `htmlparser2` + `domutils`,不裝 cheerio(T-006 查:cheerio 最新版 1.2.0 底下仍是有漏洞的 css-what 6.2.2,`npm audit` 會失敗;`htmlparser2`、`domutils` 0 個漏洞,也是 cheerio 底層用的解析器)。不採用:裝 cheerio 再強制換 css-what 8.1.0(中間那層 css-select 沒跟新版一起測過)、不用套件只用文字比對(官網排版一變就抓錯,連結也難準確取出)。代價:找標籤、取文字的小工具要自己寫在 `crawler/`。重新考慮的時機:cheerio 出了不帶漏洞的版本時。
 - 2026-12-11:品牌擴充到網站上至少 100 個、產業增加到 18 種、每類最多 10 個(使用者決定,在 T-006 一起做;同日再放寬成 80 個);沒有統編的品牌查政府公司登記補統編,官網或登記對得上、使用者核對過才寫進名單。不採用:另開一張單做擴充(使用者要一起做)。代價:T-006 變大,新產業要同時改 `lib/brands/constants.ts`、主題素材和設計 token。
+- 2026-12-11:網址參數改由 `SearchParamsReader` 讀了交給上層,`useFilterUrl`、`useBrandUrl` 改吃 `search` 參數;`Suspense` 只包這個讀網址的小元件,不包清單畫面(T-006 查 CI 失敗時發現:原本讀到網址時整塊清單被拆掉重建,慢的機器在那幾十毫秒內量尺寸會量到 0,使用者已經開始捲也會被重設)。不採用:維持整塊重建只讓測試等重建完(重建還在)、讀到網址前不顯示清單(關掉 JavaScript 看不到清單)。代價:多一個讀網址的小元件,用網址狀態的頁面要照 `ListView.tsx` 的寫法接。重新考慮的時機:Next 提供不用 `Suspense` 就能讀網址的方式時。

@@ -117,6 +117,11 @@ const chip = (scope: Page | Locator, name: string) => scope.getByRole("button", 
 const desktopCount = (page: Page) => page.locator("aside [data-filter-count]");
 const openFiltersButton = (page: Page) => page.locator("[data-open-filters]");
 const closeButton = (scope: Page | Locator) => scope.getByRole("button", { name: ui.close, exact: true });
+/** 打開帶參數的清單頁,等清單套用完網址上的篩選和面板(main 上的 data-url-ready)才往下 */
+async function gotoList(page: Page, path: string) {
+  await page.goto(path);
+  await page.locator("main[data-url-ready]").waitFor({ state: "attached" });
+}
 const overflowOf = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 const styleOf = (locator: Locator, prop: "color" | "backgroundColor") =>
   locator.evaluate((el, p) => getComputedStyle(el)[p], prop);
@@ -156,7 +161,7 @@ async function tabUntil(page: Page, match: (f: Focused) => boolean, key = "Tab")
 }
 
 async function openBrand(page: Page, id: string) {
-  await page.goto(`/list/?brand=${id}`);
+  await gotoList(page, `/list/?brand=${id}`);
   await expect(dialogOf(page)).toBeVisible();
 }
 
@@ -286,8 +291,6 @@ test.describe("清單頁:介面", () => {
     await page.goto("/list/");
     const heightOf = async (l: Locator) => (await l.boundingBox())?.height ?? 0;
     for (const target of [openFiltersButton(page), searchBox(page), sortSelect(page), cards(page).first()]) {
-      // 頁面會先出現沒套篩選的清單、再換成讀了網址的版本;等元素出現在畫面上再量,慢的機器才不會量到 0
-      await expect(target).toBeVisible();
       expect(await heightOf(target)).toBeGreaterThanOrEqual(MIN_TOUCH_PX);
     }
     await openFiltersButton(page).click();
@@ -295,7 +298,7 @@ test.describe("清單頁:介面", () => {
       expect(await heightOf(el)).toBeGreaterThanOrEqual(MIN_TOUCH_PX);
     }
     await closeButton(dialogOf(page)).click();
-    await page.goto("/list/?brand=pearl-lab");
+    await gotoList(page, "/list/?brand=pearl-lab");
     // 面板進場時有位移動畫,量到的高度會有小數誤差;等動畫跑完再量
     await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
     for (const el of await dialogOf(page).locator("a, button").all()) {
@@ -335,7 +338,7 @@ test.describe("清單頁:狀態", () => {
 
   test("STATE-02 手機篩選整頁:不套用就關、再打開", async ({ page }) => {
     await page.setViewportSize(MOBILE);
-    await page.goto("/list/?industry=drink");
+    await gotoList(page, "/list/?industry=drink");
     await openFiltersButton(page).click();
     await chip(dialogOf(page), FRIED).click();
     await closeButton(dialogOf(page)).click();
@@ -371,7 +374,7 @@ test.describe("清單頁:行為", () => {
 
   test("ACT-03 篩到沒結果再清除", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/?industry=fruit&tier=richDad");
+    await gotoList(page, "/list/?industry=fruit&tier=richDad");
     await expect(page.locator("table")).toHaveCount(0);
     const box = page.locator("[data-empty]");
     await expect(box).toContainText(empty.body);
@@ -439,7 +442,7 @@ test.describe("清單頁:行為", () => {
 
   test("ACT-07 面板開著按上一頁", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.goto("/list/?industry=drink");
+    await gotoList(page, "/list/?industry=drink");
     await page.locator('tr[data-brand-id="pearl-lab"] button[data-brand-id]').click();
     await expect(dialogOf(page)).toBeVisible();
     await page.goBack();
@@ -492,7 +495,7 @@ test.describe("清單頁:行為", () => {
 
   test("M-ACT-09 手機篩選整頁的清除", async ({ page }) => {
     await page.setViewportSize(MOBILE);
-    await page.goto("/list/?industry=drink&tier=severance");
+    await gotoList(page, "/list/?industry=drink&tier=severance");
     await openFiltersButton(page).click();
     const dialog = dialogOf(page);
     await dialog.getByRole("button", { name: filters.reset, exact: true }).click();
@@ -575,10 +578,10 @@ test.describe("清單頁:異常與邊界", () => {
   test("ERR-01 網址參數亂填", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     const errors = collectErrors(page);
-    await page.goto("/list/?industry=abc&tier=xyz");
+    await gotoList(page, "/list/?industry=abc&tier=xyz");
     expect(await rowIds(page)).toHaveLength(TOTAL_BRANDS);
     await expect(page.locator('aside [aria-pressed="true"]')).toHaveCount(0);
-    await page.goto("/list/?industry=drink,abc,drink&tier=,");
+    await gotoList(page, "/list/?industry=drink,abc,drink&tier=,");
     await expect(page.locator('aside [aria-pressed="true"]')).toHaveCount(1);
     await expect(chip(page, DRINK)).toHaveAttribute("aria-pressed", "true");
     await expect.poll(() => rowIds(page)).toHaveLength(2);
@@ -591,7 +594,7 @@ test.describe("清單頁:異常與邊界", () => {
     await searchBox(page).fill("  珍奶  ");
     await expect.poll(() => rowIds(page)).toHaveLength(2);
     expect(paramsOf(page).get("q")).toBe("珍奶");
-    await page.goto(`/list/?q=${"珍".repeat(31)}`);
+    await gotoList(page, `/list/?q=${"珍".repeat(31)}`);
     expect((await searchBox(page).inputValue()).length).toBe(30);
     expect(await rowIds(page)).toHaveLength(0);
     await expect(page.locator("[data-empty]")).toContainText(empty.body);
@@ -607,7 +610,7 @@ test.describe("清單頁:異常與邊界", () => {
       await expect(dialogOf(page)).toHaveCount(0);
     }
     expect(errors).toHaveLength(0);
-    await page.goto("/list/?brand=pearl-lab");
+    await gotoList(page, "/list/?brand=pearl-lab");
     await expect(dialogOf(page)).toBeVisible();
     await closeButton(dialogOf(page)).click();
     await expect(dialogOf(page)).toHaveCount(0);

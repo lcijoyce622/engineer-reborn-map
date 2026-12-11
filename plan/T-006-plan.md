@@ -162,6 +162,8 @@ updated: 2026-12-11
 
 - S6 審查(2026-12-11):需求盲審、慣例審、架構審都派;🔴 1 項(區名切錯)、🟡 多項,使用者「都照建議」全部照改,誤判 1 項(刪許願卡不是這張單的 commit)。改完清空座標快取第三次全量實跑:113 個品牌,多個品牌座標修正。驗收把關第 1 次全部達成。
 
+- PR CI 失敗(2026-12-11):根因是清單頁讀到網址時整塊清單被拆掉重建,慢機器在那一瞬間量到 0(MutationObserver 實測)。改成 `Suspense` 只包讀網址的小元件,清單只更新不重建。弄壞驗證(加回重建)新測試會失敗;`npm run check` 522 條、`npm run test:e2e` 65 條通過,量尺寸和讀網址的測試加壓重複 30 次 300 條全過。
+
 ## 自己決定的事
 
 陪跑的單,實作 agent 照規定應該停下問,但下面這些當下自己決定了;commit 前給使用者看。
@@ -220,6 +222,7 @@ updated: 2026-12-11
 - [修改] 擴充二:`lib/brands/schema.ts`、`lib/brands/types.ts`、`lib/brands/format.ts`、`lib/brands/README.md`、`crawler/types.ts`、`crawler/money.ts`、`crawler/run.ts`、`crawler/store.ts`、`crawler/summary.ts`、`crawler/main.ts`、`crawler/config.ts`、`crawler/sourceSchema.ts`、`crawler/adapters/baoximantou.ts`、`app/_components/brand/BrandDetail.tsx`、`theme/types.ts`、`theme/default/copy.ts`、`tests/unit/brand-builder.ts`、`tests/unit/brands-derive.test.ts`、`tests/unit/brands-format.test.ts`、`tests/unit/crawler-merge.test.ts`、`tests/unit/crawler-summary.test.ts`、`tests/unit/crawler-store.test.ts`、`tests/unit/crawler-run.test.ts`、`tests/unit/crawler-money.test.ts`、`tests/unit/crawler-adapters-c8.test.ts`、`tests/unit/load-brands.test.ts`、`.claude/launch.json`(多一組 3016 埠的本機網站設定)
 - [修改] 擴充二連帶:`tests/e2e/list.spec.ts`(範例資料加 `sample-image`,四種排序預期補上它)、`crawler/adapters/cpfc2001.ts`、`crawler/adapters/u-wash.ts`、`crawler/adapters/yellowgirl.ts`(金額型別改 `MoneyValue`)、`crawler/adapters/cityburger.ts`、`tests/unit/crawler-adapters-c1.test.ts`、`tests/fixtures/crawler/cityburger.html`(主品牌方案 109 萬)、`tests/unit/brands-schema.test.ts`、`tests/unit/crawler-sources.test.ts`、`crawler/html.ts`(`cellsAfter` 共用)、`data/fixtures/brands.sample.json`、`data/README.md`、`tests/README.md`、`app/_components/brand/README.md`、`docs/tech-v1.md`、`docs/architecture.md`、`docs/brand-survey.md`、`crawler/README.md`
 - [修改] 清單頁捲動(使用者 2026-12-11 要求,不在單的需求內):`app/_components/list/ListScreen.tsx`(電腦版高度扣掉頂欄和頁尾,篩選和表格各自捲動)、`app/_components/list/BrandTable.tsx`(表格自己捲、標題列固定)、`app/_components/list/README.md`、`tests/e2e/list-scroll.spec.ts`
+- [新增]／[修改] 清單頁讀到網址不重建(PR CI 失敗修正,使用者 2026-12-11 選「讀到網址後只更新篩選」):`app/_components/SearchParamsReader.tsx`(新增)、`app/_components/list/ListView.tsx`、`app/_components/list/ListScreen.tsx`(`urlReady`、第一次讀到網址帶入搜尋字、`data-url-ready`)、`app/_components/filters/useFilterUrl.ts`、`app/_components/brand/useBrandUrl.ts`、三個資料夾 README、`docs/tech-v1.md`、`docs/architecture.md`、`tests/e2e/list.spec.ts`(`gotoList` 等就緒;拿掉無效的等待)、`tests/e2e/list-scroll.spec.ts`(表格不重建)
 
 ## 測試項目
 

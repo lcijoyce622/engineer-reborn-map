@@ -1,6 +1,5 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import type { Brand } from "@/lib/brands/types";
 
@@ -19,17 +18,16 @@ function searchOf(params: URLSearchParams): string {
 }
 
 /**
- * 面板開關跟網址同步。
+ * 面板開關跟網址同步;search 是上層用 SearchParamsReader 讀到的網址參數。
  * 打開記一筆歷史(按上一頁先關面板);關閉時,如果這筆是自己推的、而且拿掉 brand 後的網址跟推之前一樣,
  * 就退回上一筆,不留重複的歷史;其他情況(打開分享網址、開著面板時改過篩選)直接改掉目前這筆。
  * 改網址第一個參數一律傳 null:傳 history.state 會帶 Next 的內部標記,Next 就不更新 useSearchParams。
  */
-export function useBrandUrl(brands: Brand[]) {
-  const params = useSearchParams();
+export function useBrandUrl(brands: Brand[], search: string) {
   const brand = useMemo(() => {
-    const id = brandIdFrom(new URLSearchParams(params.toString()), brands);
+    const id = brandIdFrom(new URLSearchParams(search), brands);
     return brands.find((item) => item.id === id) ?? null;
-  }, [params, brands]);
+  }, [search, brands]);
   /** 自己推歷史之前的 search;null = 這次打開不是自己推的 */
   const pushedFromRef = useRef<string | null>(null);
 

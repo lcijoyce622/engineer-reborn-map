@@ -56,7 +56,7 @@
 - 常數和設定:上表的位置,程式裡不直接寫產業、門檻、狀態字串和數字。
 - 狀態:流程走到哪用單一個狀態值表示(爬蟲每個品牌、開場、地圖載入,見技術設計「狀態」段)。
 - 篩選條件只存在網址上;開場看過沒存在瀏覽器;品牌資料打包時放進頁面。同一份資料只有一個來源。例外:搜尋框打字中的文字先存在畫面(網址那份會去掉前後空白,直接綁會吃掉打到一半的空白),網址的 `q` 才是正式來源,分享和重新整理都照網址。
-- 網址參數的分工:`industry`、`tier`、`q` 只由篩選模組(`app/_components/filters/useFilterUrl.ts`)改,用 `history.replaceState`(不記歷史);`brand` 只由品牌模組(`app/_components/brand/useBrandUrl.ts`)改,打開用 `pushState`(按上一頁先關面板)。改網址時第一個參數一律傳 `null`:傳 `history.state` 會帶 Next 的內部標記,`useSearchParams` 就不更新。
+- 網址參數的分工:`industry`、`tier`、`q` 只由篩選模組(`app/_components/filters/useFilterUrl.ts`)改,用 `history.replaceState`(不記歷史);`brand` 只由品牌模組(`app/_components/brand/useBrandUrl.ts`)改,打開用 `pushState`(按上一頁先關面板)。改網址時第一個參數一律傳 `null`:傳 `history.state` 會帶 Next 的內部標記,`useSearchParams` 就不更新。讀網址參數用 `app/_components/SearchParamsReader.tsx`(外面的 `Suspense` 只包它,不包畫面),讀到的 `search` 傳給這兩個 hook。
 
 ## 長太大的警訊
 

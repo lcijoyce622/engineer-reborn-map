@@ -13,10 +13,10 @@
 ## 對外的接口
 
 - `BrandPanel({ brand, onClose })`
-- `useBrandUrl(brands)` 回 `{ brand, openBrand, closeBrand }`;`brandIdFrom(params, brands)`
+- `useBrandUrl(brands, search)` 回 `{ brand, openBrand, closeBrand }`;`brandIdFrom(params, brands)`
 - `BrandDetail({ brand })`、`telHref`、`mailtoHref`
 
-地圖頁(T-008)用法:`const { brand, openBrand, closeBrand } = useBrandUrl(brands)`,點地圖上的點呼叫 `openBrand(id)`,版面最後放 `<BrandPanel brand={brand} onClose={closeBrand} />`。使用 `useSearchParams` 的元件外面要包 `Suspense`。
+地圖頁(T-008)用法:`const { brand, openBrand, closeBrand } = useBrandUrl(brands, search)`,點地圖上的點呼叫 `openBrand(id)`,版面最後放 `<BrandPanel brand={brand} onClose={closeBrand} />`。`search` 的讀法同篩選模組(`SearchParamsReader`)。
 
 ## 改的時候注意
 
