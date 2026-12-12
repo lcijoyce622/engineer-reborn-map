@@ -14,6 +14,8 @@ export type SystemDialogProps = {
   actions: ReactNode;
   /** 四個角的徽章(頁面傳圖,元件不拿主題素材) */
   ornament?: ReactNode;
+  /** 旁邊站的角色圖(頁面傳圖);未滿 1024px 放標題上面,1024px 以上站在框左邊 */
+  hero?: ReactNode;
 };
 
 const CORNERS = ["-top-4 -left-4", "-top-4 -right-4", "-bottom-4 -left-4", "-bottom-4 -right-4"];
@@ -55,7 +57,7 @@ function Ribbon({ label }: { label: string }) {
 }
 
 /** 遊戲的系統提示框:置中、後面有遮罩;焦點困在框內、Esc 關閉。關閉不做動畫。 */
-export function SystemDialog({ open, onClose, label, title, children, actions, ornament }: SystemDialogProps) {
+export function SystemDialog({ open, onClose, label, title, children, actions, ornament, hero }: SystemDialogProps) {
   const titleId = useId();
   const ref = useDialogFocus<HTMLDivElement>({
     open,
@@ -75,6 +77,11 @@ export function SystemDialog({ open, onClose, label, title, children, actions, o
         className="relative w-[min(92vw,420px)] rounded-dialog px-6 pt-12 pb-6 text-center text-inverted system-dialog-frame enter-rise"
       >
         <Ribbon label={label} />
+        {hero ? (
+          <div aria-hidden data-dialog-hero className="mx-auto mb-2 w-24 lg:absolute lg:bottom-0 lg:-left-[176px] lg:mb-0 lg:w-40">
+            {hero}
+          </div>
+        ) : null}
         <p className="sr-only">{label}</p>
         {ornament
           ? CORNERS.map((corner) => (

@@ -4,7 +4,7 @@
 
 ## 檔案
 
-- `MapView.tsx`:持有讀到的網址參數,接篩選(`useFilterUrl`)和面板(`useBrandUrl`);讀到之後 `main` 帶 `data-url-ready`。
+- `MapView.tsx`:持有讀到的網址參數,接篩選(`useFilterUrl`)和面板(`useBrandUrl`);讀到之後 `main` 帶 `data-url-ready`。掛開場(`useIntro`、`IntroDialog`):開場關掉前不開品牌面板。
 - `MapScreen.tsx`:版面(電腦左側篩選、右側地圖區;手機地圖區佔滿頂欄和底部分頁之間),持有圖磚狀態和手機篩選整頁的開關;用 `next/dynamic`(`ssr: false`)載入 `BrandMap`,還沒載好時顯示 `MapLoading`,載好就拿掉(不等圖磚)。
 - `BrandMap.tsx`:Leaflet 地圖(只在瀏覽器跑):台灣全島開場、圖磚事件、點合併;電腦點了開小卡,手機點了直接開面板。引入 Leaflet、點合併套件的 `MarkerCluster.css` 和 `map.css`。
 - `BrandPopupCard.tsx`:小卡(職業緞帶、品牌名、資金門檻、總投資、「查看職業詳情」)。
@@ -16,7 +16,7 @@
 
 ## 對外的接口
 
-`MapView({ brands })`(給 `app/page.tsx`)。
+`MapView({ brands, jobCount })`(給 `app/page.tsx`;`jobCount` 是開場「偵測到 N 種」的 N)。
 
 ## 改的時候注意
 

@@ -16,9 +16,10 @@
 - `_components/list/`:清單頁的畫面(電腦表格、手機卡片、工具列、空結果)。
 - `_components/brand/`:品牌詳細面板和 `?brand=` 開關,地圖頁共用。
 - `_components/fillCopy.ts`:把文案裡的 `{名稱}` 換成值。
-- `_components/intro/`:開場的瀏覽器紀錄(目前只有清掉「看過」)。
+- `_components/intro/`:開場提示框、開場狀態、讀寫「看過」紀錄;只掛在地圖頁。
 - `_components/links.ts`:站內網址(`ROUTES`)、外部連結(`EXTERNAL_LINKS`)、文字連結樣式(`TEXT_LINK_CLASS`)。
-- `page.tsx`:地圖頁(首頁 `/`),打包時讀品牌資料交給 `MapView`;資料檔不見或格式不對會讓打包失敗。
+- `page.tsx`:地圖頁(首頁 `/`),打包時讀品牌資料交給 `MapView`,並算好有品牌的職業數給開場;資料檔不見或格式不對會讓打包失敗。
+- `not-found.tsx`:404 頁(找不到的網址),打包成 `out/404.html`;文字取自 `theme.copy.notFound`。
 - `_components/map/`:地圖頁的畫面(Leaflet 地圖、點和合併點、小卡、載入中和失敗)。
 - `_components/useIsMobile.ts`:監聽 `(max-width: 767px)`,打包時回 `false`;詳細面板和地圖頁共用。
 

@@ -5,7 +5,7 @@ export const copy: ThemeCopy = {
   intro: {
     label: "系統提示",
     title: "你已被 AI 取代。",
-    body: "是否接受轉生?",
+    body: "偵測到可轉生的職業 {count} 種。是否接受轉生?",
     accept: "是",
     skip: "略過",
   },
@@ -20,7 +20,13 @@ export const copy: ThemeCopy = {
     retry: "重新載入",
   },
   map: { regionLabel: "品牌地圖", viewDetail: "查看職業詳情", toList: "改看清單", errorTitle: "地圖載入失敗" },
-  notFound: { body: "此頁面已被 AI 優化掉了。", action: "回到地圖" },
+  notFound: {
+    title: "找不到頁面",
+    pageTitle: "找不到頁面｜軟體工程師失業轉生地圖",
+    body: "此頁面已被 AI 優化掉了。",
+    action: "回到地圖",
+  },
+  easterEggs: ["先 Ctrl+C 一間店再說", "從寫 for 迴圈改成炸雞排迴圈", "這不是 bug,是新職業的隱藏功能"],
   offline: { body: "連 AI 也沒網路,你們暫時平等了。" },
   ui: { close: "關閉", expand: "展開", collapse: "收起" },
   shell: {

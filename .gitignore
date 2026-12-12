@@ -8,5 +8,6 @@ out/
 .obsidian/
 test-results/
 playwright-report/
+.vitest/
 *.tsbuildinfo
 next-env.d.ts
