@@ -15,3 +15,4 @@
 | 地圖點(react-leaflet `Marker`)的 `position` 每次給新的陣列 | react-leaflet 看到新陣列就呼叫 `setLatLng`,點合併套件會把那個點拿掉再放回去:開著的小卡被關掉、攤開的點縮回合併點(例:打開詳細面板讓網址變了,畫面重算就發生) | 同一個地點每次給同一個陣列(`app/_components/map/BrandMap.tsx` 的 `positionOf`);`tests/e2e/map.spec.ts` UI-04、UI-05 會在開面板後確認小卡還在 | T-008 |
 | Leaflet 的圖層和控制項層級是 400～1000 | 比頂欄(10)、底部分頁(45)、面板(40)、整頁彈窗(50)都高;地圖區外層沒有隔離時,地圖和縮放按鈕會蓋過面板 | 地圖區外層加 `isolate`(`app/_components/map/MapScreen.tsx`),疊在地圖上的東西用 `z-[1000]` 以上,只在地圖區裡比 | T-008 |
 | 電腦版頁面高度「扣掉頂欄和頁尾」的 `100dvh-9.125rem` | 清單頁(`app/_components/list/ListScreen.tsx`)和地圖頁(`app/_components/map/MapScreen.tsx`)各寫一份;改頂欄 `md:h-16` 或頁尾高度時只改一處,另一頁會多出捲軸或留白 | 改頂欄或頁尾高度時兩個檔一起改;`tests/e2e/map.spec.ts` UI-13 量地圖區下緣不超過畫面 | T-008 |
+| e2e 打開地圖頁 `/`(`playwright.config.ts` 的 `use.storageState`) | 地圖頁第一次進站會跳開場提示框,蓋住整頁、焦點困在框裡;沒帶「看過」紀錄的測試點不到地圖和面板 | 設定檔預設帶「看過開場」(`tests/e2e/introState.ts` 的 `INTRO_SEEN_STATE`);要測開場的測試檔開頭寫 `test.use({ storageState: NO_INTRO_STATE })` 清空(`tests/e2e/intro.spec.ts`) | T-010 |

@@ -3,10 +3,9 @@
 import { useState } from "react";
 import { BottomSheet, type SheetSnap } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
 import { SidePanel } from "@/components/ui/SidePanel";
-import { SystemDialog } from "@/components/ui/SystemDialog";
-import { theme } from "@/theme";
+import { INDUSTRY_IDS, theme } from "@/theme";
+import { IntroDialog } from "../../_components/intro/IntroDialog";
 import { Section } from "./Section";
 
 type Open = "none" | "panel" | "sheet" | "dialog";
@@ -15,7 +14,6 @@ export function OverlaySection() {
   const [open, setOpen] = useState<Open>("none");
   const [snap, setSnap] = useState<SheetSnap>("peek");
   const close = () => setOpen("none");
-  const { intro } = theme.copy;
 
   return (
     <Section id="overlays" title="面板與提示框">
@@ -47,30 +45,8 @@ export function OverlaySection() {
         <p className="type-body">手機上點地圖的點,從下方拉起這個面板;按上面的把手展開或收起。</p>
       </BottomSheet>
 
-      <SystemDialog
-        open={open === "dialog"}
-        onClose={close}
-        label={intro.label}
-        title={intro.title}
-        ornament={<Icon src={theme.assets.ui.medallion} alt="" width={28} fallbackText="" />}
-        actions={
-          <>
-            <div className="flex gap-3">
-              <Button variant="gold" className="flex-1" onClick={close}>
-                {intro.accept}
-              </Button>
-              <Button variant="gold" className="flex-1" onClick={close}>
-                {intro.accept}
-              </Button>
-            </div>
-            <Button variant="ghostOnDark" size="sm" className="self-center" onClick={close}>
-              {intro.skip}
-            </Button>
-          </>
-        }
-      >
-        {intro.body}
-      </SystemDialog>
+      {/* 直接用正式的開場提示框,範例和地圖頁長得一樣 */}
+      <IntroDialog open={open === "dialog"} jobCount={INDUSTRY_IDS.length} onDismiss={close} />
     </Section>
   );
 }

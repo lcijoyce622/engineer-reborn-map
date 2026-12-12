@@ -1,6 +1,7 @@
 import { cx } from "@/components/ui/cx";
 import { theme } from "@/theme";
 import { EXTERNAL_LINKS, TEXT_LINK_CLASS } from "../links";
+import { FooterEasterEgg } from "./FooterEasterEgg";
 import { ReplayIntroButton } from "./ReplayIntroButton";
 
 const { shell } = theme.copy;
@@ -23,6 +24,7 @@ export function SiteFooter({ dataDate }: { dataDate: string }) {
         <a href={EXTERNAL_LINKS.sourceCode} target="_blank" rel="noopener noreferrer" className={LINK}>
           {shell.sourceCode}
         </a>
+        <FooterEasterEgg />
       </div>
     </footer>
   );

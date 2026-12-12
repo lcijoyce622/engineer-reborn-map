@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import humor from "../../docs/humor.md?raw";
 import { INDUSTRY_IDS, MONEY_TIER_IDS, theme } from "../../theme";
 
 describe("主題素材對照表", () => {
@@ -31,7 +32,21 @@ describe("主題素材對照表", () => {
       expect(value).not.toBe("");
     }
     expect(theme.copy.intro.title).toBe("你已被 AI 取代。");
-    expect(theme.copy.intro.body).toBe("是否接受轉生?");
+    expect(theme.copy.intro.body).toBe("偵測到可轉生的職業 {count} 種。是否接受轉生?");
     expect(theme.copy.intro.accept).toBe("是");
+  });
+
+  it("UNIT-06 文案跟 docs/humor.md 一字不差", () => {
+    const paragraph = (title: string) => {
+      const match = humor.match(new RegExp(`\\*\\*${title}\\*\\*:(.+)`));
+      if (!match) throw new Error(`docs/humor.md 找不到「${title}」`);
+      return match[1].trim();
+    };
+    const { copy } = theme;
+    expect(copy.intro.body).toBe("偵測到可轉生的職業 {count} 種。是否接受轉生?");
+    expect(copy.empty.body).toBe(paragraph("空結果"));
+    expect(copy.mapError.body).toBe(paragraph("地圖錯誤"));
+    expect(copy.notFound.body).toBe(paragraph("404"));
+    expect(copy.easterEggs).toEqual(["先 Ctrl+C 一間店再說", "從寫 for 迴圈改成炸雞排迴圈", "這不是 bug,是新職業的隱藏功能"]);
   });
 });

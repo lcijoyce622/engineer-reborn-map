@@ -10,6 +10,8 @@
 - `BottomTabs.tsx`:手機底部三分頁。
 - `SiteFooter.tsx`:頁尾,手機的資料更新日期、重看開場、OpenStreetMap 標示、GitHub 原始碼。
 - `ReplayIntroButton.tsx`:清掉開場「看過」紀錄後整頁重新載入地圖頁。
+- `FooterEasterEgg.tsx`:頁尾小字彩蛋(`data-shell="easter-egg"`);打包時是第一句,進到瀏覽器後隨機換一句,同一次瀏覽換頁不換句。
+- `easterEgg.ts`:`pickIndex(random, length)`,把 0～1 的亂數換成陣列位置。
 
 ## 對外的接口
 
@@ -19,4 +21,5 @@
 
 - 文字取自 `theme.copy.shell`,不寫死在元件裡。
 - 767px 以下用底部分頁,768px 起用頂欄頁籤;斷點是 `md`。
-- 改完跑 `npx playwright test tests/e2e/shell.spec.ts tests/e2e/design.spec.ts`。
+- 電腦版頁尾不能變高:地圖頁、清單頁的高度扣掉了頁尾(`docs/pitfalls.md`);彩蛋在 768px 以上跟連結同一列。
+- 改完跑 `npx vitest run tests/unit/intro.test.ts` 和 `npx playwright test tests/e2e/shell.spec.ts tests/e2e/not-found.spec.ts tests/e2e/design.spec.ts`。

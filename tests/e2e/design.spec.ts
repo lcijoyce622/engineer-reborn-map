@@ -251,6 +251,16 @@ test.describe("設計範例頁", () => {
     expect(await activeIs(opener)).toBe(true);
   });
 
+  test("UI-10 範例頁的系統提示內文帶數字", async ({ page }) => {
+    await page.goto(DESIGN_URL);
+    await page.getByRole("button", { name: "打開系統提示" }).click();
+    const dialog = page.getByRole("dialog", { name: theme.copy.intro.title });
+    await expect(dialog).toBeVisible();
+    const body = `偵測到可轉生的職業 ${INDUSTRY_IDS.length} 種。是否接受轉生?`;
+    await expect(dialog.getByText(body, { exact: true })).toHaveText(body);
+    await expect(dialog.getByText("{count}")).toHaveCount(0);
+  });
+
   test("ACT-05 篩選按鈕用空白鍵和 Enter 切換", async ({ page }) => {
     await page.goto(DESIGN_URL);
     const chip = page.locator('[data-sample-live="FilterChip"]');

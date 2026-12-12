@@ -150,6 +150,16 @@ function isMoneyDisclosed(money: Money | undefined): boolean;        // min 或 
 
 // app/_components/fillCopy.ts:把文案裡的 {名稱} 換成值,找不到的名稱原樣留著
 function fillCopy(template: string, values: Record<string, string | number>): string;
+// lib/brands/derive.ts:資料裡出現過幾種職業(開場「偵測到可轉生的職業 N 種」)(T-010)
+function countIndustries(brands: readonly Brand[]): number;
+// app/_components/intro/:開場(T-010)
+function readIntroSeen(): boolean;          // 值是 "1" 才算看過;讀不到當沒看過
+function markIntroSeen(): void;             // 擋儲存時略過,下次還會出現
+function clearIntroSeen(): void;
+type IntroStatus = 'checking' | 'unseen' | 'showing' | 'dismissed';
+type IntroEvent = 'seen' | 'unseen' | 'reveal' | 'dismiss';
+function nextIntroStatus(status: IntroStatus, event: IntroEvent): IntroStatus;
+function useIntro(): { status: IntroStatus; dismiss: () => void };   // 地圖頁 MapView 用;開場關掉前不開品牌面板
 
 // app/_components/SearchParamsReader.tsx:把網址參數交給上層;外面包 <Suspense fallback={null}>,只包它不包畫面
 function SearchParamsReader(props: { onRead: (search: string) => void }): null;
@@ -224,7 +234,7 @@ type FeeAdapter = (html: string, context: AdapterContext) => Result<{ fees: Part
 
 - 全部品牌跑完後整份再驗一次(防程式錯誤);驗證不過 → `aborted`,不寫檔,終端機顯示失敗。
 
-**網站,開場**:`checking → unseen → showing → dismissed`;打包出來的頁面不含開場,畫面出現後才讀瀏覽器紀錄(`localStorage`,讀寫包錯誤處理,讀不到就當 `unseen`)。第一次來的人會先看到地圖,接著跳出提示;回訪者不會閃一下。
+**網站,開場**:`checking → unseen → showing → dismissed`;打包出來的頁面不含開場,畫面出現後才讀瀏覽器紀錄(`localStorage`,讀寫包錯誤處理,讀不到就當 `unseen`)。第一次來的人會先看到地圖,接著跳出提示;回訪者不會閃一下。實作(T-010):`useIntro` 等畫面畫完一格才讀紀錄、沒看過再等一格才顯示;只掛在地圖頁;開場關掉前不開品牌面板(從分享連結第一次進站時先看開場,使用者 2026-12-12 決定)。
 
 **網站,篩選**:打包出來的頁面是「沒篩選」的完整清單;進到瀏覽器後讀網址參數再套用。
 

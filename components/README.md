@@ -12,7 +12,7 @@
 - `ui/PanelBackdrop.tsx`:面板後面的半透明遮罩(`bg-overlay`),點了關閉,關閉時淡出;`SidePanel`、`BottomSheet` 的 `backdrop` 用它。
 - `ui/usePresence.ts`:彈出層關閉時先留在畫面上跑退場動畫,動畫結束(最晚 1 秒)才拿掉;`SidePanel`(往右滑出)、`BottomSheet`(往下滑出)用它。關閉中帶 `data-closing`。
 - `ui/BottomSheet.tsx`:手機底部拉起面板,`peek`／`full` 兩段,把手按鈕切換;按鈕名稱由 `labels` 傳進來;`bottomInset` 讓面板和遮罩底邊離底部那麼高;`backdrop` 同 `SidePanel`。
-- `ui/SystemDialog.tsx`:遊戲系統提示框(深藍底、斜面外框、緞帶、四角徽章),焦點困在框內。
+- `ui/SystemDialog.tsx`:遊戲系統提示框(深藍底、斜面外框、緞帶、四角徽章),焦點困在框內;`hero` 給了時放角色圖(`data-dialog-hero`):未滿 1024px 在標題上面,1024px 以上站在框左邊。
 - `ui/Icon.tsx`:主題圖片;載不到時改顯示文字。
 - `ui/CloseIcon.tsx`:關閉按鈕用的叉叉圖示。
 - `ui/useDialogFocus.ts`:彈出層共用的鍵盤行為(打開時焦點移進去、Esc 關閉、關閉後焦點回去、可選擇困住 Tab)。
