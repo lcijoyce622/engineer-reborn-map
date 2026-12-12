@@ -69,7 +69,8 @@ test.describe("開場:介面", () => {
     expect(box.y + box.height).toBeLessThanOrEqual(MOBILE.height);
     const buttons = await dialog.getByRole("button").all();
     expect(buttons).toHaveLength(3);
-    for (const button of buttons) expect((await boxOf(button)).height).toBeGreaterThanOrEqual(MIN_TOUCH_PX);
+    // Linux 字型算出的高度會有小數誤差(例:43.99997),先取整數像素再比
+    for (const button of buttons) expect(Math.round((await boxOf(button)).height)).toBeGreaterThanOrEqual(MIN_TOUCH_PX);
   });
 
   test("UI-03 角色圖位置:電腦版在框左邊、手機版在標題上面", async ({ page }) => {
