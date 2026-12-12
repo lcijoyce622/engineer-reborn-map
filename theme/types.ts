@@ -11,7 +11,9 @@ export type ThemeCopy = {
   mapError: { body: string; toList: string; retry: string };
   /** 地圖頁 */
   map: { regionLabel: string; viewDetail: string; toList: string; errorTitle: string };
-  notFound: { body: string; action: string };
+  notFound: { title: string; pageTitle: string; body: string; action: string };
+  /** 頁尾小字彩蛋,每次隨機一句 */
+  easterEggs: readonly string[];
   offline: { body: string };
   /** 共用元件按鈕的無障礙名稱 */
   ui: { close: string; expand: string; collapse: string };

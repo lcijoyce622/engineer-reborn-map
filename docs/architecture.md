@@ -26,6 +26,8 @@
 | 要加的東西 | 放哪 | 命名 |
 |---|---|---|
 | 新頁面 | `app/<路徑>/page.tsx` | 路徑英文小寫 |
+| 錯誤頁(404) | `app/not-found.tsx`(打包成 `out/404.html`);文字從 `theme.copy.notFound` 拿 | — |
+| 開場流程 | 狀態怎麼走在 `app/_components/intro/introStatus.ts`;`useIntro` 只由地圖頁 `map/MapView.tsx` 掛,開場關掉前地圖頁不開品牌面板 | — |
 | 頁面用的區塊元件 | `app/_components/<模組>/`(filters、map、list、brand、shell、intro) | 大寫開頭 |
 | 畫面用的 hook | 用到它的模組資料夾 | `use` 開頭 |
 | 共用元件 | `components/ui/` | 大寫開頭 |

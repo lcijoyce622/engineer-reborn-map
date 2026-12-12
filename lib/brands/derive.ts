@@ -14,6 +14,11 @@ export function moneyTierOf(brand: Brand): MoneyTier {
   return "secret";
 }
 
+/** 資料裡出現過幾種職業(開場的「偵測到 N 種」) */
+export function countIndustries(brands: readonly Brand[]): number {
+  return new Set(brands.map((b) => b.industry)).size;
+}
+
 /** 三個條件都要符合;空陣列、空白搜尋字串都是不篩 */
 export function matchesFilter(brand: Brand, filter: BrandFilter): boolean {
   if (filter.industries.length > 0 && !filter.industries.includes(brand.industry)) return false;

@@ -1,6 +1,8 @@
 import { expect, test } from "vitest";
-import { matchesFilter, moneyTierOf, sortBrands } from "../../lib/brands/derive";
+import { countIndustries, matchesFilter, moneyTierOf, sortBrands } from "../../lib/brands/derive";
+import { parseBrandsFile } from "../../lib/brands/schema";
 import type { BrandFilter, BrandSort } from "../../lib/brands/types";
+import sample from "../../data/fixtures/brands.sample.json";
 import { TEST_FEE_SOURCE, makeBrand } from "./brand-builder";
 
 const total = (min: number | null) => ({
@@ -96,4 +98,18 @@ test("ACT-06 排序不改原陣列", () => {
   const result = sortBrands(input, "totalInvestmentAsc");
   expect(input.map((b) => b.id)).toEqual(before);
   expect(result).not.toBe(input);
+});
+
+test("UNIT-07 countIndustries 算資料裡出現過幾種職業", () => {
+  expect(countIndustries([])).toBe(0);
+  const three = [
+    makeBrand({ id: "a", industry: "drink" }),
+    makeBrand({ id: "b", industry: "drink" }),
+    makeBrand({ id: "c", industry: "fried" }),
+  ];
+  expect(countIndustries(three)).toBe(2);
+  const parsed = parseBrandsFile(sample);
+  expect(parsed.status).toBe("ok");
+  if (parsed.status !== "ok") return;
+  expect(countIndustries(parsed.value.brands)).toBe(18);
 });

@@ -82,7 +82,7 @@
 - 標籤 `Tag`:`solid`(職業色、門檻色實心)、`soft`(白底彩框)。
 - 篩選按鈕 `FilterChip`:沒選白底彩框、選了實心加右上星星。
 - 卡片 `Card`:粉框、可掛緞帶、可點可選取。
-- 側邊面板 `SidePanel`、手機底部面板 `BottomSheet`(`peek`／`full`)、系統提示框 `SystemDialog`。
+- 側邊面板 `SidePanel`、手機底部面板 `BottomSheet`(`peek`／`full`)、系統提示框 `SystemDialog`(可加角色圖 `hero`:未滿 1024px 放標題上面、寬 96px;1024px 以上站在框左邊、寬 160px,T-010)。
 - 圖示 `Icon`:載不到時顯示文字(職業名稱)。
 
 ## 表現
